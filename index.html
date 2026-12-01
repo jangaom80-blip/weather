@@ -5667,18 +5667,13 @@ window.handleAdClick = function() {
 let currentCoupangKeyword = '등산 바람막이';
 let userPickedCoupangTab = false;
 
-window.openStatlabCoupangLink = function(url) {
-  if (!url) return false;
+function isInAppOrMobileWebView() {
   const ua = navigator.userAgent || '';
-  const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
-  if (isInApp) {
-    window.location.href = url;
-  } else {
-    const win = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!win) window.location.href = url;
-  }
-  return false;
-};
+  const isSocialInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+  const isIosWebView = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(ua);
+  const isAndroidWebView = /; wv\)/i.test(ua);
+  return isSocialInApp || isIosWebView || isAndroidWebView;
+}
 
 function pickWeatherAdaptiveCoupangKeyword(st) {
   if (!st) return '등산 바람막이';
@@ -5750,14 +5745,20 @@ async function loadCoupangProducts(keyword, force = false) {
 function renderCoupangProducts(items) {
   const track = document.getElementById('coupang-product-track');
   if (!track) return;
+  const useSameWindow = isInAppOrMobileWebView();
+
   track.innerHTML = items.map(p => {
     const pName = escapeHtml(p.productName || '등산 추천 장비');
     const pPrice = p.productPrice ? `${Number(p.productPrice).toLocaleString()}원` : '가격 확인';
     const pImg = escapeHtml(p.productImage || '');
     const pUrl = escapeHtml(p.productUrl || '');
     const rocketBadge = p.isRocket ? '<span class="coupang-rocket">🚀 로켓배송</span>' : '';
+    const linkAttrs = useSameWindow
+      ? `href="${pUrl}"`
+      : `href="${pUrl}" target="_blank" rel="noopener"`;
+
     return `
-      <a class="coupang-card" href="${pUrl}" target="_blank" rel="noopener noreferrer" onclick="return window.openStatlabCoupangLink('${pUrl}')">
+      <a class="coupang-card" ${linkAttrs}>
         <div class="coupang-thumb-wrap">
           <img class="coupang-thumb" src="${pImg}" alt="${pName}" loading="lazy" />
           ${rocketBadge}
