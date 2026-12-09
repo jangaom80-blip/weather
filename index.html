@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 
-  <title>STATLAB · 실시간 산악 기상 인텔리전스 v1.3</title>
+  <title>STATLAB · 실시간 산악 기상 인텔리전스 v1.4</title>
 
   <style>
     :root {
@@ -539,6 +539,7 @@
     .spec-item:nth-child(2) { border-left: 0.5px solid rgba(255, 255, 255, 0.14); border-right: 0.5px solid rgba(255, 255, 255, 0.14); }
     .spec-label { font-size: 10.5px; font-weight: 600; color: rgba(235, 240, 250, 0.8); }
     .spec-val { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+
     /* ===== 일반 정보 카드 공통 GPU 가속 ===== */
     .gear-recommend-card,
     .winter-safety-card,
@@ -831,6 +832,7 @@
     .coupang-go { font-size: 10px; font-weight: 700; color: var(--accent-cyan); }
     .coupang-notice { margin-top: 8px; padding-top: 6px; border-top: 0.5px solid var(--subtle-border); font-size: 10px; color: var(--text-tertiary); line-height: 1.4; }
     .coupang-status-box { width: 100%; padding: 14px 8px; text-align: center; font-size: 11.5px; color: var(--text-secondary); }
+    .coupang-retry-btn { margin-top: 8px; background: rgba(44, 229, 255, 0.16); border: 1px solid rgba(44, 229, 255, 0.45); color: var(--accent-cyan); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
 
     /* ===== 약관 및 모달 공통 ===== */
     .legal-summary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 13px 14px; margin-bottom: 18px; }
@@ -875,6 +877,7 @@
     .modal-hourly-scroll::-webkit-scrollbar { display: none; }
     .m-hour-slot { flex-shrink: 0; width: 62px; background: rgba(255, 255, 255, 0.05); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 11px; padding: 7px 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .m-hour-slot.is-rain { background: rgba(255, 69, 58, 0.18); border-color: rgba(255, 69, 58, 0.5); }
+    .m-hour-slot.is-snow { background: rgba(174, 232, 255, 0.2); border-color: rgba(174, 232, 255, 0.55); }
     .m-hour-slot.is-golden { background: rgba(48, 209, 88, 0.14); border-color: rgba(48, 209, 88, 0.4); }
     .m-hr-time { font-size: 10.5px; font-weight: 800; color: #FFFFFF; }
     .m-hr-icon { font-size: 15px; margin: 1px 0; }
@@ -933,9 +936,7 @@
     }
     #copy-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-    /* =========================================================================
-       [5분할] zoom 완전 제거 · Safe-Area 안전 3단계 글자 크기 조절기 (보통/크게/특대)
-       ========================================================================= */
+    /* ===== Safe-Area 안전 3단계 글자 크기 조절기 (보통/크게/특대) ===== */
     body.statlab-scale-2 .hero-mt-name { font-size: 23px; }
     body.statlab-scale-2 .hero-temp { font-size: 42px; }
     body.statlab-scale-2 .spec-val { font-size: 15px; }
@@ -975,9 +976,7 @@
     body.statlab-scale-3 .gear-chip { font-size: 13.5px; }
     body.statlab-scale-3 .mt-chip { font-size: 13.5px; padding: 7px 13px; }
 
-    /* =========================================================================
-       [5분할] 야외 햇빛 고대비(라이트) 모드 — 유료 앱 차별화 테마
-       ========================================================================= */
+    /* ===== 야외 햇빛 고대비(라이트) 모드 ===== */
     body.theme-light {
       --bg: #F1F4F9;
       --card-bg: #FFFFFF;
@@ -1013,43 +1012,22 @@
       border-color: #0284C7 !important;
       box-shadow: 0 2px 10px rgba(2, 132, 199, 0.22);
     }
-    body.theme-light .weekly-slot {
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-    }
-    body.theme-light .gear-recommend-card {
-      background: #FFFFFF;
-      border-color: rgba(2, 119, 189, 0.28);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-    }
+    body.theme-light .weekly-slot { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+    body.theme-light .gear-recommend-card { background: #FFFFFF; border-color: rgba(2, 119, 189, 0.28); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); }
     body.theme-light .gear-chip.good { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
     body.theme-light .gear-chip.warn { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
     body.theme-light .gear-chip.danger { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
-    body.theme-light .winter-safety-card {
-      background: #F0F9FF;
-      border-color: #7DD3FC;
-    }
-    body.theme-light .sun-safety-card {
-      background: #FFFBEB;
-      border-color: #FCD34D;
-    }
+    body.theme-light .winter-safety-card { background: #F0F9FF; border-color: #7DD3FC; }
+    body.theme-light .sun-safety-card { background: #FFFBEB; border-color: #FCD34D; }
     body.theme-light .sun-safety-pill { background: #FEF3C7; color: #92400E; }
-    body.theme-light .cloudsea-card {
-      background: #FAF5FF;
-      border-color: #D8B4FE;
-    }
+    body.theme-light .cloudsea-card { background: #FAF5FF; border-color: #D8B4FE; }
     body.theme-light .cs-prob-pill { background: #F3E8FF; color: #6B21A8; }
     body.theme-light .cloudbase-summary-card,
     body.theme-light .grid-tile,
     body.theme-light .alert-banner,
     body.theme-light .safety-link-btn,
-    body.theme-light .legal-summary-card {
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-    body.theme-light .sunny-rec-card {
-      background: #FFFFFF;
-      border-color: rgba(21, 128, 61, 0.35);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
-    }
+    body.theme-light .legal-summary-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    body.theme-light .sunny-rec-card { background: #FFFFFF; border-color: rgba(21, 128, 61, 0.35); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07); }
     body.theme-light .sunny-scan-btn { background: #DCFCE7; color: #166534; border-color: #22C55E; }
     body.theme-light .sunny-guide-notice { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
     body.theme-light .sunny-day-chip { background: #E2E8F0; color: #334155; }
@@ -1057,20 +1035,9 @@
     body.theme-light .sunny-mt-item { background: #F8FAFC; border-color: rgba(15, 23, 42, 0.14); }
     body.theme-light .verdict-allday { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
     body.theme-light .verdict-window { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
-    body.theme-light .radar-launch-banner {
-      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
-      border-color: #38BDF8;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
-    }
-    body.theme-light .ad-banner-container {
-      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
-      border-color: #FDBA74;
-    }
-    body.theme-light .coupang-gear-section {
-      background: #FFFFFF;
-      border-color: rgba(2, 119, 189, 0.28);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    }
+    body.theme-light .radar-launch-banner { background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%); border-color: #38BDF8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12); }
+    body.theme-light .ad-banner-container { background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border-color: #FDBA74; }
+    body.theme-light .coupang-gear-section { background: #FFFFFF; border-color: rgba(2, 119, 189, 0.28); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
     body.theme-light .coupang-ad-tag { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
     body.theme-light .coupang-card { background: #F8FAFC; border-color: rgba(15, 23, 42, 0.12); }
     body.theme-light .model-col-box { background: #FFFFFF; border: 0.5px solid rgba(15, 23, 42, 0.1); }
@@ -1078,14 +1045,9 @@
     body.theme-light .weekly-ai-banner { background: #FFFBEB; border-color: #FCD34D; color: #0F172A; }
     body.theme-light .w-cs-badge { background: #EEF2F7; color: #0F172A; }
 
-    /* =========================================================================
-       [v1.2 프리미엄 UI 개편] 하단 4탭 바 · 12h SVG 차트 · 원형 링 게이지 · 7일 리스트
-       ========================================================================= */
-    body {
-      padding-bottom: calc(84px + env(safe-area-inset-bottom, 14px)) !important;
-    }
+    /* ===== 하단 4탭 바 · 12h SVG 차트 · 원형 링 게이지 · 7일 리스트 ===== */
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 14px)) !important; }
 
-    /* 탭별 화면 전환 클래스 (네이티브 앱 스타일 · 중복 제거) */
     body.nav-tab-today #weekly-vertical-panel,
     body.nav-tab-today #statlab-sunny-recommender { display: none !important; }
 
@@ -1099,321 +1061,96 @@
     body.nav-tab-sunny #weekly-vertical-panel,
     body.nav-tab-sunny #alert-banner { display: none !important; }
 
-    /* 전국 추천 탭에서는 카드를 세로 풀폭 피드로 펼쳐 한 손 탐색 극대화 */
-    body.nav-tab-sunny .sunny-horizontal-track {
-      flex-direction: column;
-      overflow-x: visible;
-      gap: 10px;
-    }
-    body.nav-tab-sunny .sunny-mt-item {
-      width: 100% !important;
-    }
+    body.nav-tab-sunny .sunny-horizontal-track { flex-direction: column; overflow-x: visible; gap: 10px; }
+    body.nav-tab-sunny .sunny-mt-item { width: 100% !important; }
 
-    /* 검색창 원터치 지우기 버튼 */
-    .search-box {
-      padding-right: 36px !important;
-    }
+    .search-box { padding-right: 36px !important; }
     .search-clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 5;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.16); color: var(--text-secondary);
+      font-size: 12px; font-weight: 800; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
     }
-    body.theme-light .search-clear-btn {
-      background: rgba(15, 23, 42, 0.1);
-      color: #334155;
-    }
+    body.theme-light .search-clear-btn { background: rgba(15, 23, 42, 0.1); color: #334155; }
 
-    /* 오늘 기상 탭 전용 전국 무강수 바로가기 배너 */
     .sunny-shortcut-banner {
       background: linear-gradient(135deg, rgba(48, 209, 88, 0.16) 0%, rgba(10, 132, 255, 0.1) 100%);
       border: 1px solid rgba(48, 209, 88, 0.42);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
+      border-radius: 16px; padding: 13px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
     }
     .sunny-shortcut-banner:active { transform: scale(0.98); }
-    body.theme-light .sunny-shortcut-banner {
-      background: linear-gradient(135deg, #DCFCE7 0%, #F0FDF4 100%);
-      border-color: #4ADE80;
-    }
+    body.theme-light .sunny-shortcut-banner { background: linear-gradient(135deg, #DCFCE7 0%, #F0FDF4 100%); border-color: #4ADE80; }
 
-    /* 라이트 모드 명암비 정밀 보정 (즐겨찾기 활성 칩 & 7일 모달 다크 카드 내부 배지) */
-    body.theme-light .mt-chip.active {
-      background: #DBEAFE;
-      border-color: #0066CC;
-      color: #004A99;
-    }
-    .day-hero-stage {
-      --accent-green: #82F5A0;
-      --accent-amber: #FFE299;
-      --accent-red: #FFB3AE;
-      --accent-cyan: #5CEBFF;
-    }
+    body.theme-light .mt-chip.active { background: #DBEAFE; border-color: #0066CC; color: #004A99; }
+    .day-hero-stage { --accent-green: #82F5A0; --accent-amber: #FFE299; --accent-red: #FFB3AE; --accent-cyan: #5CEBFF; }
 
-    /* 하단 4탭 고정 네비게이션 바 */
     .bottom-tab-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 3200;
-      background: rgba(14, 16, 22, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3200;
+      background: rgba(14, 16, 22, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px;
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
     }
     .bottom-tab-item {
-      background: none;
-      border: none;
-      color: var(--text-tertiary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 5px 2px;
-      border-radius: 12px;
-      cursor: pointer;
-      position: relative;
+      background: none; border: none; color: var(--text-tertiary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 5px 2px; border-radius: 12px; cursor: pointer; position: relative;
       transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
     }
     .bottom-tab-item:active { transform: scale(0.94); }
-    .bottom-tab-item svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .bottom-tab-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-    .bottom-tab-item.active {
-      color: var(--accent-cyan);
-      background: rgba(44, 229, 255, 0.1);
-    }
-    .bottom-tab-item.active::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 28%;
-      right: 28%;
-      height: 2.5px;
-      border-radius: 2px;
-      background: var(--accent-cyan);
-    }
-    body.theme-light .bottom-tab-bar {
-      background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid rgba(15, 23, 42, 0.12);
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
-    }
-    body.theme-light .bottom-tab-item.active {
-      color: #0066CC;
-      background: rgba(0, 102, 204, 0.09);
-    }
-    body.theme-light .bottom-tab-item.active::after {
-      background: #0066CC;
-    }
+    .bottom-tab-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .bottom-tab-label { font-size: 10.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .bottom-tab-item.active { color: var(--accent-cyan); background: rgba(44, 229, 255, 0.1); }
+    .bottom-tab-item.active::after { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 2.5px; border-radius: 2px; background: var(--accent-cyan); }
+    body.theme-light .bottom-tab-bar { background: rgba(255, 255, 255, 0.96); border-top: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); }
+    body.theme-light .bottom-tab-item.active { color: #0066CC; background: rgba(0, 102, 204, 0.09); }
+    body.theme-light .bottom-tab-item.active::after { background: #0066CC; }
 
-    /* 12시간 기온·강수 미니 SVG 그래프 카드 */
-    .hourly-chart-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 10px 12px 8px 12px;
-      margin-bottom: 10px;
-      transform: translateZ(0);
-    }
-    .hourly-chart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-    .hourly-chart-legend {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10px;
-      color: var(--text-tertiary);
-    }
-    .hourly-chart-svg {
-      width: 100%;
-      height: 118px;
-      display: block;
-      overflow: visible;
-    }
+    .hourly-chart-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 10px 12px 8px 12px; margin-bottom: 10px; transform: translateZ(0); }
+    .hourly-chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+    .hourly-chart-legend { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--text-tertiary); }
+    .hourly-chart-svg { width: 100%; height: 118px; display: block; overflow: visible; }
     .chart-hit-target { cursor: pointer; }
-    body.theme-light .hourly-chart-card {
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
+    body.theme-light .hourly-chart-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
 
-    /* 원형 SVG 프로그레스 링 게이지 (운해 & 광학 시야) */
-    .metric-ring-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .ring-gauge-box {
-      position: relative;
-      width: 58px;
-      height: 58px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ring-gauge-svg {
-      width: 58px;
-      height: 58px;
-      transform: rotate(-90deg);
-    }
-    .ring-bg {
-      fill: none;
-      stroke: var(--subtle-border);
-      stroke-width: 5.5;
-    }
-    .ring-fill {
-      fill: none;
-      stroke-width: 5.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.55s ease, stroke 0.3s ease;
-    }
-    .ring-center-val {
-      position: absolute;
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--text-primary);
-    }
-    .ring-info-col {
-      flex: 1;
-      min-width: 0;
-    }
+    .metric-ring-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .ring-gauge-box { position: relative; width: 58px; height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ring-gauge-svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--subtle-border); stroke-width: 5.5; }
+    .ring-fill { fill: none; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.55s ease, stroke 0.3s ease; }
+    .ring-center-val { position: absolute; font-size: 13px; font-weight: 900; color: var(--text-primary); }
+    .ring-info-col { flex: 1; min-width: 0; }
 
-    /* 7일 탭 전용 세로 요약 리스트 (한눈에 비교) */
-    .weekly-vertical-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-    }
-    .weekly-v-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .weekly-v-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 11px 8px;
-      border-bottom: 0.5px solid var(--subtle-border);
-      cursor: pointer;
-      border-radius: 12px;
-      transition: background 0.15s ease;
-    }
+    .weekly-vertical-panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 13px 14px; margin-bottom: 12px; }
+    .weekly-v-title { font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .weekly-v-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 8px; border-bottom: 0.5px solid var(--subtle-border); cursor: pointer; border-radius: 12px; transition: background 0.15s ease; }
     .weekly-v-row:last-child { border-bottom: none; }
     .weekly-v-row:active { background: var(--subtle-bg); }
-    .weekly-v-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .weekly-v-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .weekly-v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .weekly-v-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .weekly-v-day { font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
     .weekly-v-date { font-size: 11px; color: var(--text-tertiary); margin-left: 4px; font-weight: 600; }
     .weekly-v-icon { font-size: 19px; flex-shrink: 0; }
-    .weekly-v-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .weekly-v-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .weekly-v-temp { font-size: 13px; font-weight: 800; white-space: nowrap; }
     .weekly-v-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; text-align: center; white-space: nowrap; }
-    .weekly-v-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      padding-left: 2px;
-    }
-    .weekly-v-desc {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .weekly-v-meta {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-tertiary);
-    }
-    body.theme-light .weekly-vertical-panel {
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-    }
-
+    .weekly-v-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-secondary); padding-left: 2px; }
+    .weekly-v-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .weekly-v-meta { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--text-tertiary); }
+    body.theme-light .weekly-vertical-panel { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); }
   </style>
 </head>
 <body class="nav-tab-today">
 
-  <!-- 상용 브랜드 헤더 (STΛTLAB LIVE · 글자크기 · 야외고대비 모드) -->
+  <!-- 상용 브랜드 헤더 -->
   <div class="brand-header">
     <div class="brand-left">
       <div class="brand-title">
         <span id="brand-live-dot" class="brand-dot"></span>
         <span>ST<span class="brand-lambda">Λ</span>TLAB</span>
-        <span class="brand-live-badge">v1.3</span>
+        <span class="brand-live-badge">v1.4</span>
       </div>
       <button id="statlab-font-btn" class="header-ctrl-btn" onclick="cycleStatlabFontScale()" title="글자 크기 변경 (보통 / 크게 / 특대)">가+ 크게</button>
       <button id="statlab-theme-btn" class="header-ctrl-btn" onclick="toggleStatlabTheme()" title="야외 햇빛 고대비 / 다크 모드 전환">☀️ 야외</button>
@@ -1447,32 +1184,31 @@
   </div>
 
   <div class="only-forecast-section">
-
-  <div id="weekly-ai-banner" class="weekly-ai-banner" style="display:none;">
-    <span>✨</span>
-    <span id="weekly-ai-text">유럽·미국·독일 3대 슈퍼컴퓨터 수치모델 및 시간대별 비 시작·종료 시각을 분석 중입니다...</span>
-  </div>
-
-  <div class="section-header">
-    <div id="forecast-section-title" class="section-title">12시간 초단기 현장 예보</div>
-    <div id="section-sub-label" class="section-sub">1시간 간격 정밀 분석</div>
-  </div>
-
-  <div id="forecast-track" class="forecast-track"></div>
-  <div id="hourly-chart-card" class="hourly-chart-card only-today-section">
-    <div class="hourly-chart-head">
-      <span>📈 12시간 정상 기온 · 강수 추이</span>
-      <div class="hourly-chart-legend">
-        <span style="color:var(--accent-cyan);">● 기온(°C)</span>
-        <span style="color:var(--accent-blue);">▮ 강수(mm)</span>
-      </div>
+    <div id="weekly-ai-banner" class="weekly-ai-banner" style="display:none;">
+      <span>✨</span>
+      <span id="weekly-ai-text">유럽·미국·독일 3대 슈퍼컴퓨터 수치모델 및 시간대별 비·눈 시작·종료 시각을 분석 중입니다...</span>
     </div>
-    <svg id="statlab-hourly-svg-chart" class="hourly-chart-svg" viewBox="0 0 360 118"></svg>
-  </div>
-  <div id="weekly-forecast-track" class="forecast-track" style="display:none;"></div>
+
+    <div class="section-header">
+      <div id="forecast-section-title" class="section-title">12시간 초단기 현장 예보</div>
+      <div id="section-sub-label" class="section-sub">1시간 간격 정밀 분석</div>
+    </div>
+
+    <div id="forecast-track" class="forecast-track"></div>
+    <div id="hourly-chart-card" class="hourly-chart-card only-today-section">
+      <div class="hourly-chart-head">
+        <span>📈 12시간 정상 기온 · 강수 추이</span>
+        <div class="hourly-chart-legend">
+          <span style="color:var(--accent-cyan);">● 기온(°C)</span>
+          <span style="color:var(--accent-blue);">▮ 강수(mm)</span>
+        </div>
+      </div>
+      <svg id="statlab-hourly-svg-chart" class="hourly-chart-svg" viewBox="0 0 360 118"></svg>
+    </div>
+    <div id="weekly-forecast-track" class="forecast-track" style="display:none;"></div>
   </div>
 
-  <!-- 7일 탭 전용 세로 요약 리스트 (날짜 터치 시 48시간 비 시작·종료 모달 오픈) -->
+  <!-- 7일 탭 전용 세로 요약 리스트 -->
   <div id="weekly-vertical-panel" class="weekly-vertical-panel">
     <div class="weekly-v-title">
       <span>📅 7일 주간 산행 요약 (터치하여 시간별 강수 확인)</span>
@@ -1482,227 +1218,226 @@
   </div>
 
   <div class="only-today-section">
-  <!-- 메인 히어로 카드 -->
-  <div id="hero-card" class="hero-weather-card">
-    <div id="weather-stage" class="weather-scene-stage scene-clear-day">
-      <div class="sun-orb-wrap"><div class="sun-glow"></div><div class="sun-core"></div></div>
-      <div class="moon-star-wrap">
-        <div class="crescent-moon"></div>
-        <div class="twinkle-star" style="top: 15px; left: 15px; width: 2px; height: 2px; animation-delay: 0.2s;"></div>
-        <div class="twinkle-star" style="top: 50px; left: 35px; width: 3px; height: 3px; animation-delay: 1.1s;"></div>
+    <!-- 메인 히어로 카드 -->
+    <div id="hero-card" class="hero-weather-card">
+      <div id="weather-stage" class="weather-scene-stage scene-clear-day">
+        <div class="sun-orb-wrap"><div class="sun-glow"></div><div class="sun-core"></div></div>
+        <div class="moon-star-wrap">
+          <div class="crescent-moon"></div>
+          <div class="twinkle-star" style="top: 15px; left: 15px; width: 2px; height: 2px; animation-delay: 0.2s;"></div>
+          <div class="twinkle-star" style="top: 50px; left: 35px; width: 3px; height: 3px; animation-delay: 1.1s;"></div>
+        </div>
+        <div class="cloud-cluster-wrap"><div class="storm-cloud-puff puff-1"></div><div class="storm-cloud-puff puff-2"></div></div>
+        <div class="gomtang-mist-wrap"></div>
+        <div class="rain-scene-wrap">
+          <div class="rain-drop" style="left: 20%; animation-delay: 0.1s;"></div>
+          <div class="rain-drop" style="left: 50%; animation-delay: 0.3s;"></div>
+          <div class="rain-drop" style="left: 80%; animation-delay: 0.6s;"></div>
+        </div>
       </div>
-      <div class="cloud-cluster-wrap"><div class="storm-cloud-puff puff-1"></div><div class="storm-cloud-puff puff-2"></div></div>
-      <div class="gomtang-mist-wrap"></div>
-      <div class="rain-scene-wrap">
-        <div class="rain-drop" style="left: 20%; animation-delay: 0.1s;"></div>
-        <div class="rain-drop" style="left: 50%; animation-delay: 0.3s;"></div>
-        <div class="rain-drop" style="left: 80%; animation-delay: 0.6s;"></div>
-      </div>
-    </div>
 
-    <div class="hero-content-front">
-      <div class="hero-top-row">
-        <div class="hero-location-wrap">
-          <div class="hero-title-line">
-            <span id="card-peak-title" class="hero-mt-name">금정산 고당봉</span>
-            <button id="fav-toggle-btn" class="fav-star-btn active" onclick="toggleCurrentFavorite()" title="즐겨찾기 추가/해제">★</button>
+      <div class="hero-content-front">
+        <div class="hero-top-row">
+          <div class="hero-location-wrap">
+            <div class="hero-title-line">
+              <span id="card-peak-title" class="hero-mt-name">금정산 고당봉</span>
+              <button id="fav-toggle-btn" class="fav-star-btn active" onclick="toggleCurrentFavorite()" title="즐겨찾기 추가/해제">★</button>
+            </div>
+            <div id="card-peak-ele" class="hero-mt-sub">
+              <span id="card-peak-desc">해발 801m · 정상부 분석</span>
+            </div>
+            <div class="hero-actions-line">
+              <span id="user-gps-alt-pill" class="gps-alt-badge-inline" onclick="triggerGPSMatching(false)" title="내 고도 재측정">📍 내 고도 50m</span>
+              <button class="share-brief-btn" onclick="shareMountainBriefing()" title="단톡방/모임용 산행 기상 브리핑 복사">📤 브리핑 복사</button>
+            </div>
           </div>
-          <div id="card-peak-ele" class="hero-mt-sub">
-            <span id="card-peak-desc">해발 801m · 정상부 분석</span>
-          </div>
-          <div class="hero-actions-line">
-            <span id="user-gps-alt-pill" class="gps-alt-badge-inline" onclick="triggerGPSMatching(false)" title="내 고도 재측정">📍 내 고도 50m</span>
-            <button class="share-brief-btn" onclick="shareMountainBriefing()" title="단톡방/모임용 산행 기상 브리핑 복사">📤 브리핑 복사</button>
+          <div class="hero-temp-wrap">
+            <div id="brief-temp" class="hero-temp">--°</div>
+            <div id="card-status-pill" class="hero-status-tag">분석 중</div>
           </div>
         </div>
-        <div class="hero-temp-wrap">
-          <div id="brief-temp" class="hero-temp">--°</div>
-          <div id="card-status-pill" class="hero-status-tag">분석 중</div>
-        </div>
-      </div>
 
-      <div class="altitude-meter-box">
-        <div id="meter-mt-label" class="meter-label-left">정상 801m</div>
-        <div class="meter-visual-track">
-          <div id="meter-fill" class="meter-fill-summit" style="width: 50%;"></div>
-          <div id="meter-cloud-line" class="meter-marker-cloud" style="left: 75%;"></div>
-        </div>
-        <div id="meter-cloud-label" class="meter-label-right">운저 계산 중</div>
-      </div>
-
-      <div class="altitude-scrubber-box">
-        <div class="scrubber-header">
-          <div class="scrubber-title">
-            <span>고도 프로파일러</span>
-            <span id="scrubber-current-label" class="scrubber-val-pill">801m (정상)</span>
+        <div class="altitude-meter-box">
+          <div id="meter-mt-label" class="meter-label-left">정상 801m</div>
+          <div class="meter-visual-track">
+            <div id="meter-fill" class="meter-fill-summit" style="width: 50%;"></div>
+            <div id="meter-cloud-line" class="meter-marker-cloud" style="left: 75%;"></div>
           </div>
-          <button class="scrubber-reset-btn" onclick="resetAltitudeToSummit()">정상 앵커</button>
+          <div id="meter-cloud-label" class="meter-label-right">운저 계산 중</div>
         </div>
-        <input
-          type="range"
-          id="altitude-slider"
-          class="altitude-slider"
-          min="10"
-          max="801"
-          value="801"
-          step="5"
-          oninput="handleAltitudeScrub(this.value)"
-        />
-        <div class="scrubber-ticks">
-          <span id="scrubber-base-tick">들머리 10m</span>
-          <span id="scrubber-mid-tick">중턱 401m</span>
-          <span id="scrubber-summit-tick">정상 801m</span>
+
+        <div class="altitude-scrubber-box">
+          <div class="scrubber-header">
+            <div class="scrubber-title">
+              <span>고도 프로파일러</span>
+              <span id="scrubber-current-label" class="scrubber-val-pill">801m (정상)</span>
+            </div>
+            <button class="scrubber-reset-btn" onclick="resetAltitudeToSummit()">정상 앵커</button>
+          </div>
+          <input
+            type="range"
+            id="altitude-slider"
+            class="altitude-slider"
+            min="10"
+            max="801"
+            value="801"
+            step="5"
+            oninput="handleAltitudeScrub(this.value)"
+          />
+          <div class="scrubber-ticks">
+            <span id="scrubber-base-tick">들머리 10m</span>
+            <span id="scrubber-mid-tick">중턱 401m</span>
+            <span id="scrubber-summit-tick">정상 801m</span>
+          </div>
+        </div>
+
+        <div class="hero-specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">능선 체감</span>
+            <span id="summit-feel" class="spec-val">--°</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label" id="wind-dir-label">능선 바람 (체감/돌풍)</span>
+            <span id="brief-wind" class="spec-val" style="color: #FFB340;">-- / -- m/s</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">강수량 (정상부)</span>
+            <span id="brief-rain" class="spec-val" style="color: #5CEBFF;">0 mm</span>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="hero-specs-grid">
-        <div class="spec-item">
-          <span class="spec-label">능선 체감</span>
-          <span id="summit-feel" class="spec-val">--°</span>
+    <!-- 실시간 산행 레이어링(복장) & 대기질 장비 추천 카드 -->
+    <div id="gear-recommend-card" class="gear-recommend-card">
+      <div class="gear-header">
+        <div class="gear-title"><span>🎒 실시간 산행 레이어링 & 필수 장비</span></div>
+        <span id="gear-temp-zone" class="gear-sub-tag">체감 맞춤 분석</span>
+      </div>
+      <div id="gear-chip-wrap" class="gear-chip-wrap">
+        <span class="gear-chip">🧥 방풍자켓 휴대</span>
+        <span class="gear-chip">🥾 등산화/스틱</span>
+      </div>
+      <div id="gear-layer-desc" class="gear-layer-desc">정상부 체감온도와 돌풍을 기반으로 최적의 산행 복장을 계산하고 있습니다...</div>
+    </div>
+
+    <div id="winter-safety-card" class="winter-safety-card" style="display:none;">
+      <div class="winter-header">
+        <div class="winter-title"><span id="winter-main-title">동절기 등산로 결빙 & 블랙아이스 안전</span></div>
+        <span id="winter-badge" class="winter-pill" style="background: rgba(44,229,255,0.2); color: var(--accent-cyan); border: 0.5px solid var(--accent-cyan);">습구온도 감지</span>
+      </div>
+      <div class="winter-data-grid">
+        <div class="winter-col">
+          <span class="winter-label">결빙/블랙아이스 위험</span>
+          <span id="winter-ice-risk" class="winter-val">안전</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-label" id="wind-dir-label">능선 바람 (평균/돌풍)</span>
-          <span id="brief-wind" class="spec-val" style="color: #FFB340;">-- / -- m/s</span>
+        <div class="winter-col">
+          <span class="winter-label">정상 습구온도 / 적설</span>
+          <span id="winter-snow-val" class="winter-val">0.0°C / 0cm</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-label">강수량 (정상부)</span>
-          <span id="brief-rain" class="spec-val" style="color: #5CEBFF;">0 mm</span>
+      </div>
+      <div id="winter-desc" class="winter-desc">기온과 이슬점(습구온도)을 추적하고 있습니다...</div>
+    </div>
+
+    <div id="sun-safety-card" class="sun-safety-card">
+      <div class="sun-safety-header">
+        <div class="sun-safety-title"><span>일출 · 일몰 & 안전 하산 인디케이터</span></div>
+        <span id="sun-safety-badge" class="sun-safety-pill">일조 분석 중</span>
+      </div>
+      <div class="sun-track-container">
+        <div class="sun-track-bar">
+          <div id="sun-track-fill" class="sun-track-fill" style="width: 50%;"></div>
+          <div id="sun-track-orb" class="sun-track-orb" style="left: 50%;">☀️</div>
         </div>
+        <div class="sun-time-labels">
+          <span id="label-sunrise">일출 --:--</span>
+          <span id="label-solar-state">태양 궤적</span>
+          <span id="label-sunset">일몰 --:--</span>
+        </div>
+      </div>
+      <div id="sun-safety-desc" class="sun-safety-desc">일출·일몰 시각 및 잔여 시간을 계산하고 있습니다...</div>
+    </div>
+
+    <!-- 상층 기압 연동 운해 카드 -->
+    <div class="cloudsea-card">
+      <div class="cs-header">
+        <div class="cs-title">
+          <span>운해(雲海) 파노라마 지수</span>
+          <span id="cs-upper-badge" class="cs-upper-tag">상층 기압 연동</span>
+        </div>
+        <span id="cs-prob-badge" class="cs-prob-pill">--% 분석 중</span>
+      </div>
+      <div class="metric-ring-row">
+        <div class="ring-gauge-box">
+          <svg class="ring-gauge-svg" viewBox="0 0 64 64">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle id="cs-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#BF5AF2" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          </svg>
+          <span id="cs-ring-val" class="ring-center-val">--%</span>
+        </div>
+        <div class="ring-info-col">
+          <div id="cs-burnoff-timer-banner" class="cs-burnoff-timer-banner" style="margin-bottom:6px;">
+            <div class="cs-timer-label"><span>⏳ 운해 타이머</span></div>
+            <div id="cs-timer-badge" class="cs-timer-badge" style="background: rgba(48,209,88,0.18); color: var(--accent-green);">분석 중</div>
+          </div>
+          <div class="cs-meter-bar" style="margin-bottom:4px;">
+            <div id="cs-meter-fill" class="cs-meter-fill" style="width: 0%;"></div>
+          </div>
+          <div class="cs-sub-row" style="margin-bottom:0;">
+            <span id="cs-inversion-txt">역전층: 분석 중</span>
+            <span id="cs-wind-txt">풍속: 보통</span>
+            <span id="cs-sky-txt">상공: 개방</span>
+          </div>
+        </div>
+      </div>
+      <div id="cs-brief-desc" class="cs-brief-desc">상층 기압과 하층/중층 구름층을 분석하고 있습니다...</div>
+    </div>
+
+    <div class="cloudbase-summary-card">
+      <div class="cb-card-header">
+        <span class="cb-card-title">산악 운저고도 & 광학 시야 (미세먼지 반영)</span>
+        <span id="cb-status-pill" class="cb-card-tag">분석 중</span>
+      </div>
+      <div class="metric-ring-row" style="margin-bottom:0;">
+        <div class="ring-gauge-box">
+          <svg class="ring-gauge-svg" viewBox="0 0 64 64">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle id="opt-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#2CE5FF" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          </svg>
+          <span id="opt-ring-val" class="ring-center-val">--%</span>
+        </div>
+        <div class="ring-info-col">
+          <div id="cb-desc-text" class="cb-card-desc">광학 시야 및 대기질 연무를 분석하고 있습니다...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modular-grid">
+      <div class="grid-tile">
+        <div class="tile-title">
+          <span>산악 현지 (정상부)</span>
+          <span id="summit-upper-tag" class="tile-upper-pill">925hPa</span>
+        </div>
+        <div class="tile-data-row"><span class="tile-label">정상 실측기온</span><span id="summit-temp" class="tile-value">--.- °C</span></div>
+        <div class="tile-data-row"><span class="tile-label">정상 상대습도</span><span id="summit-humidity" class="tile-value">-- %</span></div>
+        <div class="tile-data-row"><span class="tile-label">등산로 체감풍속</span><span id="summit-wind" class="tile-value cyan">--.- m/s</span></div>
+        <div class="tile-data-row"><span class="tile-label">능선 순간돌풍</span><span id="summit-gust" class="tile-value amber">--.- m/s</span></div>
+        <div class="tile-data-row"><span class="tile-label">해발 운저고도</span><span id="summit-cloudbase" class="tile-value cyan">--.- m</span></div>
+        <div class="tile-data-row"><span class="tile-label">광학 투과율</span><span id="summit-optical" class="tile-value cyan">--.- %</span></div>
+      </div>
+      <div class="grid-tile">
+        <div class="tile-title"><span>기저 관측소 & 대기질</span></div>
+        <div class="tile-data-row"><span class="tile-label">들머리 기온</span><span id="city-temp" class="tile-value">--.- °C</span></div>
+        <div class="tile-data-row"><span class="tile-label">들머리 습도</span><span id="city-humidity" class="tile-value">-- %</span></div>
+        <div class="tile-data-row"><span class="tile-label">들머리 풍속</span><span id="city-wind" class="tile-value">--.- m/s</span></div>
+        <div class="tile-data-row"><span class="tile-label">들머리 고도</span><span id="city-pop" class="tile-value amber">45 m</span></div>
+        <div class="tile-data-row"><span class="tile-label">정상 습구온도</span><span id="city-beta" class="tile-value">--.- °C</span></div>
+        <div class="tile-data-row"><span class="tile-label">미세먼지(대기)</span><span id="city-air-quality" class="tile-value green">분석 중</span></div>
       </div>
     </div>
   </div>
 
-  <!-- 실시간 산행 레이어링(복장) & 대기질 장비 추천 카드 -->
-  <div id="gear-recommend-card" class="gear-recommend-card">
-    <div class="gear-header">
-      <div class="gear-title"><span>🎒 실시간 산행 레이어링 & 필수 장비</span></div>
-      <span id="gear-temp-zone" class="gear-sub-tag">체감 맞춤 분석</span>
-    </div>
-    <div id="gear-chip-wrap" class="gear-chip-wrap">
-      <span class="gear-chip">🧥 방풍자켓 휴대</span>
-      <span class="gear-chip">🥾 등산화/스틱</span>
-    </div>
-    <div id="gear-layer-desc" class="gear-layer-desc">정상부 체감온도와 돌풍을 기반으로 최적의 산행 복장을 계산하고 있습니다...</div>
-  </div>
-
-  <div id="winter-safety-card" class="winter-safety-card" style="display:none;">
-    <div class="winter-header">
-      <div class="winter-title"><span id="winter-main-title">동절기 등산로 결빙 & 블랙아이스 안전</span></div>
-      <span id="winter-badge" class="winter-pill" style="background: rgba(44,229,255,0.2); color: var(--accent-cyan); border: 0.5px solid var(--accent-cyan);">습구온도 감지</span>
-    </div>
-    <div class="winter-data-grid">
-      <div class="winter-col">
-        <span class="winter-label">결빙/블랙아이스 위험</span>
-        <span id="winter-ice-risk" class="winter-val">안전</span>
-      </div>
-      <div class="winter-col">
-        <span class="winter-label">정상 습구온도 / 적설</span>
-        <span id="winter-snow-val" class="winter-val">0.0°C / 0cm</span>
-      </div>
-    </div>
-    <div id="winter-desc" class="winter-desc">기온과 이슬점(습구온도)을 추적하고 있습니다...</div>
-  </div>
-
-  <div id="sun-safety-card" class="sun-safety-card">
-    <div class="sun-safety-header">
-      <div class="sun-safety-title"><span>일출 · 일몰 & 안전 하산 인디케이터</span></div>
-      <span id="sun-safety-badge" class="sun-safety-pill">일조 분석 중</span>
-    </div>
-    <div class="sun-track-container">
-      <div class="sun-track-bar">
-        <div id="sun-track-fill" class="sun-track-fill" style="width: 50%;"></div>
-        <div id="sun-track-orb" class="sun-track-orb" style="left: 50%;">☀️</div>
-      </div>
-      <div class="sun-time-labels">
-        <span id="label-sunrise">일출 --:--</span>
-        <span id="label-solar-state">태양 궤적</span>
-        <span id="label-sunset">일몰 --:--</span>
-      </div>
-    </div>
-    <div id="sun-safety-desc" class="sun-safety-desc">일출·일몰 시각 및 잔여 시간을 계산하고 있습니다...</div>
-  </div>
-
-  <!-- 3분할+5분할 업그레이드: 925/850hPa 상층 기압 연동 운해 카드 (원형 링 게이지) -->
-  <div class="cloudsea-card">
-    <div class="cs-header">
-      <div class="cs-title">
-        <span>운해(雲海) 파노라마 지수</span>
-        <span id="cs-upper-badge" class="cs-upper-tag">상층 기압 연동</span>
-      </div>
-      <span id="cs-prob-badge" class="cs-prob-pill">--% 분석 중</span>
-    </div>
-    <div class="metric-ring-row">
-      <div class="ring-gauge-box">
-        <svg class="ring-gauge-svg" viewBox="0 0 64 64">
-          <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-          <circle id="cs-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#BF5AF2" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-        </svg>
-        <span id="cs-ring-val" class="ring-center-val">--%</span>
-      </div>
-      <div class="ring-info-col">
-        <div id="cs-burnoff-timer-banner" class="cs-burnoff-timer-banner" style="margin-bottom:6px;">
-          <div class="cs-timer-label"><span>⏳ 운해 타이머</span></div>
-          <div id="cs-timer-badge" class="cs-timer-badge" style="background: rgba(48,209,88,0.18); color: var(--accent-green);">분석 중</div>
-        </div>
-        <div class="cs-meter-bar" style="margin-bottom:4px;">
-          <div id="cs-meter-fill" class="cs-meter-fill" style="width: 0%;"></div>
-        </div>
-        <div class="cs-sub-row" style="margin-bottom:0;">
-          <span id="cs-inversion-txt">역전층: 분석 중</span>
-          <span id="cs-wind-txt">풍속: 보통</span>
-          <span id="cs-sky-txt">상공: 개방</span>
-        </div>
-      </div>
-    </div>
-    <div id="cs-brief-desc" class="cs-brief-desc">상층 기압과 하층/중층 구름층을 분석하고 있습니다...</div>
-  </div>
-
-  <div class="cloudbase-summary-card">
-    <div class="cb-card-header">
-      <span class="cb-card-title">산악 운저고도 & 광학 시야 (미세먼지 반영)</span>
-      <span id="cb-status-pill" class="cb-card-tag">분석 중</span>
-    </div>
-    <div class="metric-ring-row" style="margin-bottom:0;">
-      <div class="ring-gauge-box">
-        <svg class="ring-gauge-svg" viewBox="0 0 64 64">
-          <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-          <circle id="opt-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#2CE5FF" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-        </svg>
-        <span id="opt-ring-val" class="ring-center-val">--%</span>
-      </div>
-      <div class="ring-info-col">
-        <div id="cb-desc-text" class="cb-card-desc">광학 시야 및 대기질 연무를 분석하고 있습니다...</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modular-grid">
-    <div class="grid-tile">
-      <div class="tile-title">
-        <span>산악 현지 (정상부)</span>
-        <span id="summit-upper-tag" class="tile-upper-pill">925hPa</span>
-      </div>
-      <div class="tile-data-row"><span class="tile-label">정상 실측기온</span><span id="summit-temp" class="tile-value">--.- °C</span></div>
-      <div class="tile-data-row"><span class="tile-label">정상 상대습도</span><span id="summit-humidity" class="tile-value">-- %</span></div>
-      <div class="tile-data-row"><span class="tile-label">정상 평균풍속</span><span id="summit-wind" class="tile-value cyan">--.- m/s</span></div>
-      <div class="tile-data-row"><span class="tile-label">순간 최대돌풍</span><span id="summit-gust" class="tile-value amber">--.- m/s</span></div>
-      <div class="tile-data-row"><span class="tile-label">해발 운저고도</span><span id="summit-cloudbase" class="tile-value cyan">--.- m</span></div>
-      <div class="tile-data-row"><span class="tile-label">광학 투과율</span><span id="summit-optical" class="tile-value cyan">--.- %</span></div>
-    </div>
-    <div class="grid-tile">
-      <div class="tile-title"><span>기저 관측소 & 대기질</span></div>
-      <div class="tile-data-row"><span class="tile-label">들머리 기온</span><span id="city-temp" class="tile-value">--.- °C</span></div>
-      <div class="tile-data-row"><span class="tile-label">들머리 습도</span><span id="city-humidity" class="tile-value">-- %</span></div>
-      <div class="tile-data-row"><span class="tile-label">들머리 풍속</span><span id="city-wind" class="tile-value">--.- m/s</span></div>
-      <div class="tile-data-row"><span class="tile-label">들머리 고도</span><span id="city-pop" class="tile-value amber">45 m</span></div>
-      <div class="tile-data-row"><span class="tile-label">정상 습구온도</span><span id="city-beta" class="tile-value">--.- °C</span></div>
-      <div class="tile-data-row"><span class="tile-label">미세먼지(대기)</span><span id="city-air-quality" class="tile-value green">분석 중</span></div>
-    </div>
-  </div>
-
-  </div>
-
-  <!-- 전국 무강수(0.0mm) 산행지 & 입·하산 골든타임 추천 섹션 (30분 캐싱 적용) -->
+  <!-- 전국 무강수(0.0mm) 산행지 & 입·하산 골든타임 추천 섹션 -->
   <div id="statlab-sunny-recommender" class="sunny-rec-card">
     <div class="sunny-rec-header">
       <div>
@@ -1710,13 +1445,13 @@
           <span>🌤️ 전국 비 안 오는 산행지 & 입·하산 골든타임</span>
           <span class="pro-badge-free">주간예보 동기화</span>
         </div>
-        <div class="sunny-rec-sub">산행 시간(06~18시) 내 강수량 0.0mm 구간 및 비 시작·종료 시각을 정밀 계산하여 추천합니다.</div>
+        <div class="sunny-rec-sub">산행 시간(06~18시) 내 강수량 0.0mm 구간 및 비·눈 시작·종료 시각을 정밀 계산하여 추천합니다.</div>
       </div>
       <button class="sunny-scan-btn" onclick="window.scanStatlabSunnyMountains(true)">🔄 재스캔</button>
     </div>
 
     <div class="sunny-guide-notice" id="sunny-summary-banner">
-      ✅ <strong>7일 예보 연동 안내:</strong> 밤이나 저녁 늦게 비가 오더라도 주간 산행 시간대(06~17시)가 0.0mm 무강수이면 <strong>비 시작 전 하산 마감 시각</strong>을 함께 표시합니다.
+      ✅ <strong>7일 예보 연동 안내:</strong> 밤이나 저녁 늦게 강수가 있더라도 주간 산행 시간대(06~17시)가 0.0mm 무강수이면 <strong>강수 시작 전 하산 마감 시각</strong>을 함께 표시합니다.
     </div>
 
     <div class="sunny-filter-row">
@@ -1737,42 +1472,38 @@
   </div>
 
   <div class="only-today-section">
-  <!-- 오늘 기상 탭 전용 전국 비 안 오는 산행지 바로가기 배너 -->
-  <div class="sunny-shortcut-banner" onclick="window.switchMainTab('sunny')">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span style="font-size:21px;">🌤️</span>
-      <div>
-        <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">전국 비 안 오는 산행지 & 골든타임</div>
-        <div id="sunny-shortcut-sub" style="font-size:11.5px; color:var(--text-secondary);">오늘·내일·모레 0.0mm 무강수 추천 산 한눈에 보기</div>
+    <div class="sunny-shortcut-banner" onclick="window.switchMainTab('sunny')">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:21px;">🌤️</span>
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">전국 비 안 오는 산행지 & 골든타임</div>
+          <div id="sunny-shortcut-sub" style="font-size:11.5px; color:var(--text-secondary);">오늘·내일·모레 0.0mm 무강수 추천 산 한눈에 보기</div>
+        </div>
+      </div>
+      <span style="font-size:12px; font-weight:800; color:var(--accent-green); white-space:nowrap;">추천 보기 ❯</span>
+    </div>
+
+    <div class="radar-launch-banner" onclick="openRadarModal('wind')">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:22px;">📡</span>
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">실시간 산악 비구름 · 바람 기류 레이더 지도</div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">현재 산 정상 중심 비구름 이동 경로 및 능선 풍속 지도 보기</div>
+        </div>
+      </div>
+      <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); white-space:nowrap;">지도 열기 ❯</span>
+    </div>
+
+    <div class="quick-safety-grid">
+      <div class="safety-link-btn" onclick="window.open('https://www.knps.or.kr/front/portal/safe/acsCtrDtl.do?menuNo=8000340','_blank','noopener')">
+        <span>🚧 국립공원 통제현황</span>
+        <span style="color:var(--accent-cyan);">조회 ❯</span>
+      </div>
+      <div class="safety-link-btn" onclick="window.open('https://fd.forest.go.kr/ffas/','_blank','noopener')">
+        <span>🔥 산림청 산불위험지수</span>
+        <span style="color:var(--accent-amber);">조회 ❯</span>
       </div>
     </div>
-    <span style="font-size:12px; font-weight:800; color:var(--accent-green); white-space:nowrap;">추천 보기 ❯</span>
-  </div>
-
-  <!-- 산 중심 실시간 비구름·바람 레이더 지도 호출 배너 -->
-  <div class="radar-launch-banner" onclick="openRadarModal('wind')">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span style="font-size:22px;">📡</span>
-      <div>
-        <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">실시간 산악 비구름 · 바람 기류 레이더 지도</div>
-        <div style="font-size:11.5px; color:var(--text-secondary);">현재 산 정상 중심 비구름 이동 경로 및 능선 풍속 지도 보기</div>
-      </div>
-    </div>
-    <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); white-space:nowrap;">지도 열기 ❯</span>
-  </div>
-
-  <!-- 국립공원 통제현황 & 산림청 산불위험 퀵 버튼 -->
-  <div class="quick-safety-grid">
-    <div class="safety-link-btn" onclick="window.open('https://www.knps.or.kr/front/portal/safe/acsCtrDtl.do?menuNo=8000340','_blank','noopener')">
-      <span>🚧 국립공원 통제현황</span>
-      <span style="color:var(--accent-cyan);">조회 ❯</span>
-    </div>
-    <div class="safety-link-btn" onclick="window.open('https://fd.forest.go.kr/ffas/','_blank','noopener')">
-      <span>🔥 산림청 산불위험지수</span>
-      <span style="color:var(--accent-amber);">조회 ❯</span>
-    </div>
-  </div>
-
   </div>
 
   <!-- 제휴 로컬 맛집 배너 -->
@@ -1787,7 +1518,7 @@
     <button class="ad-action-btn">플레이스</button>
   </div>
 
-  <!-- 1분할: 쿠팡 파트너스 맞춤 장비 추천 (subId 추적 보호 + 30분 로컬캐시) -->
+  <!-- 쿠팡 파트너스 맞춤 장비 추천 -->
   <div id="statlab-coupang-box" class="coupang-gear-section">
     <div class="coupang-header">
       <div class="coupang-title-wrap">
@@ -1812,12 +1543,12 @@
 
   <div class="legal-summary-card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">STATLAB v1.3 · Legal & Disclaimer</span>
+      <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">STATLAB v1.4 · Legal & Disclaimer</span>
       <button class="legal-btn" onclick="openLegalModal()">전문 보기</button>
     </div>
   </div>
 
-  <!-- 상용 합법 자체 기상 레이더 지도 모달 -->
+  <!-- 기상 레이더 지도 모달 -->
   <div id="radar-modal" class="modal-overlay" onclick="handleRadarOverlayClick(event)">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
@@ -1850,7 +1581,7 @@
     </div>
   </div>
 
-  <!-- 약관 전문 모달 (제1조 ~ 제5조 + 비상연락망 100% 보존) -->
+  <!-- 약관 전문 모달 -->
   <div id="legal-modal" class="modal-overlay" onclick="handleModalOverlayClick(event)">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
@@ -1904,7 +1635,7 @@
     </div>
   </div>
 
-  <!-- [v1.2 프리미엄 UI] 하단 4탭 고정 네비게이션 바 -->
+  <!-- 하단 4탭 고정 네비게이션 바 -->
   <nav id="statlab-bottom-nav" class="bottom-tab-bar" aria-label="메인 메뉴">
     <button id="bnav-today" class="bottom-tab-item active" onclick="window.switchMainTab('today')">
       <svg viewBox="0 0 24 24"><path d="M3 18l6-10 4 6 3-4 5 8H3z"/></svg>
@@ -1925,21 +1656,22 @@
   </nav>
 
   <div id="copy-toast">✅ 산행 기상 리포트가 복사되었습니다!<br><span style="font-size:11.5px; color:rgba(235,235,245,0.75); font-weight:500;">단톡방이나 게시판에 바로 붙여넣으세요.</span></div>
-<script>
+  <script>
 const KMA_SERVICE_KEY = "e471b45dcb373710ff06b726a8f079195673d3c87d0009936685562cb9776109";
 const OFFLINE_CACHE_KEY = "STATLAB_OFFLINE_CACHE_PRO";
-const MULTI_CACHE_KEY = "STATLAB_MULTI_CACHE_V13";
+const MULTI_CACHE_KEY = "STATLAB_MULTI_CACHE_V14";
 const KMA_GRID_CACHE_KEY = "STATLAB_KMA_GRID_CACHE";
 const KMA_FCST_CACHE_KEY = "STATLAB_KMA_FCST_CACHE_V1";
-const SUNNY_CACHE_KEY = "STATLAB_SUNNY_CACHE_V13";
+const SUNNY_CACHE_KEY = "STATLAB_SUNNY_CACHE_V14";
 const FAVORITES_KEY = "STATLAB_FAV_PRO";
 const FONT_SCALE_KEY = "STATLAB_FONT_SCALE_LEVEL";
 const THEME_KEY = "STATLAB_THEME_MODE";
 const COUPANG_WORKER_URL = "https://coupang-api.aom100.workers.dev";
-const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V12";
+const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V14";
 const COUPANG_SUB_ID = "statlab";
+
 // =========================================================================
-// [2분할] 전국 544개 산 실제 정상석 정밀 교정 마스터 DB (단일 진실 공급원)
+// 전국 산 실제 정상석 정밀 교정 마스터 DB (단일 진실 공급원)
 // =========================================================================
 const mountainDB = [
   {"name": "금정산 고당봉", "peak": "고당봉", "type": "peak", "region": "부산 금정구/경남 양산", "ele": 801, "lat": 35.2801, "lng": 129.0506},
@@ -2513,7 +2245,7 @@ const defaultFavorites = defaultFavoriteNames.map(n => {
   const m = resolveMasterMountain(n);
   return { name: m.name, ele: m.ele, type: m.type || 'peak', lat: m.lat, lng: m.lng };
 });
-// =========================================================================
+ // =========================================================================
 // 공용 유틸 & 상태 변수
 // =========================================================================
 const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
@@ -2574,7 +2306,7 @@ let lastLiveFetchMeta = { name: '', ts: 0 };
 let currentMountainRadarEcho = { hasEcho: false, estRainMm: 0.0 };
 
 // =========================================================================
-// [5분할] 3단계 글자 크기(zoom 미사용 Safe-Area 안전) & 야외 고대비 테마 전환
+// 3단계 글자 크기(Safe-Area 안전) & 야외 고대비 테마 전환
 // =========================================================================
 let currentFontScale = 2;
 let currentThemeMode = 'dark';
@@ -2627,7 +2359,7 @@ let currentThemeMode = 'dark';
 })();
 
 // =========================================================================
-// 즐겨찾기 (v1.2 정밀 좌표 자동 동기화)
+// 즐겨찾기 (정밀 좌표 자동 동기화)
 // =========================================================================
 function getFavorites() {
   try {
@@ -2706,7 +2438,7 @@ function updateFavoriteBtnState() {
 }
 
 // =========================================================================
-// [2분할] 스마트 3D GPS 매칭 (능선 옆 봉우리 오매칭 차단)
+// 스마트 3D GPS 매칭 (능선 옆 봉우리 오매칭 차단)
 // =========================================================================
 function calculateDistanceKm(l1, o1, l2, o2) {
   const R = 6371;
@@ -2717,7 +2449,6 @@ function calculateDistanceKm(l1, o1, l2, o2) {
 }
 
 function findNearestMountainsFromDb(uLat, uLng, topCount = 3, uAlt = null, altAcc = null) {
-  // 실제 산행 중(해발 250m 이상)일 때만 반경 2.5km 이내 봉우리끼리 고도차(100m당 180m 가중치) 3D 매칭 적용
   const isHikingAlt = (uAlt !== null && !isNaN(uAlt) && uAlt >= 250 && (altAcc === null || altAcc <= 75));
   const mapped = mountainDB.map(m => {
     const dKm = calculateDistanceKm(uLat, uLng, m.lat, m.lng);
@@ -2851,8 +2582,9 @@ window.triggerGPSMatching = async function(isAuto = false) {
     }
   }
 };
+
 // =========================================================================
-// [4분할] 검색 최적화: 0.35초 디바운스 + AbortController + 로컬 우선 차단 방지
+// 검색 최적화: 0.35초 디바운스 + AbortController + 로컬 우선
 // =========================================================================
 window.clearMountainSearch = function(e) {
   if (e) e.stopPropagation();
@@ -2895,7 +2627,6 @@ window.handleMountainSearch = function(k) {
   currentSearchResults = localMatches;
   renderSearchDropdown(currentSearchResults);
 
-  // 544개 내장 DB에서 이미 6개 이상 충분히 검색되면 불필요한 외부 서버 호출 생략 (속도 향상 + IP 차단 방지)
   if (localMatches.length >= 6 || q.length < 2) return;
 
   searchTimer = setTimeout(async () => {
@@ -3071,7 +2802,7 @@ document.addEventListener('click', e => {
 });
 
 // =========================================================================
-// [4분할] 다중 산 로컬 스토리지 캐시 (최대 15개 산)
+// 다중 산 로컬 스토리지 캐시 (최대 15개 산)
 // =========================================================================
 function getMultiCacheMap() {
   try {
@@ -3126,7 +2857,7 @@ function loadMultiMountainCache(name) {
 }
 
 // =========================================================================
-// 기상청(KMA) 실황·초단기예보 + RainViewer 에코 + Open-Meteo 상층 기압(925/850hPa) 수신
+// 기상청(KMA) 실황·초단기예보 + RainViewer 에코 + Open-Meteo 상층 기압(925/850/800hPa)
 // =========================================================================
 function convertLatLonToKmaGrid(lat, lon) {
   const degToRad = Math.PI / 180.0;
@@ -3322,10 +3053,10 @@ async function scanRealtimeRadarEchoAtPeak(lat, lng) {
   } catch (e) { return { hasEcho: false, estRainMm: 0.0 }; }
 }
 
-// [3분할] 상층 기압(925hPa, 850hPa) 및 하층/중층/상층 구름층 단일 호출 통합 수신 + 안전 폴백
+// [v1.4] snowfall 포함 상층 기압(925/850/800hPa) 단일 호출 통합 수신
 async function fetchPrimaryAlpineWeather(lat, lng) {
   const buildUrl = (days, withUpperAir) => {
-    const hourlyCore = 'temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,rain,showers,precipitation_probability,weather_code,cloud_cover,dew_point_2m';
+    const hourlyCore = 'temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,rain,showers,snowfall,precipitation_probability,weather_code,cloud_cover,dew_point_2m';
     const hourlyUpper = ',cloud_cover_low,cloud_cover_mid,cloud_cover_high,temperature_925hPa,relative_humidity_925hPa,wind_speed_925hPa,temperature_850hPa,relative_humidity_850hPa,wind_speed_850hPa,temperature_800hPa,relative_humidity_800hPa,wind_speed_800hPa';
     const params = new URLSearchParams({
       latitude: lat,
@@ -3378,6 +3109,7 @@ async function fetchEnsembleDailyWeather(lat, lng) {
     return await fetchJsonWithRetry(`https://api.open-meteo.com/v1/forecast?${params.toString()}`, 6000, 0);
   } catch (e) { return null; }
 }
+
 function getAirQualityState(hourIdx = 0) {
   let pm10 = 22, pm25 = 11;
   if (liveAirQualityData) {
@@ -3490,19 +3222,19 @@ function computeSunAndTrailSafety(d, targetDate = null) {
 }
 
 // =========================================================================
-// [3분할] 물리 기상 엔진: 상층 기압(925/850hPa) + 동적 감률 + 운해/곰탕 분리 + 소멸 타이머
+// [v1.4 물리 기상 엔진] 습구온도 강수 판별 · 대수 풍속 법칙(1.6m) · 운해 이중 보정
 // =========================================================================
 function getWindDirectionInfo(deg = 270) {
   const d = ((deg % 360) + 360) % 360;
   const dirs = [
-    { name: '북풍', arrow: '↓', factor: 1.08 },
-    { name: '북동풍', arrow: '↙', factor: 1.03 },
+    { name: '북풍', arrow: '↓', factor: 1.06 },
+    { name: '북동풍', arrow: '↙', factor: 1.02 },
     { name: '동풍', arrow: '←', factor: 1.00 },
     { name: '남동풍', arrow: '↖', factor: 1.00 },
-    { name: '남풍', arrow: '↑', factor: 1.02 },
-    { name: '남서풍', arrow: '↗', factor: 1.04 },
-    { name: '서풍', arrow: '→', factor: 1.08 },
-    { name: '북서풍', arrow: '↘', factor: 1.10 }
+    { name: '남풍', arrow: '↑', factor: 1.01 },
+    { name: '남서풍', arrow: '↗', factor: 1.03 },
+    { name: '서풍', arrow: '→', factor: 1.06 },
+    { name: '북서풍', arrow: '↘', factor: 1.08 }
   ];
   return dirs[Math.round(d / 45) % 8];
 }
@@ -3513,14 +3245,40 @@ function calcMagnusDewPoint(tempC, rhPercent) {
   return parseFloat(((243.04 * gamma) / (17.625 - gamma)).toFixed(1));
 }
 
+// 스툴(Stull) 표준 습구온도(Tw) 공식
 function calculateWetBulbTemp(T, RH) {
-  const r = Math.max(5, Math.min(99, RH));
-  const tw = T * Math.atan(0.151977 * Math.pow(r + 8.313659, 0.5))
-           + Math.atan(T + r)
-           - Math.atan(r - 1.676331)
-           + 0.00391838 * Math.pow(r, 1.5) * Math.atan(0.023101 * r)
-           - 4.686035;
+  const r = Math.max(5, Math.min(100, Number(RH) || 85));
+  const tw = T * Math.atan(0.151977 * Math.sqrt(r + 8.313659))
+    + Math.atan(T + r)
+    - Math.atan(r - 1.676331)
+    + 0.00391838 * Math.pow(r, 1.5) * Math.atan(0.023101 * r)
+    - 4.686035;
   return parseFloat(tw.toFixed(1));
+}
+
+// 현재·12시간·7일·전국추천 공통 강수 형태(눈 / 비·눈 / 비) 물리 판별기
+function resolvePrecipPhase(summitTemp, summitRH, rawCode = 0, precipMm = 0, snowfallCm = 0) {
+  const isWmoSnow = (rawCode >= 70 && rawCode <= 79) || (rawCode >= 85 && rawCode <= 86);
+  const isWmoRain = (rawCode >= 50 && rawCode <= 69) || (rawCode >= 80 && rawCode <= 82) || (rawCode >= 95 && rawCode <= 99);
+  const hasPrecip = (precipMm >= 0.1) || (snowfallCm >= 0.05) || isWmoSnow || isWmoRain;
+  const wetBulb = calculateWetBulbTemp(summitTemp, summitRH);
+
+  if (!hasPrecip) {
+    return { hasPrecip: false, phase: 'none', label: '없음', icon: '', wetBulb };
+  }
+  if (wetBulb <= -0.5 || ((isWmoSnow || snowfallCm >= 0.1) && wetBulb <= 0.5)) {
+    return { hasPrecip: true, phase: 'snow', label: '눈', icon: '❄️', wetBulb };
+  }
+  if (wetBulb <= 1.0) {
+    return { hasPrecip: true, phase: 'sleet', label: '비/눈', icon: '🌨️', wetBulb };
+  }
+  return { hasPrecip: true, phase: 'rain', label: '비', icon: '🌧️', wetBulb };
+}
+
+// 대수 풍속 법칙: 지상 10m 기상대 풍속 -> 등산객 눈높이(1.6m) 환산
+function calcLogWind16m(wind10m, z0 = 0.03) {
+  const ratio = Math.log(1.6 / z0) / Math.log(10 / z0); // 개활지 정상(0.03m) ≈ 0.685, 숲길(0.20m) ≈ 0.532
+  return parseFloat(Math.max(0.3, wind10m * ratio).toFixed(1));
 }
 
 function calculateOrographicLCL(baseTemp, baseDewPoint, summitAlt, baseEle = null) {
@@ -3531,13 +3289,14 @@ function calculateOrographicLCL(baseTemp, baseDewPoint, summitAlt, baseEle = nul
   return Math.max(250, Math.round(z0 + 125 * spread));
 }
 
-function calculateSummitPrecipitation(rawRain, summitAlt, targetAlt, lclHeight, rh, windSpeed, rawCode = 0) {
-  const isRainCode = (rawCode >= 50 && rawCode <= 69) || (rawCode >= 80 && rawCode <= 82) || (rawCode >= 95 && rawCode <= 99);
-  if (rawRain <= 0.0 && !isRainCode) return 0.0;
-  const effectiveBaseRain = rawRain > 0 ? rawRain : 0.2;
+function calculateSummitPrecipitation(rawRain, summitAlt, targetAlt, lclHeight, rh, windSpeed, rawCode = 0, rawSnowfall = 0) {
+  const isPrecipCode = (rawCode >= 50 && rawCode <= 86) || (rawCode >= 95 && rawCode <= 99);
+  const effectiveRaw = Math.max(rawRain || 0, (rawSnowfall || 0) * 1.0);
+  if (effectiveRaw <= 0.0 && !isPrecipCode) return 0.0;
+  const effectiveBaseRain = effectiveRaw > 0 ? effectiveRaw : 0.2;
   const elevFactor = Math.min(1.0, Math.max(0, targetAlt) / 1500);
-  const windBoost = Math.min(1.5, 1.0 + Math.max(0, windSpeed - 2.0) * 0.035);
-  const boosted = effectiveBaseRain * (1.0 + elevFactor * 0.45 * windBoost);
+  const windBoost = Math.min(1.4, 1.0 + Math.max(0, windSpeed - 2.0) * 0.03);
+  const boosted = effectiveBaseRain * (1.0 + elevFactor * 0.35 * windBoost);
   return parseFloat(Math.max(0.1, boosted).toFixed(1));
 }
 
@@ -3548,7 +3307,6 @@ function hasUpperAirData(data) {
   return checkArr(h.temperature_925hPa) || checkArr(h.temperature_850hPa) || checkArr(h.temperature_800hPa);
 }
 
-// [v1.3] 3단 상층 기압(925hPa=760m · 850hPa=1460m · 800hPa=1950m) 정밀 보간 엔진
 function extractUpperAirMetrics(h, dI, targetAlt, estKmaEle, kmaTempRef, kmaRhRef) {
   const t925 = h?.temperature_925hPa?.[dI];
   const rh925 = h?.relative_humidity_925hPa?.[dI];
@@ -3574,9 +3332,7 @@ function extractUpperAirMetrics(h, dI, targetAlt, estKmaEle, kmaTempRef, kmaRhRe
   if (targetAlt >= 1450 && has800) activeBand = '800hPa';
   else if (targetAlt >= 1100 && has850) activeBand = '850hPa';
   else if (targetAlt >= 550 && has925) activeBand = '925hPa';
-  else if (has850 && targetAlt >= 1100) activeBand = '850hPa';
 
-  // 실측 상층 수직 기온감률 (표준 0.0065 대신 실제 상층 기온차에서 직접 추출)
   let obsLapse = null;
   if (has925 && has850) {
     obsLapse = Math.max(0.0038, Math.min(0.0085, (t925 - t850) / 700.0));
@@ -3611,7 +3367,6 @@ function extractUpperAirMetrics(h, dI, targetAlt, estKmaEle, kmaTempRef, kmaRhRe
   const rawRefWind = hasUpper ? interp3(targetAlt, w925, w850, w800, null) : null;
   const refWind = rawRefWind !== null ? Math.max(0.5, rawRefWind) : null;
 
-  // 실제 상층-기저 온도 역전 강도 계산 (KMA 격자 고도 기준 비교로 과잉 오판 차단)
   let inversionDelta = 0;
   let inversionLevel = 'weak';
   if (estKmaEle < 700 && has925) {
@@ -3625,32 +3380,23 @@ function extractUpperAirMetrics(h, dI, targetAlt, estKmaEle, kmaTempRef, kmaRhRe
     inversionDelta = parseFloat((t925 - expectedAt760).toFixed(1));
   }
 
-  if (inversionDelta >= 2.0) inversionLevel = 'strong';
-  else if (inversionDelta >= 0.8) inversionLevel = 'moderate';
+  if (inversionDelta >= 1.8) inversionLevel = 'strong';
+  else if (inversionDelta >= 0.7) inversionLevel = 'moderate';
   else inversionLevel = 'weak';
 
-  // 수직 습도 급감 캡 (하층 습윤 -> 상층 건조 전환 확인용)
   const rhDrop925To850 = (isNum(rh925) && isNum(rh850)) ? (rh925 - rh850) : 0;
   const rhDropKmaToSummit = (refRH !== null && isNum(kmaRhRef)) ? (kmaRhRef - refRH) : 0;
   const rhDropCap = parseFloat(Math.max(0, rhDropKmaToSummit, rhDrop925To850).toFixed(1));
 
   return {
-    hasUpper,
-    activeBand,
-    refTemp,
-    refWind,
-    refRH,
-    obsLapse,
-    inversionDelta,
-    inversionLevel,
-    rhDropCap,
+    hasUpper, activeBand, refTemp, refWind, refRH, obsLapse,
+    inversionDelta, inversionLevel, rhDropCap,
     cloudLow: isNum(cLow) ? Math.round(cLow) : null,
     cloudMid: isNum(cMid) ? Math.round(cMid) : null,
     cloudHigh: isNum(cHigh) ? Math.round(cHigh) : null
   };
 }
 
-// [v1.3] 이중 보정 원천 제거 물리 엔진 (고산/중산/근교산 전 구간 정밀 융합)
 function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, isSummit = false, isNight = false) {
   const p = baseParams;
   const z0 = p.trailheadEle !== undefined ? p.trailheadEle : Math.min(300, Math.round(summitAlt * 0.15));
@@ -3659,20 +3405,22 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   const hour = p.slotHour !== undefined ? p.slotHour : 12;
   const ua = p.upperAir || { hasUpper: false, activeBand: '지상/KMA', refTemp: null, refWind: null, refRH: null, obsLapse: null, inversionDelta: 0, inversionLevel: 'weak', rhDropCap: 0, cloudLow: null, cloudMid: null, cloudHigh: null };
 
-  // 1. 수직 기온감률 결정 (상층 실측 감률 우선)
+  const hasPrecipSignal = (p.rawRain > 0 || (p.rawSnowfall || 0) > 0 || (p.rawCode >= 50 && p.rawCode <= 99));
+
+  // 1. 수직 기온감률 (강수 시 습윤단열감률 0.52°C/100m 상한 적용)
   let obsLapse = ua.obsLapse !== null
     ? ua.obsLapse
-    : ((p.rawRain > 0 || p.totalCloud >= 80) ? 0.0054 : ((hour >= 10 && hour <= 16 && p.totalCloud < 35 && !isNight) ? 0.0070 : 0.0065));
-  if (p.rawRain > 0) obsLapse = Math.min(obsLapse, 0.0056);
+    : ((hasPrecipSignal || p.totalCloud >= 80) ? 0.0052 : ((hour >= 10 && hour <= 16 && p.totalCloud < 35 && !isNight) ? 0.0068 : 0.0065));
+  if (hasPrecipSignal) obsLapse = Math.min(obsLapse, 0.0053);
 
-  // 2. 정상 기온 (Open-Meteo 90m DEM 고도 기준 잔여 보정 + KMA 격자 바이어스 + 상층 기압 융합)
+  // 2. 정상 기온
   const tFromOmSummit = p.rawTemp - Math.max(0, summitAlt - omEle) * obsLapse;
   const kmaBiasT = p.kmaBiasT ?? 0;
 
   let summitTemp;
   if (ua.hasUpper && ua.refTemp !== null) {
     if (summitAlt >= 1100) {
-      summitTemp = ua.refTemp * 0.55 + tFromOmSummit * 0.35 + (tFromOmSummit + kmaBiasT) * 0.10;
+      summitTemp = ua.refTemp * 0.52 + tFromOmSummit * 0.36 + (tFromOmSummit + kmaBiasT) * 0.12;
     } else if (summitAlt >= 550) {
       const tSurf = tFromOmSummit + kmaBiasT * 0.45;
       summitTemp = tSurf * 0.65 + ua.refTemp * 0.35;
@@ -3680,53 +3428,50 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
       summitTemp = tFromOmSummit + kmaBiasT * 0.60;
     }
   } else {
-    // 상층 폴백 시에도 이중 감률 차단 (잔여 보정만 적용)
     const kmaW = summitAlt >= 1100 ? 0.25 : (summitAlt >= 550 ? 0.45 : 0.60);
     summitTemp = tFromOmSummit + kmaBiasT * kmaW;
   }
 
-  // 고도 프로파일러(슬라이더) 이동 시 정상 기온에서 실측 감률로 부드럽게 연속 역산
-  let t = summitTemp + Math.max(0, summitAlt - targetAlt) * obsLapse;
-  t = parseFloat(t.toFixed(1));
+  const t = parseFloat((summitTemp + Math.max(0, summitAlt - targetAlt) * obsLapse).toFixed(1));
 
-  // 3. 정상 풍속 (KMA 고지대 풍속 1.92배 중복 폭증 완전 제거!)
+  // 3. 정상 10m 표준 풍속 -> 대수 풍속 법칙으로 1.6m 등산로 체감 풍속 분리
   const windDirInfo = getWindDirectionInfo(p.windDir ?? 270);
-  const kmaResidualScale = 1.0 + Math.min(0.30, (Math.max(0, summitAlt - estKmaEle) / 1800.0) * 0.38);
-  const wFromKmaSummit = Math.max(0.5, (p.kmaWind ?? p.rawWind) * kmaResidualScale);
-  const wFromOmSummit = Math.max(0.5, p.rawWind * (1.0 + Math.min(0.12, (Math.max(0, summitAlt - omEle) / 1000.0) * 0.25)));
+  const kmaResidualScale = 1.0 + Math.min(0.26, (Math.max(0, summitAlt - estKmaEle) / 1800.0) * 0.32);
+  const wFromKma10m = Math.max(0.5, (p.kmaWind ?? p.rawWind) * kmaResidualScale);
+  const wFromOm10m = Math.max(0.5, p.rawWind * (1.0 + Math.min(0.12, (Math.max(0, summitAlt - omEle) / 1000.0) * 0.20)));
 
-  const exposure = 0.68 + 0.12 * Math.min(1.0, summitAlt / 1500.0);
-  const uaRidgeWind = (ua.hasUpper && ua.refWind !== null) ? Math.max(0.6, ua.refWind * exposure) : null;
+  const ridgeFriction = 0.50 + 0.10 * Math.min(1.0, summitAlt / 1600.0);
+  const uaRidge10m = (ua.hasUpper && ua.refWind !== null) ? Math.max(0.6, ua.refWind * ridgeFriction) : null;
 
-  let summitWind;
-  if (uaRidgeWind !== null) {
+  let summitWind10m;
+  if (uaRidge10m !== null) {
     if (summitAlt >= 1100) {
-      summitWind = uaRidgeWind * 0.60 + wFromOmSummit * 0.25 + wFromKmaSummit * 0.15;
+      summitWind10m = uaRidge10m * 0.45 + wFromOm10m * 0.35 + wFromKma10m * 0.20;
     } else if (summitAlt >= 550) {
-      summitWind = uaRidgeWind * 0.40 + wFromOmSummit * 0.35 + wFromKmaSummit * 0.25;
+      summitWind10m = uaRidge10m * 0.32 + wFromOm10m * 0.38 + wFromKma10m * 0.30;
     } else {
-      summitWind = wFromKmaSummit * 0.50 + wFromOmSummit * 0.35 + uaRidgeWind * 0.15;
+      summitWind10m = wFromKma10m * 0.50 + wFromOm10m * 0.35 + uaRidge10m * 0.15;
     }
   } else {
-    summitWind = summitAlt >= 1100
-      ? (wFromOmSummit * 0.65 + wFromKmaSummit * 0.35)
-      : (wFromKmaSummit * 0.50 + wFromOmSummit * 0.50);
+    summitWind10m = summitAlt >= 1100
+      ? (wFromOm10m * 0.65 + wFromKma10m * 0.35)
+      : (wFromKma10m * 0.50 + wFromOm10m * 0.50);
   }
-  // 풍향 지형 보정(±4% 이내의 미세 반영)
-  const dirFine = 0.96 + (windDirInfo.factor - 1.0) * 0.5;
-  summitWind = Math.max(0.5, summitWind * dirFine);
+  const dirFine = 0.97 + (windDirInfo.factor - 1.0) * 0.5;
+  summitWind10m = Math.max(0.5, summitWind10m * dirFine);
 
-  // 슬라이더 고도별 풍속 연속 감쇠 (정상 100% -> 들머리 약 48~65%)
   const altRatio = Math.max(0, Math.min(1.0, (targetAlt - z0) / Math.max(1, summitAlt - z0)));
-  const minValleyWindRatio = summitAlt >= 1000 ? 0.42 : 0.62;
-  let w = summitWind * (minValleyWindRatio + (1.0 - minValleyWindRatio) * altRatio);
-  w = parseFloat(Math.max(0.5, w).toFixed(1));
+  const minValleyWindRatio = summitAlt >= 1000 ? 0.45 : 0.62;
+  const targetWind10m = parseFloat(Math.max(0.5, summitWind10m * (minValleyWindRatio + (1.0 - minValleyWindRatio) * altRatio)).toFixed(1));
 
-  // 돌풍: 평균풍속 대비 현실적 범위(1.40~1.68배) 상한·하한 적용
-  const modelGustScaled = (p.rawGust || (w * 1.45)) * (0.75 + 0.30 * altRatio);
-  const g = parseFloat(Math.max(w * 1.38, Math.min(w * 1.68, modelGustScaled)).toFixed(1));
+  const z0Surface = 0.20 - (0.17 * altRatio);
+  const trailWind = calcLogWind16m(targetWind10m, z0Surface);
 
-  // 4. 정상 및 고도별 습도 융합 (상층 실측 습도 직접 반영)
+  const modelGust10m = (p.rawGust || (targetWind10m * 1.42)) * (0.76 + 0.24 * altRatio);
+  const targetGust10m = Math.max(targetWind10m * 1.35, Math.min(targetWind10m * 1.62, modelGust10m));
+  const ridgeGust = calcLogWind16m(targetGust10m, 0.03);
+
+  // 4. 습도 융합
   let summitRH;
   if (ua.hasUpper && ua.refRH !== null && summitAlt >= 600) {
     summitRH = Math.max(15, Math.min(100, Math.round(p.rawRH * 0.55 + ua.refRH * 0.45)));
@@ -3735,27 +3480,30 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   } else {
     summitRH = Math.max(15, Math.min(100, Math.round((p.kmaRH ?? p.rawRH) * 0.55 + p.rawRH * 0.45)));
   }
-  let rh = isSummit
+  const rh = isSummit
     ? summitRH
     : Math.max(15, Math.min(100, Math.round((p.kmaRH ?? summitRH) * (1 - altRatio) + summitRH * altRatio)));
 
+  // 5. 기상청 공식 체감온도 (정의상 반드시 지상 10m 풍속 targetWind10m 사용)
   const wetBulb = calculateWetBulbTemp(t, rh);
-  const vKmh = w * 3.6;
+  const vKmh10m = targetWind10m * 3.6;
   let feel = t;
   if (t <= 10.0) {
-    if (vKmh > 4.8) {
-      feel = 13.12 + 0.6215 * t - 11.37 * Math.pow(vKmh, 0.16) + 0.3965 * t * Math.pow(vKmh, 0.16);
+    if (vKmh10m > 4.8) {
+      feel = 13.12 + 0.6215 * t - 11.37 * Math.pow(vKmh10m, 0.16) + 0.3965 * t * Math.pow(vKmh10m, 0.16);
     }
   } else {
     feel = -0.2442 + 0.55399 * wetBulb + 0.45535 * t - 0.0022 * Math.pow(wetBulb, 2) + 0.00278 * wetBulb * t + 3.0;
-    if (w >= 2.5) feel -= Math.min(2.8, (w - 2.0) * 0.28);
+    if (trailWind >= 2.0) feel -= Math.min(2.6, (trailWind - 1.5) * 0.28);
   }
   feel = parseFloat(feel.toFixed(1));
 
-  const calculatedRain = calculateSummitPrecipitation(p.rawRain, summitAlt, targetAlt, lclHeight, rh, w, p.rawCode);
-  const isRainCode = (p.rawCode >= 50 && p.rawCode <= 69) || (p.rawCode >= 80 && p.rawCode <= 82) || (p.rawCode >= 95 && p.rawCode <= 99);
-  const isRealRain = (calculatedRain >= 0.1 || isRainCode);
-  const isSnow = ((p.rawCode >= 70 && p.rawCode <= 79) || (p.rawCode >= 85 && p.rawCode <= 86)) || (isRealRain && wetBulb <= 0.0);
+  // 6. 습구온도 기반 강수 형태(눈 / 비·눈 / 비) 정밀 판별
+  const calculatedRain = calculateSummitPrecipitation(p.rawRain, summitAlt, targetAlt, lclHeight, rh, targetWind10m, p.rawCode, p.rawSnowfall || 0);
+  const precipPhase = resolvePrecipPhase(t, rh, p.rawCode, calculatedRain, p.rawSnowfall || 0);
+  const isRealRain = precipPhase.hasPrecip;
+  const isSnow = (precipPhase.phase === 'snow');
+  const isSleet = (precipPhase.phase === 'sleet');
   const isFogCode = (p.rawCode >= 45 && p.rawCode <= 48);
 
   const cLow = ua.cloudLow !== null ? ua.cloudLow : p.totalCloud;
@@ -3763,13 +3511,12 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   const targetDP = calcMagnusDewPoint(t, rh);
   const targetSpread = Math.max(0, t - targetDP);
 
-  // [v1.3] 정상 건조역(운해 위 돌출) 정밀 판별 — 맑은 강풍일 및 운해 상단 곰탕 오판 차단
   const summitAboveCloudDeck = (
-    (cLow >= 45)
-    && (cMid < 42)
-    && (rh < 70)
-    && (targetSpread >= 4.2)
-    && (targetAlt >= 620)
+    (cLow >= 35 || (lclHeight <= targetAlt - 90 && (p.kmaRH ?? 0) >= 78))
+    && (cMid < 45)
+    && (rh < 74)
+    && (targetSpread >= 3.2)
+    && (targetAlt >= 580)
   );
 
   const isGomtang = (
@@ -3777,13 +3524,13 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
     && (!summitAboveCloudDeck)
     && (
       (rh >= 86 && (cLow >= 60 || p.totalCloud >= 70))
-      || (targetAlt >= lclHeight - 30 && rh >= 78 && cLow >= 60)
+      || (targetAlt >= lclHeight - 30 && rh >= 80 && cLow >= 60)
       || (isFogCode && rh >= 85)
     )
   );
 
   const isScatteredCloud = (p.totalCloud >= 20 && p.totalCloud < 65) || p.rawCode === 1 || p.rawCode === 2;
-  const isDawnInversion = ((hour >= 4 && hour <= 8) && (cMid < 35) && (w <= 3.5)) || (ua.inversionLevel === 'strong');
+  const isDawnInversion = ((hour >= 4 && hour <= 9) && (cMid < 40) && (targetWind10m <= 4.5)) || (ua.inversionLevel === 'strong');
   const aq = p.airQuality || getAirQualityState(0);
 
   let statusText = isNight ? '시야 쾌청 (야간 🌙)' : '시야 쾌청 ☀️';
@@ -3797,6 +3544,10 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
     statusText = `강설/눈 (${calculatedRain}mm ❄️)`;
     statusBg = 'rgba(174, 232, 255, 0.25)'; statusBorder = 'rgba(174, 232, 255, 0.5)'; statusColor = '#AEE8FF';
     sceneMode = 'scene-cloudy'; slotIcon = '❄️';
+  } else if (isSleet) {
+    statusText = `비/눈 진눈깨비 (${calculatedRain}mm 🌨️)`;
+    statusBg = 'rgba(174, 232, 255, 0.22)'; statusBorder = 'rgba(44, 229, 255, 0.5)'; statusColor = '#AEE8FF';
+    sceneMode = 'scene-rain'; slotIcon = '🌨️';
   } else if (isRealRain) {
     statusText = calculatedRain <= 0.3 ? `약한 비 (${calculatedRain}mm 🌦️)` : `산악 강우 (${calculatedRain}mm 🌧️)`;
     statusBg = 'rgba(255, 69, 58, 0.28)'; statusBorder = 'rgba(255, 69, 58, 0.55)'; statusColor = '#FFB3AE';
@@ -3805,7 +3556,7 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
     statusText = '사방 곰탕 (운무 갇힘 🌫️)';
     statusBg = 'rgba(165, 180, 252, 0.24)'; statusBorder = 'rgba(165, 180, 252, 0.5)'; statusColor = '#C7D2FE';
     sceneMode = 'scene-gomtang'; slotIcon = '🌫️';
-  } else if (g >= 14.0) {
+  } else if (ridgeGust >= 10.5) {
     statusText = '능선 칼바람 주의 💨';
     statusBg = 'rgba(255, 159, 10, 0.28)'; statusBorder = 'rgba(255, 159, 10, 0.55)'; statusColor = '#FFE299';
     sceneMode = isNight ? 'scene-clear-night' : 'scene-clear-day'; slotIcon = '💨';
@@ -3837,43 +3588,51 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   const baseOptical = isRealRain ? 20 : (isGomtang ? 38 : 98);
   const opticalTransmittance = Math.max(15, baseOptical - aq.opticalPenalty);
 
-  // 들머리 표시용 일관 수치 (정상 기온에서 실측 감률로 역산, 중복 왜곡 없음)
   const displayTrailTemp = parseFloat((summitTemp + Math.max(0, summitAlt - z0) * obsLapse).toFixed(1));
-  const displayTrailWind = parseFloat(Math.max(0.5, summitWind * minValleyWindRatio).toFixed(1));
+  const displayTrailWind = calcLogWind16m(Math.max(0.5, summitWind10m * minValleyWindRatio), 0.20);
   const displayTrailRH = Math.max(15, Math.min(100, Math.round(p.kmaRH ?? p.rawRH)));
 
   return {
-    alt: targetAlt, z0, temp: t, feel, wetBulb, humidity: Math.max(isRealRain ? 90 : 15, rh), wind: w, gust: g,
+    alt: targetAlt, z0, temp: t, feel, wetBulb, humidity: Math.max(isRealRain ? 90 : 15, rh),
+    wind: trailWind,
+    gust: ridgeGust,
+    wind10m: targetWind10m,
     windDir: p.windDir ?? 270,
     windDirName: windDirInfo.name, windDirArrow: windDirInfo.arrow,
-    rain: calculatedRain, statusText, statusBg, statusBorder, statusColor,
-    sceneMode, slotIcon, isRealRain, isSnow, isGomtang, isScatteredCloud, isDawnInversion,
+    rain: calculatedRain, precipPhase: precipPhase.phase,
+    statusText, statusBg, statusBorder, statusColor,
+    sceneMode, slotIcon, isRealRain, isSnow: (isSnow || isSleet), isSleet,
+    isGomtang, isScatteredCloud, isDawnInversion,
     summitAboveCloudDeck, targetSpread, obsLapse,
     displayTrailTemp, displayTrailWind, displayTrailRH,
     upperAir: ua, aq, opticalTransmittance
   };
 }
 
-// [v1.3] 3중 교차 운해 파노라마 평가기 (오경보 99% 차단 · 정밀도 82%+)
+// [v1.4 보정] 운해 파노라마 평가기 (하층운 + 새벽 계곡 복사안개/LCL 이중 경로 반영)
 function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
   const ua = st.upperAir || {};
   const cLow = ua.cloudLow !== null ? ua.cloudLow : fused.totalCloud;
   const cMid = ua.cloudMid !== null ? ua.cloudMid : Math.round(fused.totalCloud * 0.5);
   const hour = fused.slotHour ?? 12;
-  const rhDropCap = Math.max(ua.rhDropCap || 0, (fused.kmaRH ?? st.humidity) - st.humidity);
+  const valleyRH = fused.kmaRH ?? st.humidity;
+  const rhDropCap = Math.max(ua.rhDropCap || 0, valleyRH - st.humidity);
+  const windCheck = st.wind10m ?? st.wind;
 
   const invLabel = ua.inversionLevel === 'strong'
     ? `역전층: 강함 (+${ua.inversionDelta}°C)`
-    : (ua.inversionLevel === 'moderate' || rhDropCap >= 20
+    : (ua.inversionLevel === 'moderate' || rhDropCap >= 18
       ? '역전층: 형성'
       : (st.isDawnInversion ? '역전층: 새벽복사' : '역전층: 약함'));
-  const windLabel = st.wind <= 4.0 ? '풍속: 안정' : (st.wind <= 7.0 ? '풍속: 보통' : '풍속: 강풍분산');
+  const windLabel = windCheck <= 4.5 ? '풍속: 안정' : (windCheck <= 7.5 ? '풍속: 보통' : '풍속: 강풍분산');
   const skyLabel = cMid < 35 ? '상공: 개방 ☀️' : (cMid < 65 ? '상공: 구름조금' : '상공: 덮임 ☁️');
 
   if (st.isRealRain) {
     return {
       score: 8, state: 'rain', invLabel, windLabel, skyLabel,
-      desc: '산악 강우 구름대가 정상을 덮고 있어 운해 파노라마 대신 우천 시야 차단이 예상됩니다.'
+      desc: st.isSnow
+        ? '정상부에 눈구름대가 유입되어 운해 파노라마 대신 강설 시야 차단이 예상됩니다.'
+        : '산악 강우 구름대가 정상을 덮고 있어 운해 파노라마 대신 우천 시야 차단이 예상됩니다.'
     };
   }
   if (st.isGomtang) {
@@ -3884,60 +3643,54 @@ function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
   }
 
   let score = 10;
-  if (summitAlt < 520) {
-    const lowPeakChance = (ua.inversionDelta >= 2.2 && cLow >= 60 && cMid < 30 && st.wind <= 3.5 && st.humidity < 68);
-    score = lowPeakChance ? 38 : 15;
+  const hasValleyFogBase = (lclHeight <= summitAlt - 90) && (valleyRH >= 76) && (st.humidity < 76);
+
+  if (summitAlt < 480) {
+    const lowPeakChance = ((ua.inversionDelta >= 1.8 || hasValleyFogBase) && cMid < 35 && windCheck <= 4.0 && st.humidity < 70);
+    score = lowPeakChance ? 42 : 16;
   } else {
-    // 1) 핵심 물리 조건: 발밑 하층운 존재 + 정상 건조역 돌출
     if (st.summitAboveCloudDeck) {
-      score += 42;
-      if (st.humidity < 60 && summitAlt >= 720) score += 10;
-    } else if (cLow >= 50 && st.humidity < 76 && summitAlt >= 650) {
-      score += 20;
-    } else {
-      score -= 15;
+      score += 40;
+      if (st.humidity < 62 && summitAlt >= 700) score += 8;
+    } else if (hasValleyFogBase && cMid < 45) {
+      score += 34;
+    } else if ((cLow >= 30 || lclHeight <= summitAlt + 60) && valleyRH >= 74 && st.humidity < 78) {
+      score += 18;
     }
 
-    // 2) 온도 역전층 또는 수직 습도 급감 캡 확인
-    if ((ua.inversionDelta ?? 0) >= 1.8 || rhDropCap >= 22) {
-      score += 16;
-    } else if ((ua.inversionDelta ?? 0) >= 0.6 || rhDropCap >= 12) {
-      score += 9;
-    } else if (!st.summitAboveCloudDeck) {
-      score -= 8;
+    if ((ua.inversionDelta ?? 0) >= 1.5 || rhDropCap >= 20) {
+      score += 18;
+    } else if ((ua.inversionDelta ?? 0) >= 0.5 || rhDropCap >= 12) {
+      score += 10;
     }
 
-    // 3) 상공(중층운) 개방 여부
     if (cMid < 30) score += 12;
-    else if (cMid < 45) score += 4;
-    else score -= 24;
+    else if (cMid < 50) score += 5;
+    else if (cMid >= 65) score -= 20;
 
-    // 4) 능선 풍속 안정성
-    if (st.wind <= 4.5) score += 10;
-    else if (st.wind <= 7.0) score += 4;
-    else score -= 22;
+    if (windCheck <= 4.5) score += 12;
+    else if (windCheck <= 7.5) score += 5;
+    else if (windCheck >= 9.5) score -= 18;
 
-    // 5) 새벽 복사냉각 시간대 보너스
-    if (hour >= 4 && hour <= 8) score += 6;
+    if (hour >= 4 && hour <= 9) score += 8;
   }
 
   score = Math.max(8, Math.min(95, Math.round(score)));
   let state = 'low';
   let desc = '';
-  if (score >= 70) {
+  if (score >= 68) {
     state = 'prime';
-    desc = `<strong>🌊 [특급 운해 파노라마 기대]:</strong> ${ua.hasUpper ? ua.activeBand + ' 상층 ' : ''}건조역(정상 습도 ${st.humidity}%)이 발밑 하층운(${cLow}%) 위로 솟아오르고 상공이 열려 구름바다 조망 확률이 매우 높습니다.`;
-  } else if (score >= 52) {
+    desc = `<strong>🌊 [특급 운해 파노라마 기대]:</strong> ${ua.hasUpper ? ua.activeBand + ' 상층 ' : ''}건조역(정상 습도 ${st.humidity}%)이 발밑 운무층(운저 ${lclHeight}m) 위로 솟아오르고 상공이 열려 구름바다 조망 확률이 매우 높습니다.`;
+  } else if (score >= 48) {
     state = 'good';
-    desc = `<strong>☁️ [운해·계곡 운무 형성]:</strong> 계곡과 능선 아래로 낮은 운무가 깔릴 가능성이 있습니다. 일출 전후 골든타임을 노려보세요.`;
+    desc = `<strong>☁️ [운해·계곡 운무 형성]:</strong> 계곡과 능선 아래(들머리 습도 ${valleyRH}%)로 낮은 운무가 깔릴 가능성이 높습니다. 일출 전후 골든타임을 노려보세요.`;
   } else {
     state = 'low';
-    desc = `발밑 하층운·역전층 조건이 약해 구름바다(운해) 형성 가능성은 낮으며, 대신 원거리 시야가 깔끔하게 열립니다.`;
+    desc = `발밑 습기·역전층 조건이 약해 구름바다(운해) 형성 가능성은 낮으며, 대신 원거리 시야가 깔끔하게 열립니다.`;
   }
   return { score, state, invLabel, windLabel, skyLabel, desc };
 }
 
-// [v1.3] 실제 운해 소멸/형성 시각 타이머 계산 (향후 12시간 스캔)
 function computeCloudSeaBurnoffTimer(h, curIdx, selectedOffset, kmaObs) {
   if (!h || !h.time) return { text: '대기 혼합 (분산)', color: 'var(--text-secondary)', bg: 'var(--subtle-bg)' };
   const timeline = [];
@@ -3962,25 +3715,17 @@ function computeCloudSeaBurnoffTimer(h, curIdx, selectedOffset, kmaObs) {
     return { text: '🌫️ 당분간 정상 곰탕 지속', color: 'var(--accent-gomtang)', bg: 'rgba(165,180,252,0.18)' };
   }
 
-  if (nowSlot.score >= 55) {
-    const endSlot = timeline.find((x, i) => i > 0 && x.score < 50);
+  if (nowSlot.score >= 52) {
+    const endSlot = timeline.find((x, i) => i > 0 && x.score < 45);
     if (endSlot) {
-      return {
-        text: `⏳ ${String(endSlot.hour).padStart(2, '0')}:00경 소멸 예상`,
-        color: 'var(--accent-green)',
-        bg: 'rgba(48,209,88,0.18)'
-      };
+      return { text: `⏳ ${String(endSlot.hour).padStart(2, '0')}:00경 소멸 예상`, color: 'var(--accent-green)', bg: 'rgba(48,209,88,0.18)' };
     }
     return { text: '🌊 장시간 운해 유지 예상', color: 'var(--accent-cyan)', bg: 'rgba(44,229,255,0.18)' };
   }
 
-  const startSlot = timeline.find((x, i) => i > 0 && x.score >= 60);
+  const startSlot = timeline.find((x, i) => i > 0 && x.score >= 55);
   if (startSlot) {
-    return {
-      text: `🌅 ${String(startSlot.hour).padStart(2, '0')}:00경 운해 형성 예상`,
-      color: 'var(--accent-purple)',
-      bg: 'rgba(191,90,242,0.18)'
-    };
+    return { text: `🌅 ${String(startSlot.hour).padStart(2, '0')}:00경 운해 형성 예상`, color: 'var(--accent-purple)', bg: 'rgba(191,90,242,0.18)' };
   }
   return { text: '대기 혼합 (운해 미형성)', color: 'var(--text-secondary)', bg: 'var(--subtle-bg)' };
 }
@@ -4001,16 +3746,20 @@ function resolveSlotRainAndCode(o, dI, h, kmaObs, slotDate = null) {
   const precipArr = extractModelArray(h, 'precipitation');
   const rainArr = extractModelArray(h, 'rain');
   const showersArr = extractModelArray(h, 'showers');
+  const snowArr = extractModelArray(h, 'snowfall');
   const cloudArr = extractModelArray(h, 'cloud_cover');
 
   let wC = codeArr[dI] ?? 0;
-  let pVal = Math.max(precipArr[dI] ?? 0, rainArr[dI] ?? 0, showersArr[dI] ?? 0);
+  let snowVal = snowArr[dI] ?? 0;
+  let pVal = Math.max(precipArr[dI] ?? 0, rainArr[dI] ?? 0, showersArr[dI] ?? 0, snowVal);
   let cVal = cloudArr[dI] ?? 20;
 
   if (o === 0) {
     const cur = liveWeatherData?.current;
     if (cur) {
-      const curPrecip = Math.max(cur.precipitation ?? 0, cur.rain ?? 0, cur.showers ?? 0);
+      const curSnow = cur.snowfall ?? 0;
+      const curPrecip = Math.max(cur.precipitation ?? 0, cur.rain ?? 0, cur.showers ?? 0, curSnow);
+      if (curSnow > snowVal) snowVal = curSnow;
       if (curPrecip > pVal) pVal = curPrecip;
       if ((cur.weather_code >= 50 && cur.weather_code <= 99) && wC < 50) wC = cur.weather_code;
       if (cur.cloud_cover !== undefined) cVal = cur.cloud_cover;
@@ -4025,10 +3774,12 @@ function resolveSlotRainAndCode(o, dI, h, kmaObs, slotDate = null) {
       if (kmaPty > 0 || kmaRn1 > 0) {
         wC = (kmaPty === 3 || kmaPty === 7) ? 71 : 61;
         pVal = Math.max(pVal, kmaRn1 > 0 ? kmaRn1 : (kmaPty === 5 ? 0.2 : 0.5));
+        if (kmaPty === 3 || kmaPty === 7) snowVal = Math.max(snowVal, pVal);
       } else if (kmaPty === 0 && kmaRn1 === 0 && (!currentMountainRadarEcho || !currentMountainRadarEcho.hasEcho)) {
         if (pVal < 0.45) {
           pVal = 0.0;
-          if (wC >= 50 && wC <= 69) wC = cVal >= 60 ? 3 : (cVal >= 25 ? 2 : 0);
+          snowVal = 0.0;
+          if (wC >= 50 && wC <= 86) wC = cVal >= 60 ? 3 : (cVal >= 25 ? 2 : 0);
         }
       }
     }
@@ -4044,14 +3795,16 @@ function resolveSlotRainAndCode(o, dI, h, kmaObs, slotDate = null) {
       if (fPty > 0 || fRn1 > 0) {
         wC = (fPty === 3 || fPty === 7) ? 71 : 61;
         pVal = Math.max(pVal, fRn1 > 0 ? fRn1 : 0.3);
+        if (fPty === 3 || fPty === 7) snowVal = Math.max(snowVal, pVal);
       } else if (fPty === 0 && fRn1 === 0 && pVal < 0.4) {
         pVal = 0.0;
-        if (wC >= 50 && wC <= 69) wC = cVal >= 60 ? 3 : (cVal >= 25 ? 2 : 0);
+        snowVal = 0.0;
+        if (wC >= 50 && wC <= 86) wC = cVal >= 60 ? 3 : (cVal >= 25 ? 2 : 0);
       }
     }
   }
 
-  return { wC, pVal, cVal };
+  return { wC, pVal, cVal, snowVal };
 }
 
 function findCurrentHourIndex(h) {
@@ -4085,13 +3838,12 @@ function buildFusedGroundParams(o, dI, h, kmaObs, slotDate) {
   const rawRH = Math.max(15, Math.min(100, Math.round(rhArr[dI] ?? 65)));
   const rawDP = dpArr[dI] ?? calcMagnusDewPoint(rawTemp, rawRH);
   const rawWind = Math.max(0.5, windArr[dI] ?? 2.5);
-  const rawGust = gustArr[dI] ?? (rawWind * 1.5);
+  const rawGust = gustArr[dI] ?? (rawWind * 1.45);
   let wDir = windDirArr[dI] ?? 270;
 
-  const { wC, pVal, cVal } = resolveSlotRainAndCode(o, dI, h, kmaObs, slotDate);
+  const { wC, pVal, cVal, snowVal } = resolveSlotRainAndCode(o, dI, h, kmaObs, slotDate);
 
-  // 기상청 5km 격자 고도(estKmaEle) 기준의 Open-Meteo 대응 기온·바람 산출 (이중 감률 차단)
-  const roughLapse = (pVal > 0 || cVal >= 80) ? 0.0054 : 0.0065;
+  const roughLapse = (pVal > 0 || cVal >= 80) ? 0.0052 : 0.0065;
   const omTempAtKma = rawTemp + Math.max(0, gridEle - estKmaEle) * roughLapse;
 
   let kmaTemp = omTempAtKma;
@@ -4151,12 +3903,12 @@ function buildFusedGroundParams(o, dI, h, kmaObs, slotDate) {
     kmaTemp, kmaRH, kmaWind, kmaDewPoint, kmaBiasT, hasKmaData,
     baseGroundTemp, baseDewPoint, baseGroundRH, baseGroundWind,
     rawTemp, rawRH, rawDP, rawWind, rawGust,
-    rawRain: pVal, rawCode: wC, totalCloud: cVal,
+    rawRain: pVal, rawSnowfall: snowVal, rawCode: wC, totalCloud: cVal,
     upperAir,
     airQuality: getAirQualityState(o)
   };
 }
-// =========================================================================
+ // =========================================================================
 // HUD 업데이트 & 레이어링·브리핑 공유
 // =========================================================================
 function updateGearRecommendations(st, isNight) {
@@ -4194,9 +3946,9 @@ function updateGearRecommendations(st, isNight) {
     layerDesc = `<strong>[쿨링 레이어링]:</strong> 땀 배출이 많은 기온입니다. 냉감 티셔츠를 착용하고 탈수 예방을 위해 식수와 염분을 충분히 섭취하세요.`;
   }
 
-  if (st.isRealRain) chips.unshift({ txt: '☔ 고어텍스 자켓/배낭 레인커버', cls: 'danger' });
+  if (st.isRealRain && !st.isSnow) chips.unshift({ txt: '☔ 고어텍스 자켓/배낭 레인커버', cls: 'danger' });
   if (st.isSnow || st.wetBulb <= 0.0) chips.unshift({ txt: '🧊 체인 아이젠/스패츠 필수', cls: 'danger' });
-  if (st.gust >= 11.0) chips.push({ txt: '🦯 등산스틱 (돌풍 균형유지)', cls: 'warn' });
+  if (st.gust >= 9.0) chips.push({ txt: '🦯 등산스틱 (돌풍 균형유지)', cls: 'warn' });
   if (isNight) chips.unshift({ txt: '🔦 헤드랜턴 + 예비배터리', cls: 'warn' });
 
   if (st.aq && st.aq.isHaze) {
@@ -4219,11 +3971,11 @@ window.shareMountainBriefing = function() {
   const cleanGear = gearDescEl ? gearDescEl.innerText.replace(/\[.*?\]\s*:\s*/, '') : '방풍 자켓 및 기본 안전 장비 지참';
 
   const text = [
-    `[🏔️ STATLAB 산악 기상 리포트 · v1.3]`,
+    `[🏔️ STATLAB 산악 기상 리포트 · v1.4]`,
     `⛰️ 대상 산악: ${currentMt.name} (해발 ${currentMt.ele}m)`,
     `🕒 기준 시각: ${currentSelectedHourStr === '현재' ? '실시간 현재' : currentSelectedHourStr + ' 예보'}`,
     `🌡️ 정상 기온: ${st.temp}°C (능선 체감 ${st.feel}°C)`,
-    `💨 능선 바람: ${st.windDirName}(${st.windDirArrow}) 평균 ${st.wind} / 돌풍 ${st.gust} m/s`,
+    `💨 등산로 바람: ${st.windDirName}(${st.windDirArrow}) 체감 ${st.wind} / 돌풍 ${st.gust} m/s`,
     `🌧️ 예상 강수: ${st.rain} mm (${st.statusText})`,
     `☁️ 운저·시야: 해발 ${lcl}m / 대기질 ${st.aq ? st.aq.label : '양호'}`,
     `🎒 추천 복장: ${cleanGear}`
@@ -4289,7 +4041,11 @@ function updateAlpineWeatherHUD(r, hS, iN) {
     sP.style.color = st.statusColor;
   }
 
-  if (st.isRealRain) {
+  if (st.isSnow) {
+    setTxt('alert-banner-text', st.isSleet ? '정상 비/눈 진눈깨비 감지 · 결빙 및 암릉 미끄럼 주의' : '산악 강설(눈) 감지 · 아이젠·스패츠 착용 및 보온 철저');
+    setTxt('alert-banner-tag', st.isSleet ? '비/눈 주의' : '강설 경보');
+    setStyle('alert-banner-tag', 'color', 'var(--accent-ice)');
+  } else if (st.isRealRain) {
     setTxt('alert-banner-text', '산악 우천/강수 감지 · 방수 자켓 착용 및 암릉 미끄럼 주의');
     setTxt('alert-banner-tag', '강우 경보');
     setStyle('alert-banner-tag', 'color', 'var(--accent-red)');
@@ -4297,8 +4053,8 @@ function updateAlpineWeatherHUD(r, hS, iN) {
     setTxt('alert-banner-text', '정상 사방 곰탕 (운무 갇힘) · 원거리 조망 차단');
     setTxt('alert-banner-tag', '시야 곰탕');
     setStyle('alert-banner-tag', 'color', 'var(--accent-gomtang)');
-  } else if (st.gust >= 13.0) {
-    setTxt('alert-banner-text', `순간 최대돌풍 ${st.gust}m/s (${st.windDirName}) · 능선 보행 주의`);
+  } else if (st.gust >= 10.5) {
+    setTxt('alert-banner-text', `능선 순간돌풍 ${st.gust}m/s (${st.windDirName}) · 강풍 보행 주의`);
     setTxt('alert-banner-tag', '강풍 주의');
     setStyle('alert-banner-tag', 'color', 'var(--accent-amber)');
   } else if (st.aq && st.aq.isHaze) {
@@ -4317,8 +4073,9 @@ function updateAlpineWeatherHUD(r, hS, iN) {
   setStyle('meter-cloud-line', 'left', `${Math.min(97, Math.max(3, Math.round((lcl / scaleMax) * 100)))}%`);
 
   if (st.isGomtang || st.isRealRain) {
-    setTxt('meter-cloud-label', `운저 ${lcl}m (${st.isRealRain ? '강우 구름대 🌧️' : '정상 곰탕 🌫️'})`);
-    setStyle('meter-cloud-label', 'color', st.isRealRain ? '#FF6961' : '#C7D2FE');
+    const cloudTag = st.isSnow ? '강설 구름대 ❄️' : (st.isRealRain ? '강우 구름대 🌧️' : '정상 곰탕 🌫️');
+    setTxt('meter-cloud-label', `운저 ${lcl}m (${cloudTag})`);
+    setStyle('meter-cloud-label', 'color', st.isSnow ? '#AEE8FF' : (st.isRealRain ? '#FF6961' : '#C7D2FE'));
   } else if (st.isScatteredCloud && Math.abs(lcl - currentMt.ele) <= 180) {
     setTxt('meter-cloud-label', `운저 ${lcl}m (운무 스침 ⛅)`);
     setStyle('meter-cloud-label', 'color', '#C7D2FE');
@@ -4361,7 +4118,6 @@ function updateAlpineWeatherHUD(r, hS, iN) {
     setHtml('sun-safety-desc', r.sunSafety.descText);
   }
 
-  // [3분할] 상층 기압 연동 운해 파노라마 + 실제 소멸 타이머 반영
   const csInfo = r.cloudSea || evaluateCloudSeaPhysics(st, r._rawParams, lcl, currentMt.ele);
   const burnoff = r.burnoffTimer || { text: '분석 중', color: 'var(--text-secondary)', bg: 'var(--subtle-bg)' };
   setTxt('cs-upper-badge', ua.hasUpper ? `${ua.activeBand} 실측` : '기상청 연동');
@@ -4371,7 +4127,7 @@ function updateAlpineWeatherHUD(r, hS, iN) {
   if (csRing) {
     const circ = 163.36;
     csRing.style.strokeDashoffset = (circ - (circ * Math.min(100, Math.max(0, csInfo.score)) / 100)).toFixed(1);
-    csRing.style.stroke = csInfo.state === 'gomtang' ? '#A5B4FC' : (csInfo.score >= 70 ? '#BF5AF2' : (csInfo.score >= 50 ? '#2CE5FF' : '#64748B'));
+    csRing.style.stroke = csInfo.state === 'gomtang' ? '#A5B4FC' : (csInfo.score >= 68 ? '#BF5AF2' : (csInfo.score >= 48 ? '#2CE5FF' : '#64748B'));
   }
   setTxt('cs-ring-val', `${csInfo.score}%`);
   setTxt('cs-prob-badge', csInfo.state === 'gomtang' ? `${csInfo.score}% (곰탕 주의)` : `${csInfo.score}% 분석`);
@@ -4388,7 +4144,10 @@ function updateAlpineWeatherHUD(r, hS, iN) {
   setHtml('cs-brief-desc', csInfo.desc);
 
   const cbTag = document.getElementById('cb-status-pill');
-  if (st.isRealRain) {
+  if (st.isSnow) {
+    if (cbTag) { cbTag.innerText = `강설 구름 유입 (${lcl}m)`; cbTag.style.color = 'var(--accent-ice)'; }
+    setHtml('cb-desc-text', `<strong>${hS}:</strong> 정상부 눈구름 유입으로 ${st.rain}mm 강설이 감지되었습니다. 시야 제한 및 결빙에 유의하세요.`);
+  } else if (st.isRealRain) {
     if (cbTag) { cbTag.innerText = `강우 구름 유입 (${lcl}m)`; cbTag.style.color = 'var(--accent-red)'; }
     setHtml('cb-desc-text', `<strong>${hS}:</strong> 상공 비구름 에코 유입으로 정상부에 ${st.rain}mm 강우가 감지되었습니다. 등산로 바위가 미끄러우니 주의하세요.`);
   } else if (st.isGomtang) {
@@ -4474,7 +4233,7 @@ window.resetAltitudeToSummit = function() {
 };
 
 // =========================================================================
-// 12시간 예보 트랙 & 슬롯 선택
+// 12시간 예보 트랙 & 미니 SVG 차트 & 슬롯 선택
 // =========================================================================
 function renderLiveForecastTrack(h, kmaObs = null) {
   const t = document.getElementById('forecast-track');
@@ -4634,53 +4393,99 @@ function selectForecastHour(o, dI, tH, hS, tT, kmaObs = null) {
 }
 
 // =========================================================================
-// 7일 주간 앙상블 & 시간대별 비 시작·피크·종료(48시간 연속) 추적 엔진
+// [v1.4] 7일 주간 앙상블 & 습구온도 기반 눈/비·눈/비 48시간 연속 추적 엔진
 // =========================================================================
-function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsembleRain) {
+function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsembleRain, dateIso = null) {
   const altDiff = Math.max(0, ele - gridEle);
-  const altRainBoost = 1.0 + Math.min(0.25, (altDiff / 1500) * 0.25);
-  const dayStartIdx = dayIdx * 24;
+  const altRainBoost = 1.0 + Math.min(0.22, (altDiff / 1500) * 0.22);
 
-  const isHourRaining = (globalHrIdx) => {
-    if (!hourly || !hourly.time || globalHrIdx >= hourly.time.length) return { isRain: false, mm: 0, pop: 0, code: 0, temp: 12, wind: 2 };
-    const p = Math.max(hourly.precipitation?.[globalHrIdx] ?? 0, hourly.rain?.[globalHrIdx] ?? 0, hourly.showers?.[globalHrIdx] ?? 0);
+  let dayStartIdx = dayIdx * 24;
+  if (dateIso && hourly && Array.isArray(hourly.time)) {
+    const prefix = String(dateIso).slice(0, 10);
+    const found = hourly.time.findIndex(t => String(t).startsWith(prefix));
+    if (found !== -1) dayStartIdx = found;
+  }
+
+  const isHourPrecip = (globalHrIdx) => {
+    if (!hourly || !hourly.time || globalHrIdx >= hourly.time.length) {
+      return { isPrecip: false, phase: 'none', mm: 0, pop: 0, code: 0, temp: 12, wind: 2 };
+    }
+    const sf = hourly.snowfall?.[globalHrIdx] ?? 0;
+    const p = Math.max(hourly.precipitation?.[globalHrIdx] ?? 0, hourly.rain?.[globalHrIdx] ?? 0, hourly.showers?.[globalHrIdx] ?? 0, sf);
     const pop = hourly.precipitation_probability?.[globalHrIdx] ?? 0;
     const wCode = hourly.weather_code?.[globalHrIdx] ?? 0;
+    const rawRH = hourly.relative_humidity_2m?.[globalHrIdx] ?? 82;
     const rawT = hourly.temperature_2m?.[globalHrIdx] ?? 15;
-    const summitT = Math.round(rawT - (altDiff / 100) * 0.65);
-    const windResScale = 1.0 + Math.min(0.25, (altDiff / 1200) * 0.25);
-    const wind = parseFloat(((hourly.wind_speed_10m?.[globalHrIdx] ?? 2.5) * windResScale).toFixed(1));
-    const isCodeRain = (wCode >= 51 && wCode <= 69) || (wCode >= 80 && wCode <= 99);
-    const isRain = (p >= 0.1 || isCodeRain || (hasEnsembleRain && pop >= 65));
-    const boostedMm = isRain ? parseFloat(Math.max(0.2, p * altRainBoost).toFixed(1)) : 0.0;
-    return { isRain, mm: boostedMm, pop, code: wCode, temp: summitT, wind };
+
+    const isCodePrecip = (wCode >= 50 && wCode <= 86) || (wCode >= 95 && wCode <= 99);
+    const hasSignal = (p >= 0.1 || sf >= 0.05 || isCodePrecip || (hasEnsembleRain && pop >= 65));
+
+    const lapse = hasSignal ? 0.0052 : 0.0065;
+    let summitT = rawT - altDiff * lapse;
+    const t850 = hourly.temperature_850hPa?.[globalHrIdx];
+    const t925 = hourly.temperature_925hPa?.[globalHrIdx];
+    if (ele >= 1200 && t850 !== undefined && t850 !== null && !isNaN(t850)) {
+      const upperEst = t850 - (ele - 1460) * lapse;
+      summitT = summitT * 0.55 + upperEst * 0.45;
+    } else if (ele >= 650 && t925 !== undefined && t925 !== null && !isNaN(t925)) {
+      const upperEst = t925 - (ele - 760) * lapse;
+      summitT = summitT * 0.65 + upperEst * 0.35;
+    }
+    summitT = parseFloat(summitT.toFixed(1));
+
+    const wind10m = (hourly.wind_speed_10m?.[globalHrIdx] ?? 2.5) * (1.0 + Math.min(0.18, (altDiff / 1400) * 0.18));
+    const trailWind = calcLogWind16m(wind10m, 0.03);
+
+    const effectiveMm = hasSignal ? parseFloat(Math.max(0.2, p * altRainBoost).toFixed(1)) : 0.0;
+    const ph = resolvePrecipPhase(summitT, rawRH, wCode, effectiveMm, sf);
+    const isPrecip = hasSignal && ph.hasPrecip;
+
+    return {
+      isPrecip,
+      phase: isPrecip ? ph.phase : 'none',
+      mm: isPrecip ? effectiveMm : 0.0,
+      pop, code: wCode, temp: Math.round(summitT), wind: trailWind
+    };
   };
 
-  let firstRainHour = null;
-  let alreadyRainingFromMidnight = false;
-  let peakRainHour = null;
-  let peakRainMm = 0.0;
-  let daytimeRainSum = 0.0;
-  let nightRainSum = 0.0;
-  let amHasRain = false, pmHasRain = false, eveHasRain = false;
+  let firstPrecipHour = null;
+  let alreadyFromMidnight = false;
+  let peakHour = null;
+  let peakMm = 0.0;
+  let daytimePrecipSum = 0.0;
+  let nightPrecipSum = 0.0;
+  let amPhase = 'none', pmPhase = 'none', evePhase = 'none';
+  let snowCount = 0, sleetCount = 0, rainCount = 0;
   let curDryBlock = [], bestDryBlock = [];
 
+  const mergePhase = (cur, next) => {
+    if (next === 'snow' || cur === 'snow') return 'snow';
+    if (next === 'sleet' || cur === 'sleet') return 'sleet';
+    if (next === 'rain' || cur === 'rain') return 'rain';
+    return 'none';
+  };
+
   for (let h = 0; h < 24; h++) {
-    const info = isHourRaining(dayStartIdx + h);
-    if (info.isRain) {
-      if (firstRainHour === null) {
-        firstRainHour = h;
-        if (h === 0) alreadyRainingFromMidnight = true;
+    const info = isHourPrecip(dayStartIdx + h);
+    if (info.isPrecip) {
+      if (firstPrecipHour === null) {
+        firstPrecipHour = h;
+        if (h === 0) alreadyFromMidnight = true;
       }
-      if (info.mm >= peakRainMm) { peakRainMm = info.mm; peakRainHour = h; }
-      if (h >= 6 && h <= 17) daytimeRainSum += info.mm;
-      else nightRainSum += info.mm;
-      if (h >= 6 && h <= 11) amHasRain = true;
-      if (h >= 12 && h <= 17) pmHasRain = true;
-      if (h >= 18 && h <= 23) eveHasRain = true;
+      if (info.mm >= peakMm) { peakMm = info.mm; peakHour = h; }
+      if (h >= 6 && h <= 17) daytimePrecipSum += info.mm;
+      else nightPrecipSum += info.mm;
+
+      if (info.phase === 'snow') snowCount++;
+      else if (info.phase === 'sleet') sleetCount++;
+      else rainCount++;
+
+      if (h >= 6 && h <= 11) amPhase = mergePhase(amPhase, info.phase);
+      if (h >= 12 && h <= 17) pmPhase = mergePhase(pmPhase, info.phase);
+      if (h >= 18 && h <= 23) evePhase = mergePhase(evePhase, info.phase);
     }
     if (h >= 6 && h <= 18) {
-      if (!info.isRain && info.wind < 12.0) {
+      if (!info.isPrecip && info.wind < 9.5) {
         curDryBlock.push(h);
         if (curDryBlock.length > bestDryBlock.length) bestDryBlock = [...curDryBlock];
       } else {
@@ -4689,61 +4494,81 @@ function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsemb
     }
   }
 
-  daytimeRainSum = parseFloat(daytimeRainSum.toFixed(1));
-  nightRainSum = parseFloat(nightRainSum.toFixed(1));
+  daytimePrecipSum = parseFloat(daytimePrecipSum.toFixed(1));
+  nightPrecipSum = parseFloat(nightPrecipSum.toFixed(1));
+
+  let dominantPhase = 'none';
+  if (snowCount > 0 && snowCount >= rainCount) dominantPhase = 'snow';
+  else if (sleetCount > 0 && rainCount === 0) dominantPhase = 'sleet';
+  else if (snowCount > 0 && rainCount > 0) dominantPhase = 'sleet';
+  else if (rainCount > 0) dominantPhase = 'rain';
+
+  const pWord = dominantPhase === 'snow' ? '눈' : (dominantPhase === 'sleet' ? '비/눈' : '비');
 
   let rainEndLabel = '강수 없음';
   let stopHourOnSameDay = null;
-  if (firstRainHour !== null) {
-    let lastWetOffset = firstRainHour;
-    for (let offset = firstRainHour; offset < 48; offset++) {
+  if (firstPrecipHour !== null) {
+    let lastWetOffset = firstPrecipHour;
+    for (let offset = firstPrecipHour; offset < 48; offset++) {
       const checkIdx = dayStartIdx + offset;
       if (!hourly || !hourly.time || checkIdx >= hourly.time.length) break;
-      const curInfo = isHourRaining(checkIdx);
-      const nextInfo = isHourRaining(checkIdx + 1);
-      if (curInfo.isRain) lastWetOffset = offset;
-      else if (!curInfo.isRain && !nextInfo.isRain && offset > firstRainHour) break;
+      const curInfo = isHourPrecip(checkIdx);
+      const nextInfo = isHourPrecip(checkIdx + 1);
+      if (curInfo.isPrecip) lastWetOffset = offset;
+      else if (!curInfo.isPrecip && !nextInfo.isPrecip && offset > firstPrecipHour) break;
     }
     const endOffset = lastWetOffset + 1;
     if (endOffset <= 23) {
       stopHourOnSameDay = endOffset;
-      rainEndLabel = `당일 ${String(endOffset).padStart(2, '0')}:00경 그침`;
+      rainEndLabel = `당일 ${String(endOffset).padStart(2, '0')}:00경 ${pWord} 그침`;
     } else if (endOffset < 47) {
-      rainEndLabel = `익일 ${String(endOffset - 24).padStart(2, '0')}:00경 그침`;
+      rainEndLabel = `익일 ${String(endOffset - 24).padStart(2, '0')}:00경 ${pWord} 그침`;
     } else {
-      rainEndLabel = `익일 오후까지 지속`;
+      rainEndLabel = `익일 오후까지 ${pWord} 지속`;
     }
   }
 
-  let rainStartLabel = '비 소식 없음 (0.0mm)';
-  if (firstRainHour !== null) {
-    rainStartLabel = alreadyRainingFromMidnight
-      ? `00:00 이전부터 지속`
-      : `당일 ${String(firstRainHour).padStart(2, '0')}:00 비 시작`;
+  let rainStartLabel = '강수 소식 없음 (0.0mm)';
+  if (firstPrecipHour !== null) {
+    rainStartLabel = alreadyFromMidnight
+      ? `00:00 이전부터 ${pWord} 지속`
+      : `당일 ${String(firstPrecipHour).padStart(2, '0')}:00 ${pWord} 시작`;
   } else if (hasEnsembleRain) {
-    rainStartLabel = `야간/새벽 약한 비 가능`;
+    rainStartLabel = `야간/새벽 약한 강수 가능`;
     rainEndLabel = `주간 산행 영향 미미`;
   }
 
-  const rainPeakLabel = (peakRainHour !== null && peakRainMm > 0)
-    ? `${String(peakRainHour).padStart(2, '0')}:00 (${peakRainMm}mm/h)`
+  const rainPeakLabel = (peakHour !== null && peakMm > 0)
+    ? `${String(peakHour).padStart(2, '0')}:00 (${peakMm}mm/h · ${pWord})`
     : (hasEnsembleRain ? `강수 미약 (1mm 미만)` : `강수 없음 (0.0mm)`);
 
   const hourlySlots = [];
   for (let h = 5; h <= 23; h++) {
-    const info = isHourRaining(dayStartIdx + h);
+    const info = isHourPrecip(dayStartIdx + h);
     const isInGolden = bestDryBlock.includes(h);
-    const icon = info.isRain ? (info.mm >= 3.0 ? '⛈️' : '🌧️') : (h >= 19 || h <= 5 ? '🌙' : (info.pop >= 30 ? '⛅' : '☀️'));
-    let tagTxt = '쾌청', tagStyle = 'background:rgba(48,209,88,0.18); color:#82F5A0;', slotClass = isInGolden ? 'is-golden' : '';
+    let icon = (h >= 19 || h <= 5) ? '🌙' : (info.pop >= 30 ? '⛅' : '☀️');
+    if (info.isPrecip) {
+      icon = info.phase === 'snow' ? '❄️' : (info.phase === 'sleet' ? '🌨️' : (info.mm >= 3.0 ? '⛈️' : '🌧️'));
+    }
 
-    if (info.isRain) {
-      slotClass = 'is-rain';
-      if (h === firstRainHour && !alreadyRainingFromMidnight) { tagTxt = '☔비시작'; tagStyle = 'background:rgba(255,69,58,0.85); color:#FFFFFF;'; }
-      else if (h === peakRainHour && peakRainMm >= 1.5) { tagTxt = '⛈️피크'; tagStyle = 'background:rgba(255,69,58,0.85); color:#FFFFFF;'; }
-      else { tagTxt = '우천중'; tagStyle = 'background:rgba(255,69,58,0.28); color:#FFB3AE;'; }
+    let tagTxt = '쾌청', tagStyle = 'background:rgba(48,209,88,0.18); color:#82F5A0;', slotClass = isInGolden ? 'is-golden' : '';
+    if (info.isPrecip) {
+      const isColdPhase = (info.phase === 'snow' || info.phase === 'sleet');
+      slotClass = isColdPhase ? 'is-snow' : 'is-rain';
+      const hWord = info.phase === 'snow' ? '눈' : (info.phase === 'sleet' ? '비/눈' : '비');
+      if (h === firstPrecipHour && !alreadyFromMidnight) {
+        tagTxt = isColdPhase ? `❄️${hWord}시작` : '☔비시작';
+        tagStyle = isColdPhase ? 'background:rgba(14,165,233,0.85); color:#FFFFFF;' : 'background:rgba(255,69,58,0.85); color:#FFFFFF;';
+      } else if (h === peakHour && peakMm >= 1.5) {
+        tagTxt = isColdPhase ? '❄️적설피크' : '⛈️피크';
+        tagStyle = isColdPhase ? 'background:rgba(14,165,233,0.85); color:#FFFFFF;' : 'background:rgba(255,69,58,0.85); color:#FFFFFF;';
+      } else {
+        tagTxt = info.phase === 'snow' ? '강설중' : (info.phase === 'sleet' ? '진눈깨비' : '우천중');
+        tagStyle = isColdPhase ? 'background:rgba(174,232,255,0.24); color:#AEE8FF;' : 'background:rgba(255,69,58,0.28); color:#FFB3AE;';
+      }
     } else if (stopHourOnSameDay !== null && h === stopHourOnSameDay) {
-      tagTxt = '🌤️비그침'; tagStyle = 'background:rgba(44,229,255,0.28); color:#2CE5FF;';
-    } else if (firstRainHour !== null && h === firstRainHour - 1 && h >= 6) {
+      tagTxt = `🌤️${pWord}그침`; tagStyle = 'background:rgba(44,229,255,0.28); color:#2CE5FF;';
+    } else if (firstPrecipHour !== null && h === firstPrecipHour - 1 && h >= 6) {
       tagTxt = '⚠️하산마감'; tagStyle = 'background:rgba(255,159,10,0.35); color:#FFE299;';
     } else if (isInGolden && h >= 6 && h <= 17) {
       tagTxt = '👍산행가능'; tagStyle = 'background:rgba(48,209,88,0.22); color:#82F5A0;';
@@ -4762,15 +4587,25 @@ function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsemb
   const bestWinEnd = hasGoodDaytimeWindow ? `${String(Math.min(18, bestDryBlock[bestDryBlock.length - 1] + 1)).padStart(2, '0')}:00` : null;
 
   return {
-    firstRainHour, alreadyRainingFromMidnight, peakRainHour, peakRainMm, stopHourOnSameDay,
-    rainStartLabel, rainPeakLabel, rainEndLabel, daytimeRainSum, nightRainSum,
-    amHasRain, pmHasRain, eveHasRain, hasGoodDaytimeWindow,
+    firstRainHour: firstPrecipHour,
+    alreadyRainingFromMidnight: alreadyFromMidnight,
+    peakRainHour: peakHour,
+    peakRainMm: peakMm,
+    stopHourOnSameDay,
+    rainStartLabel, rainPeakLabel, rainEndLabel,
+    daytimeRainSum: daytimePrecipSum,
+    nightRainSum: nightPrecipSum,
+    dominantPhase, pWord,
+    amPhase, pmPhase, evePhase,
+    amHasRain: amPhase !== 'none',
+    pmHasRain: pmPhase !== 'none',
+    eveHasRain: evePhase !== 'none',
+    hasGoodDaytimeWindow,
     bestDryWindowStr: hasGoodDaytimeWindow ? `${bestWinStart} ~ ${bestWinEnd}` : null,
     bestWinEnd, hourlySlots
   };
 }
 
-// [v1.3 운해 동기화] 7일 주간 예보에서도 시간 예보와 동일한 v1.3 3중 교차 운해 엔진 직접 호출
 function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDailyRainSignal) {
   if (!hourly || !Array.isArray(hourly.time) || !hourly.time.length) {
     return { score: hasDailyRainSignal ? 8 : 15, state: hasDailyRainSignal ? 'rain' : 'low', peakLabel: '새벽' };
@@ -4804,7 +4639,6 @@ function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDa
   };
 
   if (dayIdx === 0 && (curIdx - dayStartIdx) > endH) {
-    // 오늘 저녁(18시 이후)이면 현재 시각의 실시간 운해 점수와 100% 일치시킴
     const curHour = parseIsoDateSafe(hourly.time[curIdx], new Date()).getHours();
     evalHourIdx(curIdx, curHour);
   } else {
@@ -4818,6 +4652,7 @@ function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDa
   }
   return best;
 }
+
 function renderWeeklyForecastTrack(primData, ensData) {
   const track = document.getElementById('weekly-forecast-track');
   const vList = document.getElementById('weekly-vertical-list');
@@ -4828,13 +4663,19 @@ function renderWeeklyForecastTrack(primData, ensData) {
   const eDaily = ensData?.daily || null;
   const { gridEle } = getTerrainReferenceElevations(currentMt.ele);
   const altDiff = Math.max(0, currentMt.ele - gridEle);
-  const tempDrop = (altDiff / 100) * 0.65;
-  const windScale = 1.0 + Math.min(0.25, (altDiff / 1200) * 0.25);
+  const windScale10m = 1.0 + Math.min(0.18, (altDiff / 1400) * 0.18);
 
   const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
   const count = Math.min(7, d.time.length);
   const allMin = [], allMax = [];
   const computedDays = [];
+
+  const phaseToIcon = (ph, code) => {
+    if (ph === 'snow') return '❄️';
+    if (ph === 'sleet') return '🌨️';
+    if (ph === 'rain') return '🌧️';
+    return code >= 3 ? '☁️' : (code >= 1 ? '⛅' : '☀️');
+  };
 
   for (let i = 0; i < count; i++) {
     const dt = parseIsoDateSafe(d.time[i] + 'T12:00:00', new Date(Date.now() + i * 86400000));
@@ -4843,17 +4684,12 @@ function renderWeeklyForecastTrack(primData, ensData) {
     const dayLabel = i === 0 ? '오늘' : (i === 1 ? '내일' : `${dayNames[dow]}요일`);
     const dateSub = `${dt.getMonth() + 1}/${dt.getDate()}`;
 
-    const rawMax = extractDailyVal(d, 'temperature_2m_max', i, 15);
-    const rawMin = extractDailyVal(d, 'temperature_2m_min', i, 5);
-    const sMax = Math.round(rawMax - tempDrop);
-    const sMin = Math.round(rawMin - tempDrop);
-    allMin.push(sMin);
-    allMax.push(sMax);
-
     const pRain = parseFloat((extractDailyVal(d, 'precipitation_sum', i, 0)).toFixed(1));
     const pPop = Math.round(extractDailyVal(d, 'precipitation_probability_max', i, 0));
-    const pWind = parseFloat((extractDailyVal(d, 'wind_speed_10m_max', i, 3) * windScale).toFixed(1));
-    const pGust = parseFloat((extractDailyVal(d, 'wind_gusts_10m_max', i, 6) * windScale).toFixed(1));
+    const pWind10m = extractDailyVal(d, 'wind_speed_10m_max', i, 3) * windScale10m;
+    const pGust10m = extractDailyVal(d, 'wind_gusts_10m_max', i, 5.5) * windScale10m;
+    const pWind = calcLogWind16m(pWind10m, 0.03);
+    const pGust = calcLogWind16m(Math.max(pWind10m * 1.35, Math.min(pWind10m * 1.62, pGust10m)), 0.03);
     const pCode = extractDailyVal(d, 'weather_code', i, 0);
 
     const ecRain = parseFloat((extractDailyVal(eDaily, 'precipitation_sum_ecmwf_ifs025', i, pRain)).toFixed(1));
@@ -4868,37 +4704,66 @@ function renderWeeklyForecastTrack(primData, ensData) {
     const ensMaxPop = Math.max(pPop, ecPop, gfPop, icPop);
     const hasEnsembleRain = (ensAvgRain >= 0.4 || pRain >= 0.4 || ensMaxPop >= 55);
 
-    const rainSched = analyzeHourlyRainScheduleForDay(h, i, currentMt.ele, gridEle, hasEnsembleRain);
+    const dailyLapse = hasEnsembleRain ? 0.52 : 0.65;
+    const tempDrop = (altDiff / 100) * dailyLapse;
+    const rawMax = extractDailyVal(d, 'temperature_2m_max', i, 15);
+    const rawMin = extractDailyVal(d, 'temperature_2m_min', i, 5);
+    const sMax = Math.round(rawMax - tempDrop);
+    const sMin = Math.round(rawMin - tempDrop);
+    allMin.push(sMin);
+    allMax.push(sMax);
+
+    const rainSched = analyzeHourlyRainScheduleForDay(h, i, currentMt.ele, gridEle, hasEnsembleRain, d.time[i]);
     const csSum = computeDailyCloudSeaSummary(h, d.time[i], i, currentMt.ele, latestKmaObsGlobal, hasEnsembleRain);
+
+    let domPhase = rainSched.dominantPhase;
+    if (i === 0 && baseLiveCurrentRes && baseLiveCurrentRes._summitState && baseLiveCurrentRes._summitState.isRealRain) {
+      const livePh = baseLiveCurrentRes._summitState.precipPhase;
+      if (livePh && livePh !== 'none') domPhase = livePh;
+    }
+
+    const isSnowDay = (domPhase === 'snow');
+    const isSleetDay = (domPhase === 'sleet');
+    const dayPWord = isSnowDay ? '눈' : (isSleetDay ? '비/눈' : '비');
 
     let safetyLabel = '산행 최적', safetyColor = '#82F5A0', safetyBg = 'rgba(48,209,88,0.2)', score = 92;
     let mainIcon = '☀️', stateTitle = '쾌청 · 시야 우수';
 
-    if (rainSched.daytimeRainSum >= 5.0 || pGust >= 18.0) {
+    if (rainSched.daytimeRainSum >= 5.0 || pGust >= 13.0) {
       safetyLabel = '산행 비추'; safetyColor = '#FFB3AE'; safetyBg = 'rgba(255,69,58,0.25)'; score = 25;
-      mainIcon = rainSched.daytimeRainSum >= 5.0 ? '⛈️' : '💨';
-      stateTitle = rainSched.daytimeRainSum >= 5.0 ? '주간 강우 집중 · 우천 주의' : '정상 강풍 경보 · 보행 위험';
-    } else if (rainSched.daytimeRainSum >= 0.5 || pGust >= 13.0) {
-      safetyLabel = '시간대 주의'; safetyColor = '#FFE299'; safetyBg = 'rgba(255,159,10,0.24)'; score = 58;
-      mainIcon = rainSched.daytimeRainSum >= 0.5 ? '🌧️' : '💨';
-      stateTitle = rainSched.daytimeRainSum >= 0.5 ? '일부 시간대 비 · 하산 시각 준수' : '능선 돌풍 주의 · 방풍 필수';
+      mainIcon = rainSched.daytimeRainSum >= 5.0 ? (isSnowDay ? '❄️' : (isSleetDay ? '🌨️' : '⛈️')) : '💨';
+      stateTitle = rainSched.daytimeRainSum >= 5.0
+        ? (isSnowDay ? '주간 강설 집중 · 아이젠 필수' : (isSleetDay ? '주간 비/눈 집중 · 결빙 주의' : '주간 강우 집중 · 우천 주의'))
+        : '정상 강풍 경보 · 보행 위험';
+    } else if (rainSched.daytimeRainSum >= 0.4 || pGust >= 9.5 || (i === 0 && baseLiveCurrentRes?._summitState?.isRealRain)) {
+      safetyLabel = isSnowDay ? '강설 주의' : '시간대 주의';
+      safetyColor = isSnowDay ? '#AEE8FF' : '#FFE299';
+      safetyBg = isSnowDay ? 'rgba(174,232,255,0.22)' : 'rgba(255,159,10,0.24)';
+      score = 58;
+      mainIcon = (rainSched.daytimeRainSum >= 0.4 || (i === 0 && baseLiveCurrentRes?._summitState?.isRealRain))
+        ? (isSnowDay ? '❄️' : (isSleetDay ? '🌨️' : '🌧️'))
+        : '💨';
+      stateTitle = (rainSched.daytimeRainSum >= 0.4 || (i === 0 && baseLiveCurrentRes?._summitState?.isRealRain))
+        ? (isSnowDay ? '정상 강설 예상 · 아이젠·보온 필수' : (isSleetDay ? '정상 비/눈 교차 · 미끄럼 주의' : '일부 시간대 비 · 하산 시각 준수'))
+        : '능선 돌풍 주의 · 방풍 필수';
     } else if (rainSched.nightRainSum >= 0.5 || ensMaxPop >= 50) {
       safetyLabel = '주간 양호'; safetyColor = '#5CEBFF'; safetyBg = 'rgba(44,229,255,0.2)'; score = 78;
-      mainIcon = '⛅';
-      stateTitle = '주간 무강수 · 야간/새벽 비 주의';
+      mainIcon = isSnowDay ? '❄️' : '⛅';
+      stateTitle = `주간 무강수 · 야간/새벽 ${dayPWord} 주의`;
     } else if (pCode >= 3) {
       safetyLabel = '구름 많음'; safetyColor = '#E2E8F0'; safetyBg = 'rgba(255,255,255,0.14)'; score = 82;
       mainIcon = '☁️';
       stateTitle = '흐림 · 조망 보통';
     }
 
-    const amIcon = rainSched.amHasRain ? '🌧️' : (pCode >= 3 ? '☁️' : (pCode >= 1 ? '⛅' : '☀️'));
-    const pmIcon = rainSched.pmHasRain ? '🌧️' : (pCode >= 3 ? '☁️' : (pCode >= 1 ? '⛅' : '☀️'));
+    const amIcon = phaseToIcon(rainSched.amPhase !== 'none' ? rainSched.amPhase : (i === 0 && new Date().getHours() < 12 && domPhase !== 'none' ? domPhase : 'none'), pCode);
+    const pmIcon = phaseToIcon(rainSched.pmPhase !== 'none' ? rainSched.pmPhase : (i === 0 && new Date().getHours() >= 12 && domPhase !== 'none' ? domPhase : 'none'), pCode);
 
     computedDays.push({
       idx: i, dayLabel, dateSub, dow, isWeekend, sMin, sMax, pRain, ensAvgRain, ensMaxPop,
       pWind, pGust, ecRain, gfRain, icRain, ecPop, gfPop, icPop,
-      rainSched, csSum, safetyLabel, safetyColor, safetyBg, score, mainIcon, stateTitle, amIcon, pmIcon
+      rainSched, csSum, domPhase, dayPWord,
+      safetyLabel, safetyColor, safetyBg, score, mainIcon, stateTitle, amIcon, pmIcon
     });
   }
 
@@ -4909,13 +4774,14 @@ function renderWeeklyForecastTrack(primData, ensData) {
 
   let bestDay = computedDays[0];
   computedDays.forEach(item => { if (item.score > bestDay.score) bestDay = item; });
-  setHtml('weekly-ai-text', `<strong>${bestDay.dayLabel}(${bestDay.dateSub})</strong>이 가장 쾌적합니다 (${bestDay.sMin}°~${bestDay.sMax}° · 주간강수 ${bestDay.rainSched.daytimeRainSum}mm). 날짜를 터치하면 비 시작·종료 시각이 표시됩니다.`);
+  setHtml('weekly-ai-text', `<strong>${bestDay.dayLabel}(${bestDay.dateSub})</strong>이 가장 쾌적합니다 (${bestDay.sMin}°~${bestDay.sMax}° · 주간강수 ${bestDay.rainSched.daytimeRainSum}mm). 날짜를 터치하면 비·눈 시작·종료 시각이 표시됩니다.`);
 
   let hHtml = '';
   let vHtml = '';
   computedDays.forEach((c, idx) => {
     const leftPct = Math.round(((c.sMin - gMin) / gSpan) * 100);
     const widthPct = Math.max(14, Math.round(((c.sMax - c.sMin) / gSpan) * 100));
+    const pIconSmall = c.domPhase === 'snow' ? '❄️' : (c.domPhase === 'sleet' ? '🌨️' : '☔');
     const rainShort = c.rainSched.daytimeRainSum > 0
       ? `주간 ${c.rainSched.daytimeRainSum}mm`
       : (c.rainSched.nightRainSum > 0 ? `야간 ${c.rainSched.nightRainSum}mm` : `0.0mm`);
@@ -4936,7 +4802,7 @@ function renderWeeklyForecastTrack(primData, ensData) {
           <span class="w-temp-val" style="color:var(--accent-amber);">${c.sMax}°</span>
         </div>
         <div class="w-sub-info-row">
-          <span>☔ ${rainShort}</span>
+          <span>${pIconSmall} ${rainShort}</span>
           <span>💨 ${c.pGust}m/s</span>
         </div>
         <div class="w-cs-badge">🌊 운해 ${c.csSum.score}% (${c.csSum.peakLabel})</div>
@@ -4964,7 +4830,7 @@ function renderWeeklyForecastTrack(primData, ensData) {
         <div class="weekly-v-bottom">
           <span class="weekly-v-desc">${c.stateTitle} · ${winTxt}</span>
           <div class="weekly-v-meta">
-            <span>☔${rainShort}</span>
+            <span>${pIconSmall}${rainShort}</span>
             <span>🌊${c.csSum.score}%</span>
             <span>❯</span>
           </div>
@@ -4982,9 +4848,10 @@ window.openDayDetailModal = function(idx) {
   setTxt('day-detail-modal-title', `${currentMt.name} · ${c.dayLabel}(${c.dateSub}) 상세`);
 
   const rs = c.rainSched;
+  const isSnowOrSleet = (c.domPhase === 'snow' || c.domPhase === 'sleet');
   const heroBg = c.score >= 75
     ? 'linear-gradient(135deg, #102A43 0%, #163C5A 100%)'
-    : (c.score >= 50 ? 'linear-gradient(135deg, #2D2312 0%, #1C202C 100%)' : 'linear-gradient(135deg, #3A1418 0%, #1C1822 100%)');
+    : (isSnowOrSleet ? 'linear-gradient(135deg, #132C44 0%, #192638 100%)' : (c.score >= 50 ? 'linear-gradient(135deg, #2D2312 0%, #1C202C 100%)' : 'linear-gradient(135deg, #3A1418 0%, #1C1822 100%)'));
 
   const slotsHtml = rs.hourlySlots.map(s => `
     <div class="m-hour-slot ${s.slotClass}">
@@ -4995,6 +4862,14 @@ window.openDayDetailModal = function(idx) {
       <span class="m-hr-tag" style="${s.tagStyle}">${s.tagTxt}</span>
     </div>`).join('');
 
+  const trailTip = rs.daytimeRainSum > 0
+    ? (isSnowOrSleet
+      ? '정상부 강설·결빙이 예상됩니다. 체인 아이젠, 스패츠, 방수 등산화를 반드시 지참하세요.'
+      : '우천으로 암릉 및 데크가 매우 미끄럽습니다. 방수 등산화와 스틱을 지참하세요.')
+    : (c.sMin <= 0
+      ? '노면 강수는 없으나 새벽 영하권 결빙·서리 구간이 있을 수 있어 아이젠 휴대를 권장합니다.'
+      : '노면 상태 양호 예상. 아침 이슬 및 음지 미끄럼 여부만 유의하세요.');
+
   const bodyHtml = `
     <div class="day-hero-stage" style="background:${heroBg};">
       <div class="day-hero-top">
@@ -5002,7 +4877,7 @@ window.openDayDetailModal = function(idx) {
           <span class="day-hero-icon">${c.mainIcon}</span>
           <div>
             <div class="day-hero-state-title">${c.stateTitle}</div>
-            <div class="day-hero-temp-sub">정상 최저 ${c.sMin}°C / 최고 ${c.sMax}°C · 돌풍 ${c.pGust}m/s</div>
+            <div class="day-hero-temp-sub">정상 최저 ${c.sMin}°C / 최고 ${c.sMax}°C · 체감돌풍 ${c.pGust}m/s</div>
           </div>
         </div>
         <span class="w-safety-pill" style="background:${c.safetyBg}; color:${c.safetyColor}; font-size:11px; padding:4px 9px;">${c.safetyLabel}</span>
@@ -5016,9 +4891,9 @@ window.openDayDetailModal = function(idx) {
           </div>
         </div>
         <div class="gauge-item">
-          <span style="font-size:20px;">☔</span>
+          <span style="font-size:20px;">${isSnowOrSleet ? '❄️' : '☔'}</span>
           <div class="gauge-label-col">
-            <span class="gauge-title">강수확률 ${c.ensMaxPop}%</span>
+            <span class="gauge-title">강수확률 ${c.ensMaxPop}% (${c.dayPWord})</span>
             <span class="gauge-desc">주간 ${rs.daytimeRainSum}mm / 야간 ${rs.nightRainSum}mm</span>
           </div>
         </div>
@@ -5027,27 +4902,27 @@ window.openDayDetailModal = function(idx) {
 
     <div class="rain-schedule-card">
       <div class="rain-schedule-header">
-        <span class="rain-schedule-title">⏱️ 시간대별 비 시작 · 피크 · 종료 추적</span>
-        <span style="font-size:10.5px; color:#5CEBFF; font-weight:700;">48h 연속 추적</span>
+        <span class="rain-schedule-title">⏱️ 시간대별 ${c.dayPWord} 시작 · 피크 · 종료 추적</span>
+        <span style="font-size:10.5px; color:#5CEBFF; font-weight:700;">습구온도 연동</span>
       </div>
       <div class="rain-schedule-grid">
         <div class="rain-time-box">
-          <span class="rain-time-label">비 시작 시각</span>
-          <span class="rain-time-val" style="color:${rs.firstRainHour !== null ? '#FFB3AE' : '#82F5A0'};">${rs.rainStartLabel}</span>
+          <span class="rain-time-label">${c.dayPWord} 시작 시각</span>
+          <span class="rain-time-val" style="color:${rs.firstRainHour !== null ? (isSnowOrSleet ? '#AEE8FF' : '#FFB3AE') : '#82F5A0'};">${rs.rainStartLabel}</span>
         </div>
         <div class="rain-time-box">
           <span class="rain-time-label">강수 피크</span>
           <span class="rain-time-val" style="color:#FFE299;">${rs.rainPeakLabel}</span>
         </div>
         <div class="rain-time-box">
-          <span class="rain-time-label">비 그치는 시각</span>
+          <span class="rain-time-label">그치는 시각</span>
           <span class="rain-time-val" style="color:#5CEBFF;">${rs.rainEndLabel}</span>
         </div>
       </div>
       <div class="rain-hike-window-banner">
         ${rs.bestDryWindowStr
-          ? `✅ <strong>추천 무강수 산행 창(0.0mm): ${rs.bestDryWindowStr}</strong>${rs.firstRainHour !== null && rs.firstRainHour >= 12 ? ` (${String(rs.firstRainHour).padStart(2, '0')}:00 비 시작 전 하산 권장)` : ''}`
-          : `⚠️ <strong>종일 우천 또는 강풍 구간:</strong> 무리한 산행을 자제하고 기상 특보를 확인하세요.`}
+          ? `✅ <strong>추천 무강수 산행 창(0.0mm): ${rs.bestDryWindowStr}</strong>${rs.firstRainHour !== null && rs.firstRainHour >= 12 ? ` (${String(rs.firstRainHour).padStart(2, '0')}:00 ${c.dayPWord} 시작 전 하산 권장)` : ''}`
+          : `⚠️ <strong>종일 강수(${c.dayPWord}) 또는 강풍 구간:</strong> 무리한 산행을 자제하고 기상 특보를 확인하세요.`}
       </div>
       <div class="modal-hourly-scroll">${slotsHtml}</div>
     </div>
@@ -5079,11 +4954,11 @@ window.openDayDetailModal = function(idx) {
     <div class="trail-action-card">
       <div class="trail-action-row">
         <span class="trail-action-tag">🥾 등산로</span>
-        <span>${rs.daytimeRainSum > 0 ? '우천으로 암릉 및 데크가 매우 미끄럽습니다. 방수 등산화와 스틱을 지참하세요.' : '노면 상태 양호 예상. 아침 이슬 및 음지 결빙 여부만 유의하세요.'}</span>
+        <span>${trailTip}</span>
       </div>
       <div class="trail-action-row">
         <span class="trail-action-tag">🧥 복장팁</span>
-        <span>정상 최저 ${c.sMin}°C, 돌풍 ${c.pGust}m/s 기준 ${c.sMin <= 2 ? '동계 보온 패딩·장갑' : (c.sMin <= 12 ? '방풍 자켓·얇은 미드레이어' : '통기성 기능성티·경량 바람막이')} 추천.</span>
+        <span>정상 최저 ${c.sMin}°C, 돌풍 ${c.pGust}m/s 기준 ${c.sMin <= 2 ? '동계 보온 패딩·장갑·아이젠' : (c.sMin <= 12 ? '방풍 자켓·얇은 미드레이어' : '통기성 기능성티·경량 바람막이')} 추천.</span>
       </div>
     </div>`;
 
@@ -5159,7 +5034,6 @@ window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', 
   if (liveDot) liveDot.className = 'brand-dot searching';
   setTxt('clock-live', '실시간 기상 동기화 중... ↻');
 
-  // 오프라인/로컬 캐시 즉시 선표출 (체감 0.1초)
   const cached = loadMultiMountainCache(currentMt.name);
   if (cached && cached.primData && cached.primData.hourly) {
     liveWeatherData = cached.primData;
@@ -5229,7 +5103,7 @@ window.refreshCurrentMountain = function() {
 };
 
 // =========================================================================
-// 전국 비 안 오는 산행지(0.0mm) & 입·하산 골든타임 추천 스캐너 (30분 캐시)
+// 전국 비 안 오는 산행지(0.0mm) & 입·하산 골든타임 추천 스캐너 (습구온도 연동)
 // =========================================================================
 const sunnyTargetPresets = [
   { name: '금정산 고당봉', cat: '명산', reg: '영남' },
@@ -5299,7 +5173,7 @@ window.scanStatlabSunnyMountains = async function(forceRefresh = false) {
     const resolved = sunnyTargetPresets.map(p => ({ ...p, mt: resolveMasterMountain(p.name) }));
     const lats = resolved.map(x => x.mt.lat.toFixed(4)).join(',');
     const lngs = resolved.map(x => x.mt.lng.toFixed(4)).join(',');
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&hourly=temperature_2m,precipitation,rain,showers,precipitation_probability,weather_code,wind_speed_10m&timezone=Asia/Seoul&wind_speed_unit=ms&forecast_days=3`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&hourly=temperature_2m,relative_humidity_2m,precipitation,rain,showers,snowfall,precipitation_probability,weather_code,wind_speed_10m&timezone=Asia/Seoul&wind_speed_unit=ms&forecast_days=3`;
     const res = await fetchJsonWithRetry(url, 8000, 1);
     const arr = Array.isArray(res) ? res : [res];
 
@@ -5311,11 +5185,12 @@ window.scanStatlabSunnyMountains = async function(forceRefresh = false) {
           const gridEle = data.elevation ? Math.round(data.elevation) : Math.round(item.mt.ele * 0.7);
           const sched = analyzeHourlyRainScheduleForDay(data.hourly, d, item.mt.ele, gridEle, false);
           let maxT = -99, minT = 99;
+          const lapsePer100m = (sched.daytimeRainSum > 0 || sched.nightRainSum > 0) ? 0.52 : 0.65;
           for (let h = 6; h <= 17; h++) {
             const gIdx = d * 24 + h;
             const rawT = data.hourly.temperature_2m?.[gIdx];
             if (rawT !== undefined) {
-              const sT = Math.round(rawT - (Math.max(0, item.mt.ele - gridEle) / 100) * 0.65);
+              const sT = Math.round(rawT - (Math.max(0, item.mt.ele - gridEle) / 100) * lapsePer100m);
               if (sT > maxT) maxT = sT;
               if (sT < minT) minT = sT;
             }
@@ -5327,7 +5202,9 @@ window.scanStatlabSunnyMountains = async function(forceRefresh = false) {
             hasGoodWindow: sched.hasGoodDaytimeWindow,
             dayRain: sched.daytimeRainSum,
             nightRain: sched.nightRainSum,
-            windowStr: sched.bestDryWindowStr || '우천 주의',
+            dominantPhase: sched.dominantPhase,
+            pWord: sched.pWord,
+            windowStr: sched.bestDryWindowStr || `${sched.pWord} 주의`,
             startLabel: sched.rainStartLabel,
             minT: minT === 99 ? 5 : minT,
             maxT: maxT === -99 ? 15 : maxT
@@ -5371,10 +5248,11 @@ function renderStatlabSunnyTrack() {
   setTxt('sunny-shortcut-sub', `${dayTxt} 기준 ${clearCount}개 대표 산 무강수(0.0mm) 산행 가능`);
 
   track.innerHTML = sorted.map(item => {
-    const d = item.days[currentSunnyDayOffset] || { isAllDayDry: false, hasGoodWindow: false, dayRain: 0, windowStr: '-', startLabel: '-', minT: 8, maxT: 15 };
+    const d = item.days[currentSunnyDayOffset] || { isAllDayDry: false, hasGoodWindow: false, dayRain: 0, dominantPhase: 'none', pWord: '비', windowStr: '-', startLabel: '-', minT: 8, maxT: 15 };
     const isClear = d.isAllDayDry || d.hasGoodWindow;
     const verdictCls = d.isAllDayDry ? 'verdict-allday' : 'verdict-window';
-    const verdictTxt = d.isAllDayDry ? '☀️ 종일 0.0mm 쾌청' : (d.hasGoodWindow ? `🌤️ 주간 무강수 (${d.windowStr})` : `🌧️ 우천 주의 (${d.dayRain}mm)`);
+    const wetIcon = d.dominantPhase === 'snow' ? '❄️ 강설 주의' : (d.dominantPhase === 'sleet' ? '🌨️ 비/눈 주의' : '🌧️ 우천 주의');
+    const verdictTxt = d.isAllDayDry ? '☀️ 종일 0.0mm 쾌청' : (d.hasGoodWindow ? `🌤️ 주간 무강수 (${d.windowStr})` : `${wetIcon} (${d.dayRain}mm)`);
     const typeCls = item.cat === '명산' ? 'sunny-type-famous' : 'sunny-type-normal';
 
     return `
@@ -5392,7 +5270,7 @@ function renderStatlabSunnyTrack() {
           <span style="color:var(--accent-cyan); font-weight:700;">상세 ❯</span>
         </div>
         <div class="sunny-time-box">
-          ⏱️ <strong>골든타임:</strong> ${d.hasGoodWindow ? d.windowStr : '우천 구간 확인 필요'}<br>
+          ⏱️ <strong>골든타임:</strong> ${d.hasGoodWindow ? d.windowStr : '강수 구간 확인 필요'}<br>
           ☔ <strong>강수안내:</strong> ${d.startLabel}
         </div>
       </div>`;
@@ -5404,6 +5282,7 @@ window.pickSunnyMountain = function(name, ele, lat, lng) {
   window.selectMountain(name, ele, null, 'peak', lat, lng);
   window.switchMainTab('today');
 };
+
 // =========================================================================
 // 상용 합법 자체 기상 레이더 지도 모달 (Leaflet + RainViewer + 바람 기류 캔버스)
 // =========================================================================
@@ -5500,7 +5379,7 @@ function updateRadarHudBadge(layer) {
   if (!badge) return;
 
   if (layer === 'wind') {
-    badge.innerHTML = `<strong>💨 ${escapeHtml(currentMt.name)} (${currentMt.ele}m)</strong><br>능선 바람: ${st ? `${st.windDirArrow}${st.windDirName} ${st.wind}m/s (돌풍 ${st.gust}m/s)` : '분석 중'}`;
+    badge.innerHTML = `<strong>💨 ${escapeHtml(currentMt.name)} (${currentMt.ele}m)</strong><br>등산로 바람: ${st ? `${st.windDirArrow}${st.windDirName} ${st.wind}m/s (돌풍 ${st.gust}m/s)` : '분석 중'}`;
   } else if (layer === 'rain') {
     badge.innerHTML = `<strong>☔ ${escapeHtml(currentMt.name)} 강수 에코</strong><br>정상 예상 강수: ${st ? `${st.rain}mm (${st.statusText})` : '분석 중'}`;
   } else if (layer === 'clouds') {
@@ -5662,10 +5541,14 @@ window.handleAdClick = function() {
 };
 
 // =========================================================================
-// [1분할] 쿠팡 파트너스 맞춤 장비 추천 (subId 추적 보호 + 30분 로컬캐시 + 인앱 직행)
+// [v1.4] 쿠팡 파트너스 무중단 2중 방어 (2시간 캐시 + SWR 백업 + 중복취소 + 재시도)
 // =========================================================================
 let currentCoupangKeyword = '등산 바람막이';
 let userPickedCoupangTab = false;
+let coupangAbortCtrl = null;
+let coupangDebounceTimer = null;
+const coupangInFlightMap = new Map();
+const COUPANG_FRESH_TTL_MS = 2 * 60 * 60 * 1000;
 
 function isInAppOrMobileWebView() {
   const ua = navigator.userAgent || '';
@@ -5680,9 +5563,40 @@ function pickWeatherAdaptiveCoupangKeyword(st) {
   if (st.isSnow || st.wetBulb <= 0.0) return '등산 아이젠';
   if (st.isRealRain) return '등산 방수자켓';
   if (st.feel <= 3.0) return '등산 경량패딩';
-  if (st.gust >= 11.0) return '등산스틱';
+  if (st.gust >= 9.0) return '등산스틱';
   if (st.feel >= 23.0) return '등산 쿨링 티셔츠';
   return '등산 바람막이';
+}
+
+function readCoupangCacheMap() {
+  try {
+    const raw = localStorage.getItem(COUPANG_LOCAL_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return (parsed && typeof parsed === 'object') ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeCoupangCacheEntry(keyword, items) {
+  try {
+    const map = readCoupangCacheMap();
+    map[keyword] = { ts: Date.now(), items };
+    const keys = Object.keys(map);
+    if (keys.length > 12) {
+      keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0));
+      while (keys.length > 12) delete map[keys.shift()];
+    }
+    localStorage.setItem(COUPANG_LOCAL_CACHE_KEY, JSON.stringify(map));
+  } catch (e) {}
+}
+
+function findAnyCachedCoupangFallback() {
+  const map = readCoupangCacheMap();
+  const entries = Object.values(map).filter(e => e && Array.isArray(e.items) && e.items.length > 0);
+  if (!entries.length) return null;
+  entries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return entries[0].items;
 }
 
 window.selectStatlabCoupangCat = function(kw, btnEl) {
@@ -5697,48 +5611,106 @@ window.selectStatlabCoupangCat = function(kw, btnEl) {
     userPickedCoupangTab = true;
     currentCoupangKeyword = kw;
   }
-  loadCoupangProducts(currentCoupangKeyword, false);
+
+  clearTimeout(coupangDebounceTimer);
+  coupangDebounceTimer = setTimeout(() => {
+    loadCoupangProducts(currentCoupangKeyword, false);
+  }, 150);
 };
+
+window.retryStatlabCoupang = function() {
+  loadCoupangProducts(currentCoupangKeyword, true);
+};
+
+async function fetchCoupangWorkerItems(keyword, signal) {
+  if (coupangInFlightMap.has(keyword)) {
+    return coupangInFlightMap.get(keyword);
+  }
+
+  const reqPromise = (async () => {
+    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=8&subId=${encodeURIComponent(COUPANG_SUB_ID)}`;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const localCtrl = new AbortController();
+      const onParentAbort = () => localCtrl.abort();
+      if (signal) {
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        signal.addEventListener('abort', onParentAbort, { once: true });
+      }
+      const tid = setTimeout(() => localCtrl.abort(), 7000);
+      try {
+        const res = await fetch(url, { signal: localCtrl.signal });
+        clearTimeout(tid);
+        if (signal) signal.removeEventListener('abort', onParentAbort);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = data?.data?.productData || data?.productData || (Array.isArray(data) ? data : []);
+        if (Array.isArray(items) && items.length > 0) return items;
+        throw new Error('Empty productData');
+      } catch (err) {
+        clearTimeout(tid);
+        if (signal) signal.removeEventListener('abort', onParentAbort);
+        if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
+        lastErr = err;
+        if (attempt === 0) await new Promise(r => setTimeout(r, 850));
+      }
+    }
+    throw lastErr || new Error('Coupang fetch failed');
+  })();
+
+  coupangInFlightMap.set(keyword, reqPromise);
+  reqPromise.finally(() => coupangInFlightMap.delete(keyword));
+  return reqPromise;
+}
 
 async function loadCoupangProducts(keyword, force = false) {
   const track = document.getElementById('coupang-product-track');
   if (!track) return;
   setTxt('coupang-active-kw', `#${keyword}`);
 
-  if (!force) {
-    try {
-      const raw = localStorage.getItem(COUPANG_LOCAL_CACHE_KEY);
-      if (raw) {
-        const cacheMap = JSON.parse(raw);
-        const entry = cacheMap && cacheMap[keyword];
-        if (entry && Array.isArray(entry.items) && entry.items.length > 0 && (Date.now() - entry.ts < 1800000)) {
-          renderCoupangProducts(entry.items);
-          return;
-        }
-      }
-    } catch (e) {}
+  const cacheMap = readCoupangCacheMap();
+  const cachedEntry = cacheMap[keyword];
+  const hasStaleItems = !!(cachedEntry && Array.isArray(cachedEntry.items) && cachedEntry.items.length > 0);
+  const isFresh = hasStaleItems && (Date.now() - cachedEntry.ts < COUPANG_FRESH_TTL_MS);
+
+  if (!force && isFresh) {
+    renderCoupangProducts(cachedEntry.items);
+    return;
   }
 
-  track.innerHTML = '<div class="coupang-status-box">⏳ 산행 맞춤 장비를 불러오는 중입니다...</div>';
+  if (hasStaleItems) {
+    renderCoupangProducts(cachedEntry.items);
+  } else {
+    track.innerHTML = '<div class="coupang-status-box">⏳ 산행 맞춤 장비를 불러오는 중입니다...</div>';
+  }
+
+  if (coupangAbortCtrl) {
+    try { coupangAbortCtrl.abort(); } catch (e) {}
+  }
+  coupangAbortCtrl = new AbortController();
+  const activeSignal = coupangAbortCtrl.signal;
 
   try {
-    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=8&subId=${encodeURIComponent(COUPANG_SUB_ID)}`;
-    const data = await fetchJsonWithRetry(url, 6000, 1);
-    const items = data?.data?.productData || data?.productData || (Array.isArray(data) ? data : []);
-
-    if (Array.isArray(items) && items.length > 0) {
-      try {
-        const raw = localStorage.getItem(COUPANG_LOCAL_CACHE_KEY);
-        const cacheMap = raw ? JSON.parse(raw) : {};
-        cacheMap[keyword] = { ts: Date.now(), items };
-        localStorage.setItem(COUPANG_LOCAL_CACHE_KEY, JSON.stringify(cacheMap));
-      } catch (e) {}
-      renderCoupangProducts(items);
-    } else {
-      track.innerHTML = '<div class="coupang-status-box">추천 상품을 준비 중입니다. 다른 카테고리를 선택해 보세요.</div>';
-    }
+    const items = await fetchCoupangWorkerItems(keyword, activeSignal);
+    if (activeSignal.aborted || keyword !== currentCoupangKeyword) return;
+    writeCoupangCacheEntry(keyword, items);
+    renderCoupangProducts(items);
   } catch (e) {
-    track.innerHTML = '<div class="coupang-status-box">⚠️ 장비 추천 연결이 일시 지연되었습니다.</div>';
+    if (e && e.name === 'AbortError') return;
+    if (keyword !== currentCoupangKeyword) return;
+
+    if (hasStaleItems) return;
+    const anyFallback = findAnyCachedCoupangFallback();
+    if (anyFallback) {
+      renderCoupangProducts(anyFallback);
+      return;
+    }
+
+    track.innerHTML = `
+      <div class="coupang-status-box">
+        <div>일시적인 통신 지연으로 장비 목록을 불러오지 못했습니다.</div>
+        <button class="coupang-retry-btn" onclick="window.retryStatlabCoupang()">🔄 다시 불러오기</button>
+      </div>`;
   }
 }
 
@@ -5775,9 +5747,15 @@ function renderCoupangProducts(items) {
 }
 
 // =========================================================================
-// 앱 초기 부트스트랩 & 1분 시계 갱신
+// 앱 초기 부트스트랩 & 서비스 워커 자동 등록 & 30초 시계 갱신
 // =========================================================================
 (function bootstrapStatlabApp() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   renderFavoritesChips([]);
   const initMt = getFavorites()[0] || mountainDB[0];
   window.selectMountain(initMt.name, initMt.ele, null, initMt.type || 'peak', initMt.lat, initMt.lng);
@@ -5796,4 +5774,4 @@ function renderCoupangProducts(items) {
 })();
 </script>
 </body>
-</html>
+</html>   
