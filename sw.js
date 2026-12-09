@@ -1,4 +1,4 @@
-const CACHE_NAME = 'statlab-commercial-v9';
+const CACHE_NAME = 'statlab-commercial-v10';
 const ASSETS = [
   './',
   './index.html',
