@@ -1667,8 +1667,8 @@ const FAVORITES_KEY = "STATLAB_FAV_PRO";
 const FONT_SCALE_KEY = "STATLAB_FONT_SCALE_LEVEL";
 const THEME_KEY = "STATLAB_THEME_MODE";
 const COUPANG_WORKER_URL = "https://coupang-api.aom100.workers.dev";
-const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V14";
-const COUPANG_SUB_ID = "statlab";
+const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V15";
+const COUPANG_SUB_ID = "";
 
 // =========================================================================
 // 전국 산 실제 정상석 정밀 교정 마스터 DB (단일 진실 공급원)
@@ -5545,6 +5545,8 @@ window.handleAdClick = function() {
 // =========================================================================
 let currentCoupangKeyword = '등산 바람막이';
 let userPickedCoupangTab = false;
+let hasInitialCoupangLoaded = false;
+let coupangActiveKeywordInFlight = null;
 let coupangAbortCtrl = null;
 let coupangDebounceTimer = null;
 const coupangInFlightMap = new Map();
@@ -5622,13 +5624,14 @@ window.retryStatlabCoupang = function() {
   loadCoupangProducts(currentCoupangKeyword, true);
 };
 
-async function fetchCoupangWorkerItems(keyword, signal) {
-  if (coupangInFlightMap.has(keyword)) {
+async function fetchCoupangWorkerItems(keyword, signal, force = false) {
+  if (!force && coupangInFlightMap.has(keyword)) {
     return coupangInFlightMap.get(keyword);
   }
 
   const reqPromise = (async () => {
-    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=8&subId=${encodeURIComponent(COUPANG_SUB_ID)}`;
+    const subIdQuery = COUPANG_SUB_ID ? `&subId=${encodeURIComponent(COUPANG_SUB_ID)}` : '';
+    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=8${subIdQuery}`;
     let lastErr = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       const localCtrl = new AbortController();
@@ -5659,13 +5662,18 @@ async function fetchCoupangWorkerItems(keyword, signal) {
   })();
 
   coupangInFlightMap.set(keyword, reqPromise);
-  reqPromise.finally(() => coupangInFlightMap.delete(keyword));
+  reqPromise.finally(() => {
+    if (coupangInFlightMap.get(keyword) === reqPromise) {
+      coupangInFlightMap.delete(keyword);
+    }
+  });
   return reqPromise;
 }
 
 async function loadCoupangProducts(keyword, force = false) {
   const track = document.getElementById('coupang-product-track');
   if (!track) return;
+  hasInitialCoupangLoaded = true;
   setTxt('coupang-active-kw', `#${keyword}`);
 
   const cacheMap = readCoupangCacheMap();
@@ -5678,6 +5686,11 @@ async function loadCoupangProducts(keyword, force = false) {
     return;
   }
 
+  // 같은 키워드 요청이 이미 진행 중이면 자가 취소(abort)하지 않고 대기
+  if (!force && coupangActiveKeywordInFlight === keyword && coupangInFlightMap.has(keyword)) {
+    return;
+  }
+
   if (hasStaleItems) {
     renderCoupangProducts(cachedEntry.items);
   } else {
@@ -5687,11 +5700,14 @@ async function loadCoupangProducts(keyword, force = false) {
   if (coupangAbortCtrl) {
     try { coupangAbortCtrl.abort(); } catch (e) {}
   }
+  if (force) coupangInFlightMap.delete(keyword);
+
   coupangAbortCtrl = new AbortController();
   const activeSignal = coupangAbortCtrl.signal;
+  coupangActiveKeywordInFlight = keyword;
 
   try {
-    const items = await fetchCoupangWorkerItems(keyword, activeSignal);
+    const items = await fetchCoupangWorkerItems(keyword, activeSignal, force);
     if (activeSignal.aborted || keyword !== currentCoupangKeyword) return;
     writeCoupangCacheEntry(keyword, items);
     renderCoupangProducts(items);
@@ -5711,6 +5727,10 @@ async function loadCoupangProducts(keyword, force = false) {
         <div>일시적인 통신 지연으로 장비 목록을 불러오지 못했습니다.</div>
         <button class="coupang-retry-btn" onclick="window.retryStatlabCoupang()">🔄 다시 불러오기</button>
       </div>`;
+  } finally {
+    if (coupangActiveKeywordInFlight === keyword) {
+      coupangActiveKeywordInFlight = null;
+    }
   }
 }
 
@@ -5762,7 +5782,11 @@ function renderCoupangProducts(items) {
 
   setTimeout(() => { window.triggerGPSMatching(true); }, 900);
   setTimeout(() => { window.scanStatlabSunnyMountains(false); }, 1800);
-  setTimeout(() => { loadCoupangProducts(currentCoupangKeyword, false); }, 2400);
+  setTimeout(() => {
+    if (!hasInitialCoupangLoaded) {
+      loadCoupangProducts(currentCoupangKeyword, false);
+    }
+  }, 2400);
 
   setInterval(() => {
     const el = document.getElementById('slot-now-clock');
