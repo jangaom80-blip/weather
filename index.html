@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 
-  <title>STATLAB · 실시간 산악 기상 인텔리전스 v1.4</title>
+  <title>STATLAB · 실시간 산악 기상 인텔리전스 v1.5</title>
 
   <style>
     :root {
@@ -57,18 +57,17 @@
     body {
       background: var(--bg);
       color: var(--text-primary);
-      padding: calc(max(12px, env(safe-area-inset-top, 12px)) + 4px) 14px calc(30px + env(safe-area-inset-bottom, 16px)) 14px;
+      padding: calc(max(12px, env(safe-area-inset-top, 12px)) + 4px) 14px calc(86px + env(safe-area-inset-bottom, 14px)) 14px;
       overflow-x: hidden;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* ===== 상단 브랜드 헤더 (좁은 화면 겹침 방지 2단 대응) ===== */
+    /* ===== 상단 브랜드 헤더 (심플 구조 + ⚙️ 설정 버튼) ===== */
     .brand-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      gap: 8px;
       margin-bottom: 10px;
       padding: 0 2px;
     }
@@ -76,16 +75,15 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
     }
     .brand-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 5px;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
     }
     .brand-lambda {
       color: var(--accent-cyan);
@@ -122,44 +120,48 @@
       50% { transform: scale(1.3); opacity: 1; }
       100% { transform: scale(1); opacity: 0.8; }
     }
-    .header-ctrl-btn {
-      background: rgba(44, 229, 255, 0.16);
-      border: 1px solid rgba(44, 229, 255, 0.42);
-      color: var(--accent-cyan);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
+    .header-right {
+      display: flex;
       align-items: center;
-      gap: 3px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      gap: 6px;
     }
-    .header-ctrl-btn:active { transform: scale(0.93); }
     .brand-status {
       font-size: 11px;
       font-weight: 700;
       color: var(--accent-cyan);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
-      margin-left: auto;
-      padding: 2px 4px;
-      border-radius: 6px;
+      padding: 4px 6px;
+      border-radius: 8px;
     }
     .brand-status:active { background: var(--subtle-bg); }
+    .header-settings-btn {
+      background: var(--subtle-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .header-settings-btn:active { transform: scale(0.94); }
 
     /* ===== 검색바 & GPS 버튼 ===== */
-    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 9px; }
     .search-container { position: relative; flex-grow: 1; z-index: 1500; }
     .search-box {
       width: 100%;
       background: var(--input-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 10px 14px 10px 38px;
+      padding: 10px 36px 10px 36px;
       color: var(--text-primary);
       font-size: 14px;
       font-weight: 500;
@@ -179,6 +181,12 @@
       font-size: 14px;
       color: var(--text-secondary);
       pointer-events: none;
+    }
+    .search-clear-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.16); color: var(--text-secondary);
+      font-size: 12px; font-weight: 800; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
     }
     .gps-btn {
       flex-shrink: 0;
@@ -234,7 +242,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       margin-bottom: 8px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -257,7 +265,7 @@
       transition: all 0.18s ease;
     }
     .mt-chip.active {
-      background: rgba(10, 132, 255, 0.26);
+      background: rgba(10, 132, 255, 0.28);
       border-color: var(--accent-cyan);
       color: var(--text-primary);
     }
@@ -272,7 +280,7 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -283,166 +291,17 @@
       margin-bottom: 10px;
     }
 
-    /* ===== 12시간 / 7일 탭 토글 ===== */
-    .forecast-toggle-bar {
-      display: flex;
-      background: var(--subtle-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 3px;
-      margin-bottom: 8px;
-    }
-    .toggle-tab-btn {
-      flex: 1;
-      text-align: center;
-      padding: 8px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      border-radius: 9px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: all 0.2s ease;
-    }
-    .toggle-tab-btn.active {
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--text-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-    .pro-badge-free {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #021024;
-      background: var(--accent-green);
-      padding: 1.5px 5px;
-      border-radius: 4px;
-      letter-spacing: 0.2px;
-    }
-
-    .weekly-ai-banner {
-      background: linear-gradient(135deg, rgba(255, 214, 10, 0.14) 0%, rgba(10, 132, 255, 0.1) 100%);
-      border: 1px solid rgba(255, 214, 10, 0.38);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.45;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      padding: 0 2px;
-    }
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .section-sub { font-size: 11.5px; font-weight: 600; color: var(--accent-cyan); }
-
-    /* ===== 12시간 & 7일 트랙 (GPU 가속) ===== */
-    .forecast-track {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      min-height: 76px;
-      transform: translateZ(0);
-    }
-    .forecast-track::-webkit-scrollbar { display: none; }
-    .time-slot {
-      flex-shrink: 0;
-      width: 66px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      transform: translateZ(0);
-    }
-    .time-slot:active { transform: scale(0.96); }
-    .time-slot.active {
-      background: rgba(10, 132, 255, 0.26) !important;
-      border: 1.5px solid var(--accent-cyan) !important;
-      box-shadow: 0 0 12px rgba(44, 229, 255, 0.38);
-    }
-    .slot-label { font-size: 10.5px; color: var(--text-secondary); margin-bottom: 2px; font-weight: 600; }
-    .slot-time { font-size: 12px; font-weight: 700; color: var(--text-primary); }
-    .slot-icon { font-size: 16px; margin: 3px 0; }
-    .slot-temp { font-size: 13px; font-weight: 800; color: var(--text-primary); }
-
-    .weekly-slot {
-      flex-shrink: 0;
-      width: 136px;
-      background: var(--card-bg-elevated);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 10px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      transform: translateZ(0);
-    }
-    .weekly-slot:active { transform: scale(0.96); }
-    .weekly-slot.weekend {
-      border-color: rgba(255, 214, 10, 0.5);
-    }
-    .w-top-row { display: flex; justify-content: space-between; align-items: center; }
-    .w-day-title { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
-    .w-date-sub { font-size: 10.5px; color: var(--text-tertiary); margin-left: 3px; }
-    .w-safety-pill { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-align: center; }
-    .w-ampm-row {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: var(--subtle-bg);
-      padding: 4px 2px;
-      border-radius: 8px;
-      font-size: 10.5px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-    .w-ampm-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
-    .w-ampm-icon { font-size: 14px; }
-    .w-temp-bar-wrap { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 2px 0; }
-    .w-temp-val { font-size: 12px; font-weight: 800; }
-    .w-temp-bar-bg { flex: 1; height: 4px; background: var(--subtle-border); border-radius: 2px; position: relative; overflow: hidden; }
-    .w-temp-bar-fill { position: absolute; top: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #2CE5FF 0%, #FF9F0A 100%); }
-    .w-sub-info-row { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
-    .w-cs-badge { font-size: 10px; font-weight: 800; padding: 3px 6px; border-radius: 6px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--subtle-bg); color: var(--text-primary); }
-
-    /* ===== 메인 히어로 기상 카드 (항상 고대비 딥 알파인 하늘 카드 유지) ===== */
+    /* ===== 메인 히어로 기상 카드 (최상단 핵심 시야 확보) ===== */
     .hero-weather-card {
       position: relative;
       width: 100%;
-      background: linear-gradient(180deg, rgba(24, 30, 42, 0.94) 0%, rgba(14, 18, 26, 0.97) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(24, 32, 46, 0.96) 0%, rgba(14, 18, 28, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 15px 14px;
+      padding: 15px 15px 13px 15px;
       margin-bottom: 10px;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       color: #FFFFFF;
       transform: translateZ(0);
     }
@@ -457,15 +316,15 @@
       transition: all 0.8s ease;
     }
     .sun-orb-wrap { position: absolute; top: -30px; right: 15px; width: 140px; height: 140px; display: none; }
-    .sun-glow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 179, 0, 0.45) 0%, rgba(255, 149, 0, 0.15) 50%, transparent 75%); filter: blur(12px); animation: sunPulse 5s infinite alternate ease-in-out; }
-    .sun-core { position: absolute; top: 35px; right: 35px; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #FFE600 0%, #FF9F0A 100%); box-shadow: 0 0 25px rgba(255, 184, 0, 0.6); }
+    .sun-glow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 179, 0, 0.42) 0%, rgba(255, 149, 0, 0.14) 50%, transparent 75%); filter: blur(12px); animation: sunPulse 5s infinite alternate ease-in-out; }
+    .sun-core { position: absolute; top: 35px; right: 35px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #FFE600 0%, #FF9F0A 100%); box-shadow: 0 0 25px rgba(255, 184, 0, 0.55); }
 
     .moon-star-wrap { position: absolute; top: 10px; right: 25px; width: 120px; height: 100px; display: none; }
-    .crescent-moon { position: absolute; top: 5px; right: 10px; width: 44px; height: 44px; border-radius: 50%; box-shadow: 8px 6px 0 0 #FFD60A; filter: drop-shadow(0 0 14px rgba(255, 214, 10, 0.7)); transform: rotate(-15deg); animation: moonGlow 6s infinite alternate ease-in-out; }
+    .crescent-moon { position: absolute; top: 5px; right: 10px; width: 42px; height: 42px; border-radius: 50%; box-shadow: 8px 6px 0 0 #FFD60A; filter: drop-shadow(0 0 14px rgba(255, 214, 10, 0.7)); transform: rotate(-15deg); animation: moonGlow 6s infinite alternate ease-in-out; }
     .twinkle-star { position: absolute; background: #FFFFFF; border-radius: 50%; box-shadow: 0 0 6px #FFFFFF; animation: starTwinkle 3s infinite ease-in-out; }
 
     .cloud-cluster-wrap { position: absolute; top: -10px; right: -20px; width: 240px; height: 150px; display: none; }
-    .storm-cloud-puff { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(148, 163, 184, 0.45) 0%, rgba(71, 85, 105, 0.2) 60%, transparent 80%); filter: blur(14px); }
+    .storm-cloud-puff { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(148, 163, 184, 0.42) 0%, rgba(71, 85, 105, 0.2) 60%, transparent 80%); filter: blur(14px); }
     .puff-1 { width: 130px; height: 90px; top: 10px; right: 40px; animation: puffSway 10s infinite alternate ease-in-out; }
     .puff-2 { width: 150px; height: 100px; top: 30px; right: 0px; animation: puffSway 12s infinite alternate ease-in-out 1s; }
 
@@ -495,52 +354,160 @@
     .scene-gomtang .cloud-cluster-wrap, .scene-gomtang .gomtang-mist-wrap { display: block; }
 
     .hero-content-front { position: relative; z-index: 3; }
-    .hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
     .hero-location-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; }
     .hero-title-line { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
     .hero-mt-name {
-      font-size: 21px;
-      font-weight: 800;
+      font-size: 23px;
+      font-weight: 900;
       color: #FFFFFF;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
       line-height: 1.2;
       word-break: keep-all;
     }
-    .fav-star-btn { background: none; border: none; font-size: 19px; color: rgba(255, 255, 255, 0.3); cursor: pointer; padding: 0 3px; flex-shrink: 0; }
+    .fav-star-btn { background: none; border: none; font-size: 20px; color: rgba(255, 255, 255, 0.32); cursor: pointer; padding: 0 3px; flex-shrink: 0; }
     .fav-star-btn.active { color: #FFD60A; filter: drop-shadow(0 0 6px rgba(255, 214, 10, 0.6)); }
-    .hero-actions-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .gps-alt-badge-inline { display: inline-flex; align-items: center; gap: 3px; background: rgba(10, 132, 255, 0.22); border: 0.5px solid rgba(44, 229, 255, 0.5); color: #5CEBFF; font-weight: 700; padding: 3px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; }
-    .gps-alt-badge-inline:active { background: rgba(10, 132, 255, 0.4); }
+    .hero-mt-sub { font-size: 12.5px; color: rgba(235, 240, 250, 0.88); font-weight: 600; margin-top: 4px; display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
+    .hero-actions-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .gps-alt-badge-inline { display: inline-flex; align-items: center; gap: 3px; background: rgba(10, 132, 255, 0.24); border: 0.5px solid rgba(44, 229, 255, 0.5); color: #5CEBFF; font-weight: 700; padding: 3px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; }
     .share-brief-btn { display: inline-flex; align-items: center; gap: 3px; background: rgba(48, 209, 88, 0.2); border: 0.5px solid rgba(48, 209, 88, 0.5); color: #6EF290; font-weight: 700; padding: 3px 8px; border-radius: 8px; font-size: 11px; cursor: pointer; }
-    .share-brief-btn:active { transform: scale(0.94); background: rgba(48, 209, 88, 0.35); }
-    .hero-mt-sub { font-size: 12px; color: rgba(235, 238, 248, 0.85); font-weight: 500; margin-top: 4px; display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
+    .share-brief-btn:active { transform: scale(0.94); }
     .hero-temp-wrap { text-align: right; flex-shrink: 0; }
-    .hero-temp { font-size: 38px; font-weight: 800; color: #FFFFFF; line-height: 1; letter-spacing: -1px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9); }
-    .hero-status-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; margin-top: 6px; background: rgba(255, 255, 255, 0.1); color: rgba(240, 240, 250, 0.95); border: 0.5px solid rgba(255, 255, 255, 0.22); max-width: 145px; line-height: 1.25; }
+    .hero-temp { font-size: 42px; font-weight: 900; color: #FFFFFF; line-height: 1; letter-spacing: -1.2px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9); }
+    .hero-status-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 8px; margin-top: 6px; background: rgba(255, 255, 255, 0.12); color: rgba(245, 247, 255, 0.96); border: 0.5px solid rgba(255, 255, 255, 0.24); max-width: 155px; line-height: 1.25; }
 
-    .altitude-meter-box { position: relative; background: rgba(0, 0, 0, 0.5); border: 0.5px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .meter-visual-track { position: relative; flex-grow: 1; height: 6px; background: rgba(255, 255, 255, 0.18); border-radius: 3px; margin: 0 8px; }
-    .meter-fill-summit { position: absolute; top: 0; left: 0; height: 100%; background: #0A84FF; border-radius: 3px; transition: width 0.4s ease; }
-    .meter-marker-cloud { position: absolute; top: -4px; width: 3px; height: 14px; background: #FFFFFF; box-shadow: 0 0 10px #FFFFFF; border-radius: 2px; transition: left 0.4s ease; }
-    .meter-label-left, .meter-label-right { font-size: 11.5px; font-weight: 700; color: rgba(240, 244, 252, 0.9); white-space: nowrap; }
-
-    .altitude-scrubber-box { background: rgba(255, 255, 255, 0.06); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
-    .scrubber-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .scrubber-title { font-size: 11.5px; font-weight: 700; color: rgba(235, 240, 248, 0.85); display: flex; align-items: center; gap: 6px; }
-    .scrubber-val-pill { color: #2CE5FF; font-weight: 800; background: rgba(44, 229, 255, 0.16); padding: 2px 7px; border-radius: 6px; }
-    .scrubber-reset-btn { background: rgba(255, 255, 255, 0.12); border: 0.5px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; color: #FFFFFF; cursor: pointer; }
-    .altitude-slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #30D158 0%, #2CE5FF 50%, #0A84FF 100%); outline: none; margin: 8px 0 6px 0; }
-    .altitude-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; border: 2px solid #0A84FF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); cursor: pointer; }
-    .scrubber-ticks { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 600; color: rgba(225, 232, 245, 0.72); }
-
-    .hero-specs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid rgba(255, 255, 255, 0.14); padding-top: 10px; text-align: center; }
+    .hero-specs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid rgba(255, 255, 255, 0.16); padding-top: 10px; text-align: center; }
     .spec-item { display: flex; flex-direction: column; gap: 3px; padding: 0 4px; }
-    .spec-item:nth-child(2) { border-left: 0.5px solid rgba(255, 255, 255, 0.14); border-right: 0.5px solid rgba(255, 255, 255, 0.14); }
+    .spec-item:nth-child(2) { border-left: 0.5px solid rgba(255, 255, 255, 0.16); border-right: 0.5px solid rgba(255, 255, 255, 0.16); }
     .spec-label { font-size: 10.5px; font-weight: 600; color: rgba(235, 240, 250, 0.8); }
-    .spec-val { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+    .spec-val { font-size: 14.5px; font-weight: 800; color: #FFFFFF; }
 
-    /* ===== 일반 정보 카드 공통 GPU 가속 ===== */
+    /* ===== 히어로 바로 아래 12시간 / 7일 주간 전면 전환 탭 ===== */
+    .forecast-toggle-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+    .toggle-tab-btn {
+      text-align: center;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .toggle-tab-btn.active {
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.34) 0%, rgba(44, 229, 255, 0.22) 100%);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px rgba(44, 229, 255, 0.55);
+    }
+    .pro-badge-free {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #021024;
+      background: var(--accent-green);
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .weekly-ai-banner {
+      background: linear-gradient(135deg, rgba(255, 214, 10, 0.14) 0%, rgba(10, 132, 255, 0.1) 100%);
+      border: 1px solid rgba(255, 214, 10, 0.38);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      letter-spacing: 0.2px;
+    }
+    .section-sub { font-size: 11px; font-weight: 600; color: var(--accent-cyan); }
+
+    /* ===== 12시간 예보 트랙 ===== */
+    .forecast-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-height: 78px;
+      transform: translateZ(0);
+    }
+    .forecast-track::-webkit-scrollbar { display: none; }
+    .time-slot {
+      flex-shrink: 0;
+      width: 66px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      transform: translateZ(0);
+    }
+    .time-slot:active { transform: scale(0.96); }
+    .time-slot.active {
+      background: rgba(10, 132, 255, 0.28) !important;
+      border: 1.5px solid var(--accent-cyan) !important;
+      box-shadow: 0 0 12px rgba(44, 229, 255, 0.35);
+    }
+    .slot-label { font-size: 10.5px; color: var(--text-secondary); margin-bottom: 2px; font-weight: 600; }
+    .slot-time { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .slot-icon { font-size: 16px; margin: 3px 0; }
+    .slot-temp { font-size: 13px; font-weight: 800; color: var(--text-primary); }
+
+    /* 12시간 SVG 차트 (설정에서 ON/OFF, 기본 OFF로 첫 화면 간결화) */
+    .hourly-chart-card {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 12px 8px 12px;
+      margin-bottom: 10px;
+      transform: translateZ(0);
+    }
+    body.show-hourly-chart .hourly-chart-card { display: block; }
+    .hourly-chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+    .hourly-chart-legend { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--text-tertiary); }
+    .hourly-chart-svg { width: 100%; height: 118px; display: block; overflow: visible; }
+    .chart-hit-target { cursor: pointer; }
+
+    /* ===== 일반 정보 카드 ===== */
     .gear-recommend-card,
     .winter-safety-card,
     .sun-safety-card,
@@ -602,21 +569,81 @@
     .sun-safety-desc { font-size: 12.5px; font-weight: 500; color: var(--text-primary); line-height: 1.5; padding-top: 6px; border-top: 0.5px solid var(--subtle-border); }
 
     .cloudsea-card { background: linear-gradient(135deg, rgba(28, 24, 42, 0.94) 0%, rgba(18, 20, 32, 0.96) 100%); border: 1px solid rgba(191, 90, 242, 0.35); border-radius: 18px; padding: 13px 14px; margin-bottom: 10px; }
-    .cs-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .cs-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .cs-title { font-size: 13px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
     .cs-upper-tag { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(44, 229, 255, 0.16); color: var(--accent-cyan); border: 0.5px solid rgba(44, 229, 255, 0.38); }
     .cs-prob-pill { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 10px; background: rgba(191, 90, 242, 0.2); color: #E5B8FF; }
-    .cs-burnoff-timer-banner { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 10px; padding: 7px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; }
+    .cs-burnoff-timer-banner { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; }
     .cs-timer-label { color: var(--text-primary); font-weight: 700; display: flex; align-items: center; gap: 5px; }
     .cs-timer-badge { font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; }
-    .cs-meter-wrap { margin-bottom: 6px; }
-    .cs-meter-bar { width: 100%; height: 6px; background: var(--subtle-border); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
-    .cs-meter-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #2CE5FF 0%, #BF5AF2 60%, #FF9F0A 100%); transition: width 0.6s ease; }
-    .cs-sub-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; gap: 4px; }
+    .cs-sub-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); font-weight: 600; gap: 4px; }
     .cs-brief-desc { font-size: 12.5px; color: var(--text-primary); line-height: 1.5; margin-top: 4px; }
 
+    .metric-ring-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .ring-gauge-box { position: relative; width: 58px; height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ring-gauge-svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--subtle-border); stroke-width: 5.5; }
+    .ring-fill { fill: none; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.55s ease, stroke 0.3s ease; }
+    .ring-center-val { position: absolute; font-size: 13px; font-weight: 900; color: var(--text-primary); }
+    .ring-info-col { flex: 1; min-width: 0; }
+
+    /* ===== 전문가 상세 지표 & 고도 프로파일러 (접이식) ===== */
+    .expert-details-wrap { margin-bottom: 10px; }
+    .expert-toggle-btn {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .expert-toggle-btn:active { background: var(--subtle-bg); }
+    .expert-toggle-sub { font-size: 11px; font-weight: 600; color: var(--text-tertiary); margin-left: 6px; }
+    .expert-toggle-arrow { color: var(--accent-cyan); font-size: 13px; transition: transform 0.2s ease; }
+    .expert-details-wrap.open .expert-toggle-arrow { transform: rotate(180deg); }
+    .expert-details-body { display: none; margin-top: 8px; }
+    .expert-details-wrap.open .expert-details-body { display: block; }
+
+    .altitude-meter-box {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .meter-visual-track { position: relative; flex-grow: 1; height: 6px; background: var(--subtle-border); border-radius: 3px; margin: 0 8px; }
+    .meter-fill-summit { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-blue); border-radius: 3px; transition: width 0.4s ease; }
+    .meter-marker-cloud { position: absolute; top: -4px; width: 3px; height: 14px; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); border-radius: 2px; transition: left 0.4s ease; }
+    .meter-label-left, .meter-label-right { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+
+    .altitude-scrubber-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .scrubber-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .scrubber-title { font-size: 12px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
+    .scrubber-val-pill { color: var(--accent-cyan); font-weight: 800; background: rgba(44, 229, 255, 0.16); padding: 2px 7px; border-radius: 6px; font-size: 11px; }
+    .scrubber-reset-btn { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 8px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+    .altitude-slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #30D158 0%, #2CE5FF 50%, #0A84FF 100%); outline: none; margin: 8px 0 6px 0; }
+    .altitude-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; border: 2px solid #0A84FF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); cursor: pointer; }
+    .scrubber-ticks { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); }
+
     .cloudbase-summary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 13px 14px; margin-bottom: 10px; }
-    .cb-card-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .cb-card-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
     .cb-card-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
     .cb-card-tag { font-size: 11.5px; font-weight: 800; color: var(--accent-cyan); text-align: right; }
     .cb-card-desc { font-size: 12.5px; font-weight: 500; color: var(--text-primary); line-height: 1.5; }
@@ -633,7 +660,41 @@
     .tile-value.amber { color: var(--accent-amber); }
     .tile-value.green { color: var(--accent-green); }
 
-    /* ===== 전국 무강수(0.0mm) 산행지 & 입·하산 골든타임 추천 카드 ===== */
+    .quick-safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 2px; }
+    .safety-link-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .safety-link-btn:active { transform: scale(0.96); }
+
+    /* ===== 7일 세로 요약 패널 ===== */
+    .weekly-vertical-panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 13px 14px; margin-bottom: 12px; }
+    .weekly-v-title { font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .weekly-v-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 8px; border-bottom: 0.5px solid var(--subtle-border); cursor: pointer; border-radius: 12px; transition: background 0.15s ease; }
+    .weekly-v-row:last-child { border-bottom: none; }
+    .weekly-v-row:active { background: var(--subtle-bg); }
+    .weekly-v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .weekly-v-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .weekly-v-day { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+    .weekly-v-date { font-size: 11.5px; color: var(--text-tertiary); margin-left: 4px; font-weight: 600; }
+    .weekly-v-icon { font-size: 20px; flex-shrink: 0; }
+    .weekly-v-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .weekly-v-temp { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+    .weekly-v-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; text-align: center; white-space: nowrap; }
+    .weekly-v-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-secondary); padding-left: 2px; }
+    .weekly-v-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .weekly-v-meta { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--text-tertiary); }
+
+    /* ===== 전국 무강수 산행지 추천 카드 ===== */
     .sunny-rec-card {
       background: linear-gradient(145deg, rgba(20, 26, 38, 0.96) 0%, rgba(12, 16, 24, 0.98) 100%);
       border: 1px solid rgba(48, 209, 88, 0.4);
@@ -693,73 +754,32 @@
       cursor: pointer;
     }
     .sunny-day-chip.active { background: var(--accent-blue); border-color: var(--accent-cyan); color: #FFFFFF; }
-    .sunny-horizontal-track {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      transform: translateZ(0);
-    }
-    .sunny-horizontal-track::-webkit-scrollbar { display: none; }
+    .sunny-horizontal-track { display: flex; flex-direction: column; gap: 10px; }
     .sunny-mt-item {
-      flex-shrink: 0;
-      width: 266px;
+      width: 100%;
       background: rgba(10, 14, 22, 0.94);
       border: 1px solid var(--card-border);
       border-radius: 15px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
     .sunny-mt-item.allday-clear { border-color: rgba(48, 209, 88, 0.48); }
-    .sunny-mt-item:active { transform: scale(0.97); border-color: var(--accent-cyan); }
+    .sunny-mt-item:active { transform: scale(0.98); border-color: var(--accent-cyan); }
     .sunny-mt-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-    .sunny-mt-name { font-size: 13.5px; font-weight: 800; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sunny-mt-name { font-size: 14px; font-weight: 800; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sunny-type-badge { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
     .sunny-type-famous { background: rgba(255, 214, 10, 0.16); color: var(--accent-gold); border: 0.5px solid rgba(255, 214, 10, 0.45); }
     .sunny-type-normal { background: rgba(44, 229, 255, 0.15); color: var(--accent-cyan); border: 0.5px solid rgba(44, 229, 255, 0.4); }
-    .sunny-verdict-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 800; }
+    .sunny-verdict-bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
     .verdict-allday { background: rgba(48, 209, 88, 0.18); color: #82F5A0; border: 0.5px solid rgba(48, 209, 88, 0.42); }
     .verdict-window { background: rgba(255, 159, 10, 0.18); color: #FFE299; border: 0.5px solid rgba(255, 159, 10, 0.42); }
     .sunny-mt-meta { font-size: 11.5px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .sunny-time-box { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 10px; padding: 7px 9px; font-size: 11.5px; line-height: 1.5; color: var(--text-primary); }
 
-    /* ===== 레이더 배너 / 퀵 안전 링크 / 제휴 배너 ===== */
-    .quick-safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .safety-link-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .safety-link-btn:active { transform: scale(0.96); }
-
-    .radar-launch-banner {
-      background: linear-gradient(135deg, rgba(10, 132, 255, 0.22) 0%, rgba(44, 229, 255, 0.1) 100%);
-      border: 1px solid rgba(44, 229, 255, 0.42);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-    .radar-launch-banner:active { transform: scale(0.98); }
-
+    /* ===== 제휴 배너 & 쿠팡 파트너스 ===== */
     .ad-banner-container {
       background: linear-gradient(135deg, rgba(38, 28, 24, 0.85) 0%, rgba(26, 26, 30, 0.92) 100%);
       border: 1px solid rgba(255, 159, 10, 0.38);
@@ -773,12 +793,11 @@
       cursor: pointer;
     }
     .ad-left-wrap { display: flex; align-items: center; gap: 12px; }
-    .ad-icon-box { width: 42px; height: 42px; border-radius: 12px; background: rgba(255, 69, 58, 0.22); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .ad-icon-box { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 69, 58, 0.22); display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
     .ad-title { font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
     .ad-sub { font-size: 11.5px; color: var(--text-secondary); }
     .ad-action-btn { font-size: 11.5px; font-weight: 800; color: #FFFFFF; background: linear-gradient(135deg, #FF9F0A, #FF453A); border: none; padding: 7px 12px; border-radius: 10px; flex-shrink: 0; }
 
-    /* ===== 쿠팡 파트너스 맞춤 장비 추천 카드 ===== */
     .coupang-gear-section {
       background: linear-gradient(145deg, rgba(22, 26, 36, 0.96) 0%, rgba(14, 16, 22, 0.98) 100%);
       border: 1px solid rgba(44, 229, 255, 0.3);
@@ -834,24 +853,40 @@
     .coupang-status-box { width: 100%; padding: 14px 8px; text-align: center; font-size: 11.5px; color: var(--text-secondary); }
     .coupang-retry-btn { margin-top: 8px; background: rgba(44, 229, 255, 0.16); border: 1px solid rgba(44, 229, 255, 0.45); color: var(--accent-cyan); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
 
-    /* ===== 약관 및 모달 공통 ===== */
-    .legal-summary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 13px 14px; margin-bottom: 18px; }
+    /* ===== 약관 & 모달 공통 ===== */
+    .legal-summary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
     .legal-btn { background: rgba(10, 132, 255, 0.16); border: 0.5px solid rgba(44, 229, 255, 0.42); border-radius: 8px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; color: var(--accent-cyan); cursor: pointer; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 4000; display: none; align-items: flex-end; justify-content: center; }
     .modal-overlay.active { display: flex; }
-    .modal-sheet { background: var(--modal-bg); border-top: 1px solid var(--card-border); border-radius: 26px 26px 0 0; width: 100%; max-width: 560px; height: 88vh; padding: 16px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px; overflow-y: auto; color: var(--text-primary); }
+    .modal-sheet { background: var(--modal-bg); border-top: 1px solid var(--card-border); border-radius: 26px 26px 0 0; width: 100%; max-width: 560px; max-height: 88vh; padding: 16px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px; overflow-y: auto; color: var(--text-primary); }
+    .modal-sheet.tall { height: 88vh; }
     .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--subtle-border); margin: 0 auto 12px auto; }
-    .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
     .sheet-title { font-size: 15.5px; font-weight: 800; color: var(--text-primary); }
     .sheet-close-btn { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); width: 30px; height: 30px; border-radius: 50%; color: var(--text-primary); cursor: pointer; flex-shrink: 0; font-size: 14px; }
 
+    /* ===== ⚙️ 설정 모달 내부 ===== */
+    .settings-group { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--subtle-border); }
+    .settings-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .settings-row:first-child { padding-top: 2px; }
+    .settings-label-col { display: flex; flex-direction: column; gap: 2px; }
+    .settings-label { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .settings-desc { font-size: 11px; color: var(--text-tertiary); }
+    .seg-control { display: inline-flex; background: rgba(0, 0, 0, 0.28); border: 0.5px solid var(--subtle-border); border-radius: 10px; padding: 2px; gap: 2px; flex-shrink: 0; }
+    .seg-btn { border: none; background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .seg-btn.active { background: var(--accent-blue); color: #FFFFFF; }
+    .switch-btn { min-width: 54px; padding: 6px 10px; border-radius: 16px; border: 1px solid var(--subtle-border); background: rgba(0,0,0,0.28); color: var(--text-secondary); font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .switch-btn.on { background: rgba(48, 209, 88, 0.24); border-color: var(--accent-green); color: #82F5A0; }
+    .settings-action-btn { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(44, 229, 255, 0.4); background: rgba(44, 229, 255, 0.14); color: var(--accent-cyan); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+
+    /* ===== 레이더 모달 & 7일 상세 모달 ===== */
     .radar-layer-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .radar-tab-btn { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); color: var(--text-secondary); padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; }
     .radar-tab-btn.active { background: rgba(10, 132, 255, 0.28); border-color: var(--accent-cyan); color: var(--text-primary); }
     .radar-iframe-box { position: relative; width: 100%; height: calc(88vh - 150px); min-height: 360px; border-radius: 16px; overflow: hidden; border: 1px solid var(--card-border); background: #070B12; }
 
-    /* ===== 7일 앙상블 모달 내부 ===== */
     .day-hero-stage { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; color: #FFFFFF; }
     .day-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .day-hero-main-txt { display: flex; align-items: center; gap: 10px; }
@@ -871,7 +906,6 @@
     .rain-time-box { background: rgba(0, 0, 0, 0.42); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 11px; padding: 9px 6px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
     .rain-time-label { font-size: 10px; font-weight: 600; color: rgba(235, 240, 250, 0.8); }
     .rain-time-val { font-size: 12px; font-weight: 900; color: #FFFFFF; line-height: 1.25; }
-    .rain-time-sub { font-size: 9.5px; color: rgba(220, 228, 240, 0.68); font-weight: 600; }
     .rain-hike-window-banner { background: rgba(48, 209, 88, 0.14); border: 0.5px solid rgba(48, 209, 88, 0.4); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; line-height: 1.5; color: #E2E8F0; margin-bottom: 10px; }
     .modal-hourly-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .modal-hourly-scroll::-webkit-scrollbar { display: none; }
@@ -884,15 +918,6 @@
     .m-hr-temp { font-size: 11.5px; font-weight: 800; color: #FFFFFF; }
     .m-hr-rain { font-size: 10px; font-weight: 800; color: #2CE5FF; }
     .m-hr-tag { font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 4px; margin-top: 2px; }
-
-    .precip-focus-card { background: var(--card-bg-elevated); border: 1px solid rgba(44, 229, 255, 0.35); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
-    .precip-focus-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
-    .precip-focus-title { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
-    .precip-grid-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .precip-metric-box { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-    .precip-metric-label { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); }
-    .precip-metric-val { font-size: 20px; font-weight: 900; }
-    .precip-metric-sub { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); }
 
     .ensemble-models-card { background: var(--subtle-bg); border: 0.5px solid var(--subtle-border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
     .ensemble-models-title { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; display: flex; justify-content: space-between; }
@@ -936,10 +961,47 @@
     }
     #copy-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-    /* ===== Safe-Area 안전 3단계 글자 크기 조절기 (보통/크게/특대) ===== */
-    body.statlab-scale-2 .hero-mt-name { font-size: 23px; }
-    body.statlab-scale-2 .hero-temp { font-size: 42px; }
-    body.statlab-scale-2 .spec-val { font-size: 15px; }
+    /* ===== 하단 4탭 네비게이션 바 (시인성 강화) ===== */
+    .bottom-tab-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3200;
+      background: rgba(16, 19, 27, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .bottom-tab-item {
+      background: none; border: none; color: rgba(220, 225, 240, 0.68);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 6px 2px; border-radius: 12px; cursor: pointer; position: relative;
+      transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+    .bottom-tab-item:active { transform: scale(0.94); }
+    .bottom-tab-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .bottom-tab-label { font-size: 10.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .bottom-tab-item.active { color: var(--accent-cyan); background: rgba(44, 229, 255, 0.14); }
+    .bottom-tab-item.active::after { content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 2.5px; border-radius: 2px; background: var(--accent-cyan); }
+
+    /* ===== 탭별 노출 제어 ===== */
+    body.nav-tab-today #weekly-vertical-panel,
+    body.nav-tab-today #weekly-ai-banner,
+    body.nav-tab-today #statlab-sunny-recommender { display: none !important; }
+
+    body.nav-tab-weekly .only-today-section,
+    body.nav-tab-weekly #statlab-sunny-recommender { display: none !important; }
+    body.nav-tab-weekly #weekly-ai-banner { display: flex !important; }
+
+    body.nav-tab-sunny #hero-card,
+    body.nav-tab-sunny #forecast-toggle-bar,
+    body.nav-tab-sunny .only-today-section,
+    body.nav-tab-sunny #weekly-vertical-panel,
+    body.nav-tab-sunny #weekly-ai-banner,
+    body.nav-tab-sunny #alert-banner { display: none !important; }
+
+    /* ===== 3단계 글자 크기 조절 ===== */
+    body.statlab-scale-2 .hero-mt-name { font-size: 25px; }
+    body.statlab-scale-2 .hero-temp { font-size: 46px; }
+    body.statlab-scale-2 .spec-val { font-size: 15.5px; }
     body.statlab-scale-2 .tile-data-row,
     body.statlab-scale-2 .gear-layer-desc,
     body.statlab-scale-2 .sun-safety-desc,
@@ -950,13 +1012,10 @@
     body.statlab-scale-2 .trail-action-row { font-size: 13.5px; line-height: 1.55; }
     body.statlab-scale-2 .time-slot { width: 72px; }
     body.statlab-scale-2 .slot-time, body.statlab-scale-2 .slot-temp { font-size: 13.5px; }
-    body.statlab-scale-2 .weekly-slot { width: 146px; }
-    body.statlab-scale-2 .sunny-mt-item { width: 282px; }
-    body.statlab-scale-2 .sunny-mt-name { font-size: 14.5px; }
     body.statlab-scale-2 .gear-chip { font-size: 12.5px; }
 
-    body.statlab-scale-3 .hero-mt-name { font-size: 25px; }
-    body.statlab-scale-3 .hero-temp { font-size: 46px; }
+    body.statlab-scale-3 .hero-mt-name { font-size: 27px; }
+    body.statlab-scale-3 .hero-temp { font-size: 50px; }
     body.statlab-scale-3 .spec-label { font-size: 11.5px; }
     body.statlab-scale-3 .spec-val { font-size: 16.5px; }
     body.statlab-scale-3 .tile-title { font-size: 13px; }
@@ -970,9 +1029,6 @@
     body.statlab-scale-3 .trail-action-row { font-size: 14.5px; line-height: 1.6; }
     body.statlab-scale-3 .time-slot { width: 78px; }
     body.statlab-scale-3 .slot-time, body.statlab-scale-3 .slot-temp { font-size: 14.5px; }
-    body.statlab-scale-3 .weekly-slot { width: 158px; }
-    body.statlab-scale-3 .sunny-mt-item { width: 298px; }
-    body.statlab-scale-3 .sunny-mt-name { font-size: 15.5px; }
     body.statlab-scale-3 .gear-chip { font-size: 13.5px; }
     body.statlab-scale-3 .mt-chip { font-size: 13.5px; padding: 7px 13px; }
 
@@ -1003,16 +1059,17 @@
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
     }
     body.theme-light .toggle-tab-btn.active {
-      background: #FFFFFF;
-      color: #0F172A;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      background: #DBEAFE;
+      color: #004A99;
+      box-shadow: inset 0 0 0 1px #0066CC;
     }
     body.theme-light .time-slot.active {
       background: #E0F2FE !important;
       border-color: #0284C7 !important;
       box-shadow: 0 2px 10px rgba(2, 132, 199, 0.22);
     }
-    body.theme-light .weekly-slot { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+    body.theme-light .mt-chip.active { background: #DBEAFE; border-color: #0066CC; color: #004A99; }
+    body.theme-light .search-clear-btn { background: rgba(15, 23, 42, 0.1); color: #334155; }
     body.theme-light .gear-recommend-card { background: #FFFFFF; border-color: rgba(2, 119, 189, 0.28); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); }
     body.theme-light .gear-chip.good { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
     body.theme-light .gear-chip.warn { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
@@ -1026,7 +1083,9 @@
     body.theme-light .grid-tile,
     body.theme-light .alert-banner,
     body.theme-light .safety-link-btn,
-    body.theme-light .legal-summary-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    body.theme-light .legal-summary-card,
+    body.theme-light .weekly-vertical-panel,
+    body.theme-light .hourly-chart-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
     body.theme-light .sunny-rec-card { background: #FFFFFF; border-color: rgba(21, 128, 61, 0.35); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07); }
     body.theme-light .sunny-scan-btn { background: #DCFCE7; color: #166534; border-color: #22C55E; }
     body.theme-light .sunny-guide-notice { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
@@ -1035,7 +1094,6 @@
     body.theme-light .sunny-mt-item { background: #F8FAFC; border-color: rgba(15, 23, 42, 0.14); }
     body.theme-light .verdict-allday { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
     body.theme-light .verdict-window { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
-    body.theme-light .radar-launch-banner { background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%); border-color: #38BDF8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12); }
     body.theme-light .ad-banner-container { background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border-color: #FDBA74; }
     body.theme-light .coupang-gear-section { background: #FFFFFF; border-color: rgba(2, 119, 189, 0.28); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
     body.theme-light .coupang-ad-tag { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
@@ -1043,121 +1101,33 @@
     body.theme-light .model-col-box { background: #FFFFFF; border: 0.5px solid rgba(15, 23, 42, 0.1); }
     body.theme-light .search-dropdown { box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18); }
     body.theme-light .weekly-ai-banner { background: #FFFBEB; border-color: #FCD34D; color: #0F172A; }
-    body.theme-light .w-cs-badge { background: #EEF2F7; color: #0F172A; }
-
-    /* ===== 하단 4탭 바 · 12h SVG 차트 · 원형 링 게이지 · 7일 리스트 ===== */
-    body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 14px)) !important; }
-
-    body.nav-tab-today #weekly-vertical-panel,
-    body.nav-tab-today #statlab-sunny-recommender { display: none !important; }
-
-    body.nav-tab-weekly .only-today-section,
-    body.nav-tab-weekly #statlab-sunny-recommender,
-    body.nav-tab-weekly #weekly-forecast-track,
-    body.nav-tab-weekly .section-header { display: none !important; }
-
-    body.nav-tab-sunny .only-today-section,
-    body.nav-tab-sunny .only-forecast-section,
-    body.nav-tab-sunny #weekly-vertical-panel,
-    body.nav-tab-sunny #alert-banner { display: none !important; }
-
-    body.nav-tab-sunny .sunny-horizontal-track { flex-direction: column; overflow-x: visible; gap: 10px; }
-    body.nav-tab-sunny .sunny-mt-item { width: 100% !important; }
-
-    .search-box { padding-right: 36px !important; }
-    .search-clear-btn {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      width: 22px; height: 22px; border-radius: 50%; border: none;
-      background: rgba(255, 255, 255, 0.16); color: var(--text-secondary);
-      font-size: 12px; font-weight: 800; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
-    }
-    body.theme-light .search-clear-btn { background: rgba(15, 23, 42, 0.1); color: #334155; }
-
-    .sunny-shortcut-banner {
-      background: linear-gradient(135deg, rgba(48, 209, 88, 0.16) 0%, rgba(10, 132, 255, 0.1) 100%);
-      border: 1px solid rgba(48, 209, 88, 0.42);
-      border-radius: 16px; padding: 13px 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
-    }
-    .sunny-shortcut-banner:active { transform: scale(0.98); }
-    body.theme-light .sunny-shortcut-banner { background: linear-gradient(135deg, #DCFCE7 0%, #F0FDF4 100%); border-color: #4ADE80; }
-
-    body.theme-light .mt-chip.active { background: #DBEAFE; border-color: #0066CC; color: #004A99; }
-    .day-hero-stage { --accent-green: #82F5A0; --accent-amber: #FFE299; --accent-red: #FFB3AE; --accent-cyan: #5CEBFF; }
-
-    .bottom-tab-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3200;
-      background: rgba(14, 16, 22, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
-    }
-    .bottom-tab-item {
-      background: none; border: none; color: var(--text-tertiary);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; padding: 5px 2px; border-radius: 12px; cursor: pointer; position: relative;
-      transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
-    }
-    .bottom-tab-item:active { transform: scale(0.94); }
-    .bottom-tab-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .bottom-tab-label { font-size: 10.5px; font-weight: 700; letter-spacing: -0.2px; }
-    .bottom-tab-item.active { color: var(--accent-cyan); background: rgba(44, 229, 255, 0.1); }
-    .bottom-tab-item.active::after { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 2.5px; border-radius: 2px; background: var(--accent-cyan); }
-    body.theme-light .bottom-tab-bar { background: rgba(255, 255, 255, 0.96); border-top: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); }
+    body.theme-light .seg-control, body.theme-light .switch-btn { background: #E2E8F0; }
+    body.theme-light .switch-btn.on { background: #DCFCE7; color: #166534; border-color: #22C55E; }
+    body.theme-light .bottom-tab-bar { background: rgba(255, 255, 255, 0.97); border-top: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); }
+    body.theme-light .bottom-tab-item { color: #64748B; }
     body.theme-light .bottom-tab-item.active { color: #0066CC; background: rgba(0, 102, 204, 0.09); }
     body.theme-light .bottom-tab-item.active::after { background: #0066CC; }
-
-    .hourly-chart-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 10px 12px 8px 12px; margin-bottom: 10px; transform: translateZ(0); }
-    .hourly-chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
-    .hourly-chart-legend { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--text-tertiary); }
-    .hourly-chart-svg { width: 100%; height: 118px; display: block; overflow: visible; }
-    .chart-hit-target { cursor: pointer; }
-    body.theme-light .hourly-chart-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
-
-    .metric-ring-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .ring-gauge-box { position: relative; width: 58px; height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .ring-gauge-svg { width: 58px; height: 58px; transform: rotate(-90deg); }
-    .ring-bg { fill: none; stroke: var(--subtle-border); stroke-width: 5.5; }
-    .ring-fill { fill: none; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.55s ease, stroke 0.3s ease; }
-    .ring-center-val { position: absolute; font-size: 13px; font-weight: 900; color: var(--text-primary); }
-    .ring-info-col { flex: 1; min-width: 0; }
-
-    .weekly-vertical-panel { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 13px 14px; margin-bottom: 12px; }
-    .weekly-v-title { font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .weekly-v-row { display: flex; flex-direction: column; gap: 6px; padding: 11px 8px; border-bottom: 0.5px solid var(--subtle-border); cursor: pointer; border-radius: 12px; transition: background 0.15s ease; }
-    .weekly-v-row:last-child { border-bottom: none; }
-    .weekly-v-row:active { background: var(--subtle-bg); }
-    .weekly-v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .weekly-v-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .weekly-v-day { font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
-    .weekly-v-date { font-size: 11px; color: var(--text-tertiary); margin-left: 4px; font-weight: 600; }
-    .weekly-v-icon { font-size: 19px; flex-shrink: 0; }
-    .weekly-v-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .weekly-v-temp { font-size: 13px; font-weight: 800; white-space: nowrap; }
-    .weekly-v-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; text-align: center; white-space: nowrap; }
-    .weekly-v-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-secondary); padding-left: 2px; }
-    .weekly-v-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-    .weekly-v-meta { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--text-tertiary); }
-    body.theme-light .weekly-vertical-panel { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); }
+    .day-hero-stage { --accent-green: #82F5A0; --accent-amber: #FFE299; --accent-red: #FFB3AE; --accent-cyan: #5CEBFF; }
   </style>
 </head>
 <body class="nav-tab-today">
 
-  <!-- 상용 브랜드 헤더 -->
+  <!-- 상단 브랜드 헤더 (심플화 + ⚙️ 설정 버튼 통합) -->
   <div class="brand-header">
     <div class="brand-left">
       <div class="brand-title">
         <span id="brand-live-dot" class="brand-dot"></span>
         <span>ST<span class="brand-lambda">Λ</span>TLAB</span>
-        <span class="brand-live-badge">v1.4</span>
+        <span class="brand-live-badge">v1.5</span>
       </div>
-      <button id="statlab-font-btn" class="header-ctrl-btn" onclick="cycleStatlabFontScale()" title="글자 크기 변경 (보통 / 크게 / 특대)">가+ 크게</button>
-      <button id="statlab-theme-btn" class="header-ctrl-btn" onclick="toggleStatlabTheme()" title="야외 햇빛 고대비 / 다크 모드 전환">☀️ 야외</button>
     </div>
-    <div id="clock-live" class="brand-status" onclick="refreshCurrentMountain()" title="터치하여 기상 즉시 새로고침">실시간 기상 동기화 중... ↻</div>
+    <div class="header-right">
+      <div id="clock-live" class="brand-status" onclick="refreshCurrentMountain()" title="터치하여 기상 즉시 새로고침">동기화 중... ↻</div>
+      <button class="header-settings-btn" onclick="openSettingsModal()" title="화면·글자·상세 지표 설정">⚙️ 설정</button>
+    </div>
   </div>
 
+  <!-- 검색바 & GPS -->
   <div class="search-row">
     <div class="search-container">
       <span class="search-icon">🔍</span>
@@ -1165,7 +1135,7 @@
         type="text"
         id="mt-search-input"
         class="search-box"
-        placeholder="전국 모든 산·섬산·봉우리 검색 (금정산, 사량도, 지리산 등)"
+        placeholder="전국 산·섬산·봉우리 검색 (금정산, 지리산 등)"
         autocomplete="off"
         oninput="handleMountainSearch(this.value)"
         onfocus="handleMountainSearch(this.value)"
@@ -1173,29 +1143,105 @@
       <button id="search-clear-btn" class="search-clear-btn" onclick="clearMountainSearch(event)" title="검색어 지우기" aria-label="검색어 지우기">✕</button>
       <div id="search-dropdown" class="search-dropdown"></div>
     </div>
-    <button id="gps-action-btn" class="gps-btn" onclick="triggerGPSMatching(false)" title="내 위치·고도 기준 3D 최근접 봉우리 찾기">📍</button>
+    <button id="gps-action-btn" class="gps-btn" onclick="triggerGPSMatching(false)" title="내 위치·고도 기준 최근접 봉우리 찾기">📍</button>
   </div>
 
+  <!-- 즐겨찾기 / 최근접 산 칩 -->
   <div id="mountain-chip-scroll" class="mountain-chip-scroll"></div>
 
+  <!-- 기상 상태 요약 배너 -->
   <div id="alert-banner" class="alert-banner">
     <span id="alert-banner-text">대기 안정 · 실시간 산악 기상 및 상층 기압 연동 완료</span>
     <span id="alert-banner-tag" style="color: var(--accent-green); white-space:nowrap;">정상</span>
   </div>
 
-  <div class="only-forecast-section">
-    <div id="weekly-ai-banner" class="weekly-ai-banner" style="display:none;">
-      <span>✨</span>
-      <span id="weekly-ai-text">유럽·미국·독일 3대 슈퍼컴퓨터 수치모델 및 시간대별 비·눈 시작·종료 시각을 분석 중입니다...</span>
+  <!-- [1순위 최상단] 메인 히어로 카드: 산 명칭 · 현재 정상 기온 · 바람 · 강수 -->
+  <div id="hero-card" class="hero-weather-card">
+    <div id="weather-stage" class="weather-scene-stage scene-clear-day">
+      <div class="sun-orb-wrap"><div class="sun-glow"></div><div class="sun-core"></div></div>
+      <div class="moon-star-wrap">
+        <div class="crescent-moon"></div>
+        <div class="twinkle-star" style="top: 15px; left: 15px; width: 2px; height: 2px; animation-delay: 0.2s;"></div>
+        <div class="twinkle-star" style="top: 50px; left: 35px; width: 3px; height: 3px; animation-delay: 1.1s;"></div>
+      </div>
+      <div class="cloud-cluster-wrap"><div class="storm-cloud-puff puff-1"></div><div class="storm-cloud-puff puff-2"></div></div>
+      <div class="gomtang-mist-wrap"></div>
+      <div class="rain-scene-wrap">
+        <div class="rain-drop" style="left: 20%; animation-delay: 0.1s;"></div>
+        <div class="rain-drop" style="left: 50%; animation-delay: 0.3s;"></div>
+        <div class="rain-drop" style="left: 80%; animation-delay: 0.6s;"></div>
+      </div>
     </div>
 
+    <div class="hero-content-front">
+      <div class="hero-top-row">
+        <div class="hero-location-wrap">
+          <div class="hero-title-line">
+            <span id="card-peak-title" class="hero-mt-name">금정산 고당봉</span>
+            <button id="fav-toggle-btn" class="fav-star-btn active" onclick="toggleCurrentFavorite()" title="즐겨찾기 추가/해제">★</button>
+          </div>
+          <div id="card-peak-ele" class="hero-mt-sub">
+            <span id="card-peak-desc">해발 801m · 정상부 분석</span>
+          </div>
+          <div class="hero-actions-line">
+            <span id="user-gps-alt-pill" class="gps-alt-badge-inline" onclick="triggerGPSMatching(false)" title="내 고도 재측정">📍 내 고도 50m</span>
+            <button class="share-brief-btn" onclick="shareMountainBriefing()" title="단톡방/모임용 산행 기상 브리핑 복사">📤 브리핑 복사</button>
+          </div>
+        </div>
+        <div class="hero-temp-wrap">
+          <div id="brief-temp" class="hero-temp">--°</div>
+          <div id="card-status-pill" class="hero-status-tag">분석 중</div>
+        </div>
+      </div>
+
+      <div class="hero-specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">능선 체감</span>
+          <span id="summit-feel" class="spec-val">--°</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label" id="wind-dir-label">능선 바람 (체감/돌풍)</span>
+          <span id="brief-wind" class="spec-val" style="color: #FFB340;">-- / -- m/s</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">강수량 (정상부)</span>
+          <span id="brief-rain" class="spec-val" style="color: #5CEBFF;">0 mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [2순위 전면 노출] 오늘 12시간 / 7일 주간·강수 즉시 전환 탭 -->
+  <div id="forecast-toggle-bar" class="forecast-toggle-bar">
+    <button id="ftab-hourly" class="toggle-tab-btn active" onclick="window.switchMainTab('today')">⏱️ 오늘 12시간</button>
+    <button id="ftab-weekly" class="toggle-tab-btn" onclick="window.switchMainTab('weekly')">📅 7일 주간·강수</button>
+  </div>
+
+  <!-- 7일 주간 AI 추천 배너 & 7일 세로 요약 리스트 -->
+  <div id="weekly-ai-banner" class="weekly-ai-banner">
+    <span>✨</span>
+    <span id="weekly-ai-text">유럽·미국·독일 3대 수치모델 및 시간대별 비·눈 시작·종료 시각을 분석 중입니다...</span>
+  </div>
+
+  <div id="weekly-vertical-panel" class="weekly-vertical-panel">
+    <div class="weekly-v-title">
+      <span>📅 7일 주간 산행 예보 (터치하여 시간별 강수 확인)</span>
+      <span style="font-size:10.5px; color:var(--accent-cyan);">ECMWF·GFS·ICON</span>
+    </div>
+    <div id="weekly-vertical-list"></div>
+  </div>
+
+  <!-- 오늘 12시간 핵심 섹션 -->
+  <div class="only-today-section">
     <div class="section-header">
-      <div id="forecast-section-title" class="section-title">12시간 초단기 현장 예보</div>
-      <div id="section-sub-label" class="section-sub">1시간 간격 정밀 분석</div>
+      <div id="forecast-section-title" class="section-title">12시간 초단기 정상 예보</div>
+      <div id="section-sub-label" class="section-sub">시간 터치 시 상세 전환</div>
     </div>
 
     <div id="forecast-track" class="forecast-track"></div>
-    <div id="hourly-chart-card" class="hourly-chart-card only-today-section">
+
+    <!-- 12시간 그래프 (설정에서 ON/OFF) -->
+    <div id="hourly-chart-card" class="hourly-chart-card">
       <div class="hourly-chart-head">
         <span>📈 12시간 정상 기온 · 강수 추이</span>
         <div class="hourly-chart-legend">
@@ -1205,58 +1251,99 @@
       </div>
       <svg id="statlab-hourly-svg-chart" class="hourly-chart-svg" viewBox="0 0 360 118"></svg>
     </div>
-    <div id="weekly-forecast-track" class="forecast-track" style="display:none;"></div>
-  </div>
 
-  <!-- 7일 탭 전용 세로 요약 리스트 -->
-  <div id="weekly-vertical-panel" class="weekly-vertical-panel">
-    <div class="weekly-v-title">
-      <span>📅 7일 주간 산행 요약 (터치하여 시간별 강수 확인)</span>
-      <span style="font-size:10.5px; color:var(--accent-cyan);">ECMWF·GFS·ICON</span>
+    <!-- 실시간 산행 레이어링(복장) & 필수 장비 -->
+    <div id="gear-recommend-card" class="gear-recommend-card">
+      <div class="gear-header">
+        <div class="gear-title"><span>🎒 실시간 산행 복장 & 필수 장비</span></div>
+        <span id="gear-temp-zone" class="gear-sub-tag">체감 맞춤 분석</span>
+      </div>
+      <div id="gear-chip-wrap" class="gear-chip-wrap">
+        <span class="gear-chip">🧥 방풍자켓 휴대</span>
+        <span class="gear-chip">🥾 등산화/스틱</span>
+      </div>
+      <div id="gear-layer-desc" class="gear-layer-desc">정상부 체감온도와 돌풍을 기반으로 최적의 산행 복장을 계산하고 있습니다...</div>
     </div>
-    <div id="weekly-vertical-list"></div>
-  </div>
 
-  <div class="only-today-section">
-    <!-- 메인 히어로 카드 -->
-    <div id="hero-card" class="hero-weather-card">
-      <div id="weather-stage" class="weather-scene-stage scene-clear-day">
-        <div class="sun-orb-wrap"><div class="sun-glow"></div><div class="sun-core"></div></div>
-        <div class="moon-star-wrap">
-          <div class="crescent-moon"></div>
-          <div class="twinkle-star" style="top: 15px; left: 15px; width: 2px; height: 2px; animation-delay: 0.2s;"></div>
-          <div class="twinkle-star" style="top: 50px; left: 35px; width: 3px; height: 3px; animation-delay: 1.1s;"></div>
+    <!-- 동절기 결빙 안전 (해당 시 자동 노출) -->
+    <div id="winter-safety-card" class="winter-safety-card" style="display:none;">
+      <div class="winter-header">
+        <div class="winter-title"><span id="winter-main-title">동절기 등산로 결빙 & 블랙아이스 안전</span></div>
+        <span id="winter-badge" class="winter-pill" style="background: rgba(44,229,255,0.2); color: var(--accent-cyan); border: 0.5px solid var(--accent-cyan);">습구온도 감지</span>
+      </div>
+      <div class="winter-data-grid">
+        <div class="winter-col">
+          <span class="winter-label">결빙/블랙아이스 위험</span>
+          <span id="winter-ice-risk" class="winter-val">안전</span>
         </div>
-        <div class="cloud-cluster-wrap"><div class="storm-cloud-puff puff-1"></div><div class="storm-cloud-puff puff-2"></div></div>
-        <div class="gomtang-mist-wrap"></div>
-        <div class="rain-scene-wrap">
-          <div class="rain-drop" style="left: 20%; animation-delay: 0.1s;"></div>
-          <div class="rain-drop" style="left: 50%; animation-delay: 0.3s;"></div>
-          <div class="rain-drop" style="left: 80%; animation-delay: 0.6s;"></div>
+        <div class="winter-col">
+          <span class="winter-label">정상 습구온도 / 적설</span>
+          <span id="winter-snow-val" class="winter-val">0.0°C / 0cm</span>
         </div>
       </div>
+      <div id="winter-desc" class="winter-desc">기온과 이슬점(습구온도)을 추적하고 있습니다...</div>
+    </div>
 
-      <div class="hero-content-front">
-        <div class="hero-top-row">
-          <div class="hero-location-wrap">
-            <div class="hero-title-line">
-              <span id="card-peak-title" class="hero-mt-name">금정산 고당봉</span>
-              <button id="fav-toggle-btn" class="fav-star-btn active" onclick="toggleCurrentFavorite()" title="즐겨찾기 추가/해제">★</button>
-            </div>
-            <div id="card-peak-ele" class="hero-mt-sub">
-              <span id="card-peak-desc">해발 801m · 정상부 분석</span>
-            </div>
-            <div class="hero-actions-line">
-              <span id="user-gps-alt-pill" class="gps-alt-badge-inline" onclick="triggerGPSMatching(false)" title="내 고도 재측정">📍 내 고도 50m</span>
-              <button class="share-brief-btn" onclick="shareMountainBriefing()" title="단톡방/모임용 산행 기상 브리핑 복사">📤 브리핑 복사</button>
-            </div>
+    <!-- 일출·일몰 & 안전 하산 -->
+    <div id="sun-safety-card" class="sun-safety-card">
+      <div class="sun-safety-header">
+        <div class="sun-safety-title"><span>일출 · 일몰 & 안전 하산</span></div>
+        <span id="sun-safety-badge" class="sun-safety-pill">일조 분석 중</span>
+      </div>
+      <div class="sun-track-container">
+        <div class="sun-track-bar">
+          <div id="sun-track-fill" class="sun-track-fill" style="width: 50%;"></div>
+          <div id="sun-track-orb" class="sun-track-orb" style="left: 50%;">☀️</div>
+        </div>
+        <div class="sun-time-labels">
+          <span id="label-sunrise">일출 --:--</span>
+          <span id="label-solar-state">태양 궤적</span>
+          <span id="label-sunset">일몰 --:--</span>
+        </div>
+      </div>
+      <div id="sun-safety-desc" class="sun-safety-desc">일출·일몰 시각 및 잔여 시간을 계산하고 있습니다...</div>
+    </div>
+
+    <!-- 운해 파노라마 지수 (중복 바 제거, 링 게이지 통합) -->
+    <div class="cloudsea-card">
+      <div class="cs-header">
+        <div class="cs-title">
+          <span>운해(雲海) 파노라마 지수</span>
+          <span id="cs-upper-badge" class="cs-upper-tag">상층 기압 연동</span>
+        </div>
+        <span id="cs-prob-badge" class="cs-prob-pill">--% 분석 중</span>
+      </div>
+      <div class="metric-ring-row">
+        <div class="ring-gauge-box">
+          <svg class="ring-gauge-svg" viewBox="0 0 64 64">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle id="cs-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#BF5AF2" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          </svg>
+          <span id="cs-ring-val" class="ring-center-val">--%</span>
+        </div>
+        <div class="ring-info-col">
+          <div id="cs-burnoff-timer-banner" class="cs-burnoff-timer-banner">
+            <div class="cs-timer-label"><span>⏳ 운해 타이머</span></div>
+            <div id="cs-timer-badge" class="cs-timer-badge" style="background: rgba(48,209,88,0.18); color: var(--accent-green);">분석 중</div>
           </div>
-          <div class="hero-temp-wrap">
-            <div id="brief-temp" class="hero-temp">--°</div>
-            <div id="card-status-pill" class="hero-status-tag">분석 중</div>
+          <div class="cs-sub-row">
+            <span id="cs-inversion-txt">역전층: 분석 중</span>
+            <span id="cs-wind-txt">풍속: 보통</span>
+            <span id="cs-sky-txt">상공: 개방</span>
           </div>
         </div>
+      </div>
+      <div id="cs-brief-desc" class="cs-brief-desc">상층 기압과 하층/중층 구름층을 분석하고 있습니다...</div>
+    </div>
 
+    <!-- 접이식 전문가 상세 지표 & 고도 프로파일러 -->
+    <div id="expert-details-wrap" class="expert-details-wrap">
+      <button id="expert-toggle-btn" class="expert-toggle-btn" onclick="toggleExpertDetails()">
+        <span>🔬 전문가 상세 지표 · 고도별 기온<span class="expert-toggle-sub">(운저·상층기압·통제)</span></span>
+        <span class="expert-toggle-arrow">▾</span>
+      </button>
+
+      <div id="expert-details-body" class="expert-details-body">
         <div class="altitude-meter-box">
           <div id="meter-mt-label" class="meter-label-left">정상 801m</div>
           <div class="meter-visual-track">
@@ -1291,218 +1378,94 @@
           </div>
         </div>
 
-        <div class="hero-specs-grid">
-          <div class="spec-item">
-            <span class="spec-label">능선 체감</span>
-            <span id="summit-feel" class="spec-val">--°</span>
+        <div class="cloudbase-summary-card">
+          <div class="cb-card-header">
+            <span class="cb-card-title">산악 운저고도 & 광학 시야 (미세먼지 반영)</span>
+            <span id="cb-status-pill" class="cb-card-tag">분석 중</span>
           </div>
-          <div class="spec-item">
-            <span class="spec-label" id="wind-dir-label">능선 바람 (체감/돌풍)</span>
-            <span id="brief-wind" class="spec-val" style="color: #FFB340;">-- / -- m/s</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">강수량 (정상부)</span>
-            <span id="brief-rain" class="spec-val" style="color: #5CEBFF;">0 mm</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 실시간 산행 레이어링(복장) & 대기질 장비 추천 카드 -->
-    <div id="gear-recommend-card" class="gear-recommend-card">
-      <div class="gear-header">
-        <div class="gear-title"><span>🎒 실시간 산행 레이어링 & 필수 장비</span></div>
-        <span id="gear-temp-zone" class="gear-sub-tag">체감 맞춤 분석</span>
-      </div>
-      <div id="gear-chip-wrap" class="gear-chip-wrap">
-        <span class="gear-chip">🧥 방풍자켓 휴대</span>
-        <span class="gear-chip">🥾 등산화/스틱</span>
-      </div>
-      <div id="gear-layer-desc" class="gear-layer-desc">정상부 체감온도와 돌풍을 기반으로 최적의 산행 복장을 계산하고 있습니다...</div>
-    </div>
-
-    <div id="winter-safety-card" class="winter-safety-card" style="display:none;">
-      <div class="winter-header">
-        <div class="winter-title"><span id="winter-main-title">동절기 등산로 결빙 & 블랙아이스 안전</span></div>
-        <span id="winter-badge" class="winter-pill" style="background: rgba(44,229,255,0.2); color: var(--accent-cyan); border: 0.5px solid var(--accent-cyan);">습구온도 감지</span>
-      </div>
-      <div class="winter-data-grid">
-        <div class="winter-col">
-          <span class="winter-label">결빙/블랙아이스 위험</span>
-          <span id="winter-ice-risk" class="winter-val">안전</span>
-        </div>
-        <div class="winter-col">
-          <span class="winter-label">정상 습구온도 / 적설</span>
-          <span id="winter-snow-val" class="winter-val">0.0°C / 0cm</span>
-        </div>
-      </div>
-      <div id="winter-desc" class="winter-desc">기온과 이슬점(습구온도)을 추적하고 있습니다...</div>
-    </div>
-
-    <div id="sun-safety-card" class="sun-safety-card">
-      <div class="sun-safety-header">
-        <div class="sun-safety-title"><span>일출 · 일몰 & 안전 하산 인디케이터</span></div>
-        <span id="sun-safety-badge" class="sun-safety-pill">일조 분석 중</span>
-      </div>
-      <div class="sun-track-container">
-        <div class="sun-track-bar">
-          <div id="sun-track-fill" class="sun-track-fill" style="width: 50%;"></div>
-          <div id="sun-track-orb" class="sun-track-orb" style="left: 50%;">☀️</div>
-        </div>
-        <div class="sun-time-labels">
-          <span id="label-sunrise">일출 --:--</span>
-          <span id="label-solar-state">태양 궤적</span>
-          <span id="label-sunset">일몰 --:--</span>
-        </div>
-      </div>
-      <div id="sun-safety-desc" class="sun-safety-desc">일출·일몰 시각 및 잔여 시간을 계산하고 있습니다...</div>
-    </div>
-
-    <!-- 상층 기압 연동 운해 카드 -->
-    <div class="cloudsea-card">
-      <div class="cs-header">
-        <div class="cs-title">
-          <span>운해(雲海) 파노라마 지수</span>
-          <span id="cs-upper-badge" class="cs-upper-tag">상층 기압 연동</span>
-        </div>
-        <span id="cs-prob-badge" class="cs-prob-pill">--% 분석 중</span>
-      </div>
-      <div class="metric-ring-row">
-        <div class="ring-gauge-box">
-          <svg class="ring-gauge-svg" viewBox="0 0 64 64">
-            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-            <circle id="cs-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#BF5AF2" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-          </svg>
-          <span id="cs-ring-val" class="ring-center-val">--%</span>
-        </div>
-        <div class="ring-info-col">
-          <div id="cs-burnoff-timer-banner" class="cs-burnoff-timer-banner" style="margin-bottom:6px;">
-            <div class="cs-timer-label"><span>⏳ 운해 타이머</span></div>
-            <div id="cs-timer-badge" class="cs-timer-badge" style="background: rgba(48,209,88,0.18); color: var(--accent-green);">분석 중</div>
-          </div>
-          <div class="cs-meter-bar" style="margin-bottom:4px;">
-            <div id="cs-meter-fill" class="cs-meter-fill" style="width: 0%;"></div>
-          </div>
-          <div class="cs-sub-row" style="margin-bottom:0;">
-            <span id="cs-inversion-txt">역전층: 분석 중</span>
-            <span id="cs-wind-txt">풍속: 보통</span>
-            <span id="cs-sky-txt">상공: 개방</span>
+          <div class="metric-ring-row" style="margin-bottom:0;">
+            <div class="ring-gauge-box">
+              <svg class="ring-gauge-svg" viewBox="0 0 64 64">
+                <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+                <circle id="opt-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#2CE5FF" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+              </svg>
+              <span id="opt-ring-val" class="ring-center-val">--%</span>
+            </div>
+            <div class="ring-info-col">
+              <div id="cb-desc-text" class="cb-card-desc">광학 시야 및 대기질 연무를 분석하고 있습니다...</div>
+            </div>
           </div>
         </div>
-      </div>
-      <div id="cs-brief-desc" class="cs-brief-desc">상층 기압과 하층/중층 구름층을 분석하고 있습니다...</div>
-    </div>
 
-    <div class="cloudbase-summary-card">
-      <div class="cb-card-header">
-        <span class="cb-card-title">산악 운저고도 & 광학 시야 (미세먼지 반영)</span>
-        <span id="cb-status-pill" class="cb-card-tag">분석 중</span>
-      </div>
-      <div class="metric-ring-row" style="margin-bottom:0;">
-        <div class="ring-gauge-box">
-          <svg class="ring-gauge-svg" viewBox="0 0 64 64">
-            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-            <circle id="opt-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke="#2CE5FF" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-          </svg>
-          <span id="opt-ring-val" class="ring-center-val">--%</span>
+        <div class="modular-grid">
+          <div class="grid-tile">
+            <div class="tile-title">
+              <span>산악 현지 (정상부)</span>
+              <span id="summit-upper-tag" class="tile-upper-pill">925hPa</span>
+            </div>
+            <div class="tile-data-row"><span class="tile-label">정상 실측기온</span><span id="summit-temp" class="tile-value">--.- °C</span></div>
+            <div class="tile-data-row"><span class="tile-label">정상 상대습도</span><span id="summit-humidity" class="tile-value">-- %</span></div>
+            <div class="tile-data-row"><span class="tile-label">등산로 체감풍속</span><span id="summit-wind" class="tile-value cyan">--.- m/s</span></div>
+            <div class="tile-data-row"><span class="tile-label">능선 순간돌풍</span><span id="summit-gust" class="tile-value amber">--.- m/s</span></div>
+            <div class="tile-data-row"><span class="tile-label">해발 운저고도</span><span id="summit-cloudbase" class="tile-value cyan">--.- m</span></div>
+            <div class="tile-data-row"><span class="tile-label">광학 투과율</span><span id="summit-optical" class="tile-value cyan">--.- %</span></div>
+          </div>
+          <div class="grid-tile">
+            <div class="tile-title"><span>기저 관측소 & 대기질</span></div>
+            <div class="tile-data-row"><span class="tile-label">들머리 기온</span><span id="city-temp" class="tile-value">--.- °C</span></div>
+            <div class="tile-data-row"><span class="tile-label">들머리 습도</span><span id="city-humidity" class="tile-value">-- %</span></div>
+            <div class="tile-data-row"><span class="tile-label">들머리 풍속</span><span id="city-wind" class="tile-value">--.- m/s</span></div>
+            <div class="tile-data-row"><span class="tile-label">들머리 고도</span><span id="city-pop" class="tile-value amber">45 m</span></div>
+            <div class="tile-data-row"><span class="tile-label">정상 습구온도</span><span id="city-beta" class="tile-value">--.- °C</span></div>
+            <div class="tile-data-row"><span class="tile-label">미세먼지(대기)</span><span id="city-air-quality" class="tile-value green">분석 중</span></div>
+          </div>
         </div>
-        <div class="ring-info-col">
-          <div id="cb-desc-text" class="cb-card-desc">광학 시야 및 대기질 연무를 분석하고 있습니다...</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="modular-grid">
-      <div class="grid-tile">
-        <div class="tile-title">
-          <span>산악 현지 (정상부)</span>
-          <span id="summit-upper-tag" class="tile-upper-pill">925hPa</span>
+        <div class="quick-safety-grid">
+          <div class="safety-link-btn" onclick="window.open('https://www.knps.or.kr/front/portal/safe/acsCtrDtl.do?menuNo=8000340','_blank','noopener')">
+            <span>🚧 국립공원 통제</span>
+            <span style="color:var(--accent-cyan);">조회 ❯</span>
+          </div>
+          <div class="safety-link-btn" onclick="window.open('https://fd.forest.go.kr/ffas/','_blank','noopener')">
+            <span>🔥 산불위험지수</span>
+            <span style="color:var(--accent-amber);">조회 ❯</span>
+          </div>
         </div>
-        <div class="tile-data-row"><span class="tile-label">정상 실측기온</span><span id="summit-temp" class="tile-value">--.- °C</span></div>
-        <div class="tile-data-row"><span class="tile-label">정상 상대습도</span><span id="summit-humidity" class="tile-value">-- %</span></div>
-        <div class="tile-data-row"><span class="tile-label">등산로 체감풍속</span><span id="summit-wind" class="tile-value cyan">--.- m/s</span></div>
-        <div class="tile-data-row"><span class="tile-label">능선 순간돌풍</span><span id="summit-gust" class="tile-value amber">--.- m/s</span></div>
-        <div class="tile-data-row"><span class="tile-label">해발 운저고도</span><span id="summit-cloudbase" class="tile-value cyan">--.- m</span></div>
-        <div class="tile-data-row"><span class="tile-label">광학 투과율</span><span id="summit-optical" class="tile-value cyan">--.- %</span></div>
-      </div>
-      <div class="grid-tile">
-        <div class="tile-title"><span>기저 관측소 & 대기질</span></div>
-        <div class="tile-data-row"><span class="tile-label">들머리 기온</span><span id="city-temp" class="tile-value">--.- °C</span></div>
-        <div class="tile-data-row"><span class="tile-label">들머리 습도</span><span id="city-humidity" class="tile-value">-- %</span></div>
-        <div class="tile-data-row"><span class="tile-label">들머리 풍속</span><span id="city-wind" class="tile-value">--.- m/s</span></div>
-        <div class="tile-data-row"><span class="tile-label">들머리 고도</span><span id="city-pop" class="tile-value amber">45 m</span></div>
-        <div class="tile-data-row"><span class="tile-label">정상 습구온도</span><span id="city-beta" class="tile-value">--.- °C</span></div>
-        <div class="tile-data-row"><span class="tile-label">미세먼지(대기)</span><span id="city-air-quality" class="tile-value green">분석 중</span></div>
       </div>
     </div>
   </div>
 
-  <!-- 전국 무강수(0.0mm) 산행지 & 입·하산 골든타임 추천 섹션 -->
+  <!-- 전국 무강수(0.0mm) 산행지 추천 섹션 (하단 '전국 추천' 탭) -->
   <div id="statlab-sunny-recommender" class="sunny-rec-card">
     <div class="sunny-rec-header">
       <div>
         <div class="sunny-rec-title">
-          <span>🌤️ 전국 비 안 오는 산행지 & 입·하산 골든타임</span>
-          <span class="pro-badge-free">주간예보 동기화</span>
+          <span>🌤️ 전국 비 안 오는 산행지 & 골든타임</span>
+          <span class="pro-badge-free">0.0mm 스캔</span>
         </div>
-        <div class="sunny-rec-sub">산행 시간(06~18시) 내 강수량 0.0mm 구간 및 비·눈 시작·종료 시각을 정밀 계산하여 추천합니다.</div>
+        <div class="sunny-rec-sub">주간 산행 시간(06~18시) 내 강수량 0.0mm 구간과 비·눈 시작 시각을 정밀 분석합니다.</div>
       </div>
       <button class="sunny-scan-btn" onclick="window.scanStatlabSunnyMountains(true)">🔄 재스캔</button>
     </div>
 
     <div class="sunny-guide-notice" id="sunny-summary-banner">
-      ✅ <strong>7일 예보 연동 안내:</strong> 밤이나 저녁 늦게 강수가 있더라도 주간 산행 시간대(06~17시)가 0.0mm 무강수이면 <strong>강수 시작 전 하산 마감 시각</strong>을 함께 표시합니다.
+      ✅ <strong>안내:</strong> 밤에 강수가 있더라도 낮 산행 시간(06~17시)이 0.0mm이면 <strong>하산 마감 시각</strong>과 함께 추천합니다.
     </div>
 
     <div class="sunny-filter-row">
-      <button class="sunny-day-chip active" id="sday-0" onclick="window.setStatlabSunnyDay(0)">오늘 산행</button>
-      <button class="sunny-day-chip" id="sday-1" onclick="window.setStatlabSunnyDay(1)">내일 산행</button>
-      <button class="sunny-day-chip" id="sday-2" onclick="window.setStatlabSunnyDay(2)">모레 산행</button>
+      <button class="sunny-day-chip active" id="sday-0" onclick="window.setStatlabSunnyDay(0)">오늘</button>
+      <button class="sunny-day-chip" id="sday-1" onclick="window.setStatlabSunnyDay(1)">내일</button>
+      <button class="sunny-day-chip" id="sday-2" onclick="window.setStatlabSunnyDay(2)">모레</button>
       <span style="opacity:0.25; align-self:center;">|</span>
       <button class="sunny-chip active" id="scat-ALL" onclick="window.setStatlabSunnyFilter('ALL')">전체</button>
       <button class="sunny-chip" id="scat-명산" onclick="window.setStatlabSunnyFilter('명산')">🏆 100대 명산</button>
-      <button class="sunny-chip" id="scat-일반산" onclick="window.setStatlabSunnyFilter('일반산')">🥾 일반·근교·섬산</button>
-      <button class="sunny-chip" id="scat-영남" onclick="window.setStatlabSunnyFilter('영남')">📍 부울경·영남</button>
+      <button class="sunny-chip" id="scat-일반산" onclick="window.setStatlabSunnyFilter('일반산')">🥾 일반·섬산</button>
+      <button class="sunny-chip" id="scat-영남" onclick="window.setStatlabSunnyFilter('영남')">📍 영남</button>
       <button class="sunny-chip" id="scat-중부" onclick="window.setStatlabSunnyFilter('중부')">📍 수도권·강원·충청·호남</button>
     </div>
 
     <div id="sunny-rec-track" class="sunny-horizontal-track">
       <div style="padding:14px; font-size:12px; color:var(--text-secondary);">⏳ 전국 주요 명산·일반산의 무강수(0.0mm) 골든타임을 분석 중입니다...</div>
-    </div>
-  </div>
-
-  <div class="only-today-section">
-    <div class="sunny-shortcut-banner" onclick="window.switchMainTab('sunny')">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:21px;">🌤️</span>
-        <div>
-          <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">전국 비 안 오는 산행지 & 골든타임</div>
-          <div id="sunny-shortcut-sub" style="font-size:11.5px; color:var(--text-secondary);">오늘·내일·모레 0.0mm 무강수 추천 산 한눈에 보기</div>
-        </div>
-      </div>
-      <span style="font-size:12px; font-weight:800; color:var(--accent-green); white-space:nowrap;">추천 보기 ❯</span>
-    </div>
-
-    <div class="radar-launch-banner" onclick="openRadarModal('wind')">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:22px;">📡</span>
-        <div>
-          <div style="font-size:13.5px; font-weight:800; color:var(--text-primary);">실시간 산악 비구름 · 바람 기류 레이더 지도</div>
-          <div style="font-size:11.5px; color:var(--text-secondary);">현재 산 정상 중심 비구름 이동 경로 및 능선 풍속 지도 보기</div>
-        </div>
-      </div>
-      <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); white-space:nowrap;">지도 열기 ❯</span>
-    </div>
-
-    <div class="quick-safety-grid">
-      <div class="safety-link-btn" onclick="window.open('https://www.knps.or.kr/front/portal/safe/acsCtrDtl.do?menuNo=8000340','_blank','noopener')">
-        <span>🚧 국립공원 통제현황</span>
-        <span style="color:var(--accent-cyan);">조회 ❯</span>
-      </div>
-      <div class="safety-link-btn" onclick="window.open('https://fd.forest.go.kr/ffas/','_blank','noopener')">
-        <span>🔥 산림청 산불위험지수</span>
-        <span style="color:var(--accent-amber);">조회 ❯</span>
-      </div>
     </div>
   </div>
 
@@ -1543,14 +1506,68 @@
 
   <div class="legal-summary-card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">STATLAB v1.4 · Legal & Disclaimer</span>
+      <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">STATLAB v1.5 · Legal & Disclaimer</span>
       <button class="legal-btn" onclick="openLegalModal()">전문 보기</button>
+    </div>
+  </div>
+
+  <!-- ⚙️ 설정 모달 (글자 크기 · 야외 모드 · 그래프 · 전문가 지표) -->
+  <div id="settings-modal" class="modal-overlay" onclick="handleSettingsOverlayClick(event)">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">⚙️ 화면 및 산행 표시 설정</span>
+        <button class="sheet-close-btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="settings-label-col">
+            <span class="settings-label">글자 크기</span>
+            <span class="settings-desc">산행 중 시인성에 맞춰 조절</span>
+          </div>
+          <div class="seg-control">
+            <button id="set-font-1" class="seg-btn" onclick="setStatlabFontScale(1)">보통</button>
+            <button id="set-font-2" class="seg-btn" onclick="setStatlabFontScale(2)">크게</button>
+            <button id="set-font-3" class="seg-btn" onclick="setStatlabFontScale(3)">특대</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-label-col">
+            <span class="settings-label">화면 테마</span>
+            <span class="settings-desc">강한 햇빛 아래서는 야외 모드 권장</span>
+          </div>
+          <div class="seg-control">
+            <button id="set-theme-dark" class="seg-btn" onclick="setStatlabTheme('dark')">🌙 다크</button>
+            <button id="set-theme-light" class="seg-btn" onclick="setStatlabTheme('light')">☀️ 야외</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="settings-label-col">
+            <span class="settings-label">12시간 기온·강수 그래프</span>
+            <span class="settings-desc">오늘 화면에 꺾은선 추이 차트 표시</span>
+          </div>
+          <button id="set-toggle-chart" class="switch-btn" onclick="toggleShowHourlyChart()">OFF</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-label-col">
+            <span class="settings-label">전문가 상세 지표 항상 펼치기</span>
+            <span class="settings-desc">고도 프로파일러 · 운저 · 상층 기압 표</span>
+          </div>
+          <button id="set-toggle-expert" class="switch-btn" onclick="toggleDefaultExpertOpen()">OFF</button>
+        </div>
+      </div>
+
+      <button class="settings-action-btn" onclick="clearAppCachesAndRefresh()">🔄 기상·장비 캐시 초기화 후 새로고침</button>
     </div>
   </div>
 
   <!-- 기상 레이더 지도 모달 -->
   <div id="radar-modal" class="modal-overlay" onclick="handleRadarOverlayClick(event)">
-    <div class="modal-sheet">
+    <div class="modal-sheet tall">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <span id="radar-modal-title" class="sheet-title">📡 실시간 산악 기상 레이더</span>
@@ -1583,7 +1600,7 @@
 
   <!-- 약관 전문 모달 -->
   <div id="legal-modal" class="modal-overlay" onclick="handleModalOverlayClick(event)">
-    <div class="modal-sheet">
+    <div class="modal-sheet tall">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <span class="sheet-title">서비스 이용약관 및 법적 면책 공고</span>
@@ -1625,7 +1642,7 @@
 
   <!-- 7일 앙상블 상세 모달 -->
   <div id="day-detail-modal" class="modal-overlay" onclick="handleDayDetailOverlayClick(event)">
-    <div class="modal-sheet">
+    <div class="modal-sheet tall">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <span id="day-detail-modal-title" class="sheet-title">산악 상세 리포트</span>
@@ -1659,15 +1676,17 @@
   <script>
 const KMA_SERVICE_KEY = "e471b45dcb373710ff06b726a8f079195673d3c87d0009936685562cb9776109";
 const OFFLINE_CACHE_KEY = "STATLAB_OFFLINE_CACHE_PRO";
-const MULTI_CACHE_KEY = "STATLAB_MULTI_CACHE_V14";
+const MULTI_CACHE_KEY = "STATLAB_MULTI_CACHE_V15";
 const KMA_GRID_CACHE_KEY = "STATLAB_KMA_GRID_CACHE";
 const KMA_FCST_CACHE_KEY = "STATLAB_KMA_FCST_CACHE_V1";
-const SUNNY_CACHE_KEY = "STATLAB_SUNNY_CACHE_V14";
+const SUNNY_CACHE_KEY = "STATLAB_SUNNY_CACHE_V15";
 const FAVORITES_KEY = "STATLAB_FAV_PRO";
 const FONT_SCALE_KEY = "STATLAB_FONT_SCALE_LEVEL";
 const THEME_KEY = "STATLAB_THEME_MODE";
+const CHART_VISIBLE_KEY = "STATLAB_SHOW_HOURLY_CHART";
+const EXPERT_OPEN_KEY = "STATLAB_DEFAULT_EXPERT_OPEN";
 const COUPANG_WORKER_URL = "https://coupang-proxy-ecru.vercel.app/api/coupang";
-const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V16";
+const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V17";
 const COUPANG_SUB_ID = "";
 
 // =========================================================================
@@ -2245,7 +2264,7 @@ const defaultFavorites = defaultFavoriteNames.map(n => {
   const m = resolveMasterMountain(n);
   return { name: m.name, ele: m.ele, type: m.type || 'peak', lat: m.lat, lng: m.lng };
 });
- // =========================================================================
+  // =========================================================================
 // 공용 유틸 & 상태 변수
 // =========================================================================
 const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
@@ -2306,10 +2325,12 @@ let lastLiveFetchMeta = { name: '', ts: 0 };
 let currentMountainRadarEcho = { hasEcho: false, estRainMm: 0.0 };
 
 // =========================================================================
-// 3단계 글자 크기(Safe-Area 안전) & 야외 고대비 테마 전환
+// ⚙️ 설정 모달 · 글자 크기 · 야외 테마 · 그래프 · 전문가 상세 지표 제어
 // =========================================================================
 let currentFontScale = 2;
 let currentThemeMode = 'dark';
+let showHourlyChart = false;
+let defaultExpertOpen = false;
 
 (function initDisplayPreferences() {
   try {
@@ -2317,16 +2338,36 @@ let currentThemeMode = 'dark';
     if ([1, 2, 3].includes(savedScale)) currentFontScale = savedScale;
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') currentThemeMode = savedTheme;
+    showHourlyChart = localStorage.getItem(CHART_VISIBLE_KEY) === '1';
+    defaultExpertOpen = localStorage.getItem(EXPERT_OPEN_KEY) === '1';
   } catch (e) {}
+
+  function syncSettingsUI() {
+    [1, 2, 3].forEach(lv => {
+      const b = document.getElementById('set-font-' + lv);
+      if (b) b.classList.toggle('active', currentFontScale === lv);
+    });
+    const td = document.getElementById('set-theme-dark');
+    const tl = document.getElementById('set-theme-light');
+    if (td) td.classList.toggle('active', currentThemeMode === 'dark');
+    if (tl) tl.classList.toggle('active', currentThemeMode === 'light');
+
+    const cb = document.getElementById('set-toggle-chart');
+    if (cb) {
+      cb.classList.toggle('on', showHourlyChart);
+      cb.innerText = showHourlyChart ? 'ON' : 'OFF';
+    }
+    const eb = document.getElementById('set-toggle-expert');
+    if (eb) {
+      eb.classList.toggle('on', defaultExpertOpen);
+      eb.innerText = defaultExpertOpen ? 'ON' : 'OFF';
+    }
+  }
 
   function applyFontScale(level) {
     document.body.classList.remove('statlab-scale-1', 'statlab-scale-2', 'statlab-scale-3');
     document.body.classList.add('statlab-scale-' + level);
-    const btn = document.getElementById('statlab-font-btn');
-    if (btn) {
-      const labels = { 1: '가+ 보통', 2: '가+ 크게', 3: '가+ 특대' };
-      btn.innerText = labels[level];
-    }
+    syncSettingsUI();
   }
 
   function applyThemeMode(mode) {
@@ -2334,28 +2375,88 @@ let currentThemeMode = 'dark';
     document.body.classList.toggle('theme-light', isLight);
     const meta = document.getElementById('meta-theme-color');
     if (meta) meta.setAttribute('content', isLight ? '#F1F4F9' : '#000000');
-    const btn = document.getElementById('statlab-theme-btn');
-    if (btn) {
-      btn.innerText = isLight ? '🌙 다크' : '☀️ 야외';
+    syncSettingsUI();
+  }
+
+  function applyChartVisibility(visible) {
+    document.body.classList.toggle('show-hourly-chart', visible);
+    syncSettingsUI();
+    if (visible && window._lastHourlyChartPts && typeof renderHourlyMiniSvgChart === 'function') {
+      setTimeout(() => renderHourlyMiniSvgChart(window._lastHourlyChartPts, selectedHourOffset), 30);
     }
   }
 
-  window.cycleStatlabFontScale = function() {
-    currentFontScale = currentFontScale === 1 ? 2 : (currentFontScale === 2 ? 3 : 1);
+  function applyExpertOpen(open) {
+    const wrap = document.getElementById('expert-details-wrap');
+    if (wrap) wrap.classList.toggle('open', open);
+    syncSettingsUI();
+  }
+
+  window.setStatlabFontScale = function(level) {
+    currentFontScale = [1, 2, 3].includes(level) ? level : 2;
     try { localStorage.setItem(FONT_SCALE_KEY, String(currentFontScale)); } catch (e) {}
     if (navigator.vibrate) navigator.vibrate(10);
     applyFontScale(currentFontScale);
   };
 
-  window.toggleStatlabTheme = function() {
-    currentThemeMode = (currentThemeMode === 'light') ? 'dark' : 'light';
+  window.setStatlabTheme = function(mode) {
+    currentThemeMode = (mode === 'light') ? 'light' : 'dark';
     try { localStorage.setItem(THEME_KEY, currentThemeMode); } catch (e) {}
     if (navigator.vibrate) navigator.vibrate(10);
     applyThemeMode(currentThemeMode);
   };
 
+  window.toggleShowHourlyChart = function() {
+    showHourlyChart = !showHourlyChart;
+    try { localStorage.setItem(CHART_VISIBLE_KEY, showHourlyChart ? '1' : '0'); } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate(10);
+    applyChartVisibility(showHourlyChart);
+  };
+
+  window.toggleDefaultExpertOpen = function() {
+    defaultExpertOpen = !defaultExpertOpen;
+    try { localStorage.setItem(EXPERT_OPEN_KEY, defaultExpertOpen ? '1' : '0'); } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate(10);
+    applyExpertOpen(defaultExpertOpen);
+  };
+
+  window.toggleExpertDetails = function() {
+    const wrap = document.getElementById('expert-details-wrap');
+    if (wrap) wrap.classList.toggle('open');
+    if (navigator.vibrate) navigator.vibrate(8);
+  };
+
+  window.openSettingsModal = function() {
+    syncSettingsUI();
+    const m = document.getElementById('settings-modal');
+    if (m) m.classList.add('active');
+  };
+
+  window.closeSettingsModal = function() {
+    const m = document.getElementById('settings-modal');
+    if (m) m.classList.remove('active');
+  };
+
+  window.handleSettingsOverlayClick = function(e) {
+    if (e.target && e.target.id === 'settings-modal') window.closeSettingsModal();
+  };
+
+  window.clearAppCachesAndRefresh = function() {
+    try {
+      [MULTI_CACHE_KEY, OFFLINE_CACHE_KEY, KMA_GRID_CACHE_KEY, KMA_FCST_CACHE_KEY, SUNNY_CACHE_KEY, COUPANG_LOCAL_CACHE_KEY]
+        .forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+    window.closeSettingsModal();
+    window.refreshCurrentMountain();
+    if (typeof loadCoupangProducts === 'function') {
+      loadCoupangProducts(currentCoupangKeyword, true);
+    }
+  };
+
   applyFontScale(currentFontScale);
   applyThemeMode(currentThemeMode);
+  applyChartVisibility(showHourlyChart);
+  applyExpertOpen(defaultExpertOpen);
 })();
 
 // =========================================================================
@@ -2530,7 +2631,7 @@ window.triggerGPSMatching = async function(isAuto = false) {
 
   if (btn) btn.classList.add('scanning');
   if (liveDot) liveDot.className = 'brand-dot searching';
-  if (!isAuto) setTxt('clock-live', '🛰️ 고정밀 3D GPS 위성 좌표 잠금 중...');
+  if (!isAuto) setTxt('clock-live', '🛰️ GPS 좌표 잠금 중...');
 
   try {
     const p = await acquireBestGPSPosition();
@@ -2539,7 +2640,6 @@ window.triggerGPSMatching = async function(isAuto = false) {
 
     const uLat = p.coords.latitude;
     const uLng = p.coords.longitude;
-    const uAcc = Math.round(p.coords.accuracy || 0);
     const rawAlt = p.coords.altitude;
     const altAcc = p.coords.altitudeAccuracy;
 
@@ -2567,18 +2667,17 @@ window.triggerGPSMatching = async function(isAuto = false) {
       if (!isAuto || !userHasManuallySelected) {
         const primary = nearestList[0];
         const isSameAndFresh = (currentMt.name === primary.name && (Date.now() - lastLiveFetchMeta.ts < 60000));
-        const accLabel = uAcc > 0 ? ` · ±${uAcc}m` : '';
         if (!isSameAndFresh) {
           await window.selectMountain(primary.name, primary.ele, null, primary.type, primary.lat, primary.lng, primary.distanceKm);
         }
-        setTxt('clock-live', `📍 ${primary.name} (${primary.distanceKm}km${accLabel}) ↻`);
+        setTxt('clock-live', `📍 ${primary.distanceKm}km ↻`);
       }
     }
   } catch (err) {
     if (btn) btn.classList.remove('scanning');
     if (liveDot) liveDot.className = 'brand-dot';
     if (!isAuto) {
-      setTxt('clock-live', '⚠️ GPS 신호 미약 · 기본 산 유지 ↻');
+      setTxt('clock-live', '⚠️ GPS 미약 ↻');
     }
   }
 };
@@ -2857,7 +2956,7 @@ function loadMultiMountainCache(name) {
 }
 
 // =========================================================================
-// 기상청(KMA) 실황·초단기예보 + RainViewer 에코 + Open-Meteo 상층 기압(925/850/800hPa)
+// 기상청(KMA) 실황·초단기예보 + RainViewer 에코 + Open-Meteo 상층 기압
 // =========================================================================
 function convertLatLonToKmaGrid(lat, lon) {
   const degToRad = Math.PI / 180.0;
@@ -3053,7 +3152,6 @@ async function scanRealtimeRadarEchoAtPeak(lat, lng) {
   } catch (e) { return { hasEcho: false, estRainMm: 0.0 }; }
 }
 
-// [v1.4] snowfall 포함 상층 기압(925/850/800hPa) 단일 호출 통합 수신
 async function fetchPrimaryAlpineWeather(lat, lng) {
   const buildUrl = (days, withUpperAir) => {
     const hourlyCore = 'temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,rain,showers,snowfall,precipitation_probability,weather_code,cloud_cover,dew_point_2m';
@@ -3222,7 +3320,7 @@ function computeSunAndTrailSafety(d, targetDate = null) {
 }
 
 // =========================================================================
-// [v1.4 물리 기상 엔진] 습구온도 강수 판별 · 대수 풍속 법칙(1.6m) · 운해 이중 보정
+// [v1.5 물리 기상 엔진] 습구온도 강수 판별 · 대수 풍속 법칙 · 운해 시간대 보정
 // =========================================================================
 function getWindDirectionInfo(deg = 270) {
   const d = ((deg % 360) + 360) % 360;
@@ -3245,7 +3343,6 @@ function calcMagnusDewPoint(tempC, rhPercent) {
   return parseFloat(((243.04 * gamma) / (17.625 - gamma)).toFixed(1));
 }
 
-// 스툴(Stull) 표준 습구온도(Tw) 공식
 function calculateWetBulbTemp(T, RH) {
   const r = Math.max(5, Math.min(100, Number(RH) || 85));
   const tw = T * Math.atan(0.151977 * Math.sqrt(r + 8.313659))
@@ -3256,7 +3353,6 @@ function calculateWetBulbTemp(T, RH) {
   return parseFloat(tw.toFixed(1));
 }
 
-// 현재·12시간·7일·전국추천 공통 강수 형태(눈 / 비·눈 / 비) 물리 판별기
 function resolvePrecipPhase(summitTemp, summitRH, rawCode = 0, precipMm = 0, snowfallCm = 0) {
   const isWmoSnow = (rawCode >= 70 && rawCode <= 79) || (rawCode >= 85 && rawCode <= 86);
   const isWmoRain = (rawCode >= 50 && rawCode <= 69) || (rawCode >= 80 && rawCode <= 82) || (rawCode >= 95 && rawCode <= 99);
@@ -3275,9 +3371,8 @@ function resolvePrecipPhase(summitTemp, summitRH, rawCode = 0, precipMm = 0, sno
   return { hasPrecip: true, phase: 'rain', label: '비', icon: '🌧️', wetBulb };
 }
 
-// 대수 풍속 법칙: 지상 10m 기상대 풍속 -> 등산객 눈높이(1.6m) 환산
 function calcLogWind16m(wind10m, z0 = 0.03) {
-  const ratio = Math.log(1.6 / z0) / Math.log(10 / z0); // 개활지 정상(0.03m) ≈ 0.685, 숲길(0.20m) ≈ 0.532
+  const ratio = Math.log(1.6 / z0) / Math.log(10 / z0);
   return parseFloat(Math.max(0.3, wind10m * ratio).toFixed(1));
 }
 
@@ -3298,13 +3393,6 @@ function calculateSummitPrecipitation(rawRain, summitAlt, targetAlt, lclHeight, 
   const windBoost = Math.min(1.4, 1.0 + Math.max(0, windSpeed - 2.0) * 0.03);
   const boosted = effectiveBaseRain * (1.0 + elevFactor * 0.35 * windBoost);
   return parseFloat(Math.max(0.1, boosted).toFixed(1));
-}
-
-function hasUpperAirData(data) {
-  const h = data?.hourly;
-  if (!h) return false;
-  const checkArr = arr => Array.isArray(arr) && arr.some(v => v !== undefined && v !== null && !isNaN(v));
-  return checkArr(h.temperature_925hPa) || checkArr(h.temperature_850hPa) || checkArr(h.temperature_800hPa);
 }
 
 function extractUpperAirMetrics(h, dI, targetAlt, estKmaEle, kmaTempRef, kmaRhRef) {
@@ -3407,13 +3495,11 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
 
   const hasPrecipSignal = (p.rawRain > 0 || (p.rawSnowfall || 0) > 0 || (p.rawCode >= 50 && p.rawCode <= 99));
 
-  // 1. 수직 기온감률 (강수 시 습윤단열감률 0.52°C/100m 상한 적용)
   let obsLapse = ua.obsLapse !== null
     ? ua.obsLapse
     : ((hasPrecipSignal || p.totalCloud >= 80) ? 0.0052 : ((hour >= 10 && hour <= 16 && p.totalCloud < 35 && !isNight) ? 0.0068 : 0.0065));
   if (hasPrecipSignal) obsLapse = Math.min(obsLapse, 0.0053);
 
-  // 2. 정상 기온
   const tFromOmSummit = p.rawTemp - Math.max(0, summitAlt - omEle) * obsLapse;
   const kmaBiasT = p.kmaBiasT ?? 0;
 
@@ -3434,7 +3520,6 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
 
   const t = parseFloat((summitTemp + Math.max(0, summitAlt - targetAlt) * obsLapse).toFixed(1));
 
-  // 3. 정상 10m 표준 풍속 -> 대수 풍속 법칙으로 1.6m 등산로 체감 풍속 분리
   const windDirInfo = getWindDirectionInfo(p.windDir ?? 270);
   const kmaResidualScale = 1.0 + Math.min(0.26, (Math.max(0, summitAlt - estKmaEle) / 1800.0) * 0.32);
   const wFromKma10m = Math.max(0.5, (p.kmaWind ?? p.rawWind) * kmaResidualScale);
@@ -3471,7 +3556,6 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   const targetGust10m = Math.max(targetWind10m * 1.35, Math.min(targetWind10m * 1.62, modelGust10m));
   const ridgeGust = calcLogWind16m(targetGust10m, 0.03);
 
-  // 4. 습도 융합
   let summitRH;
   if (ua.hasUpper && ua.refRH !== null && summitAlt >= 600) {
     summitRH = Math.max(15, Math.min(100, Math.round(p.rawRH * 0.55 + ua.refRH * 0.45)));
@@ -3484,7 +3568,6 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
     ? summitRH
     : Math.max(15, Math.min(100, Math.round((p.kmaRH ?? summitRH) * (1 - altRatio) + summitRH * altRatio)));
 
-  // 5. 기상청 공식 체감온도 (정의상 반드시 지상 10m 풍속 targetWind10m 사용)
   const wetBulb = calculateWetBulbTemp(t, rh);
   const vKmh10m = targetWind10m * 3.6;
   let feel = t;
@@ -3498,7 +3581,6 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   }
   feel = parseFloat(feel.toFixed(1));
 
-  // 6. 습구온도 기반 강수 형태(눈 / 비·눈 / 비) 정밀 판별
   const calculatedRain = calculateSummitPrecipitation(p.rawRain, summitAlt, targetAlt, lclHeight, rh, targetWind10m, p.rawCode, p.rawSnowfall || 0);
   const precipPhase = resolvePrecipPhase(t, rh, p.rawCode, calculatedRain, p.rawSnowfall || 0);
   const isRealRain = precipPhase.hasPrecip;
@@ -3560,7 +3642,7 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
     statusText = '능선 칼바람 주의 💨';
     statusBg = 'rgba(255, 159, 10, 0.28)'; statusBorder = 'rgba(255, 159, 10, 0.55)'; statusColor = '#FFE299';
     sceneMode = isNight ? 'scene-clear-night' : 'scene-clear-day'; slotIcon = '💨';
-  } else if (summitAboveCloudDeck) {
+  } else if (summitAboveCloudDeck && (hour >= 4 && hour <= 10)) {
     statusText = isNight ? '발밑 운무 · 상공 맑음 🌊' : '운해 상단 · 조망 쾌청 🌊';
     statusBg = 'rgba(191, 90, 242, 0.24)'; statusBorder = 'rgba(191, 90, 242, 0.5)'; statusColor = '#E5B8FF';
     sceneMode = isNight ? 'scene-clear-night' : 'scene-clear-day'; slotIcon = '🌊';
@@ -3609,7 +3691,7 @@ function evaluateAltitudePhysics(targetAlt, summitAlt, baseParams, lclHeight, is
   };
 }
 
-// [v1.4 보정] 운해 파노라마 평가기 (하층운 + 새벽 계곡 복사안개/LCL 이중 경로 반영)
+// [v1.5 보정] 운해 파노라마 평가기 (새벽 복사냉각 집중 · 낮/저녁 과대평가 차단)
 function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
   const ua = st.upperAir || {};
   const cLow = ua.cloudLow !== null ? ua.cloudLow : fused.totalCloud;
@@ -3646,8 +3728,8 @@ function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
   const hasValleyFogBase = (lclHeight <= summitAlt - 90) && (valleyRH >= 76) && (st.humidity < 76);
 
   if (summitAlt < 480) {
-    const lowPeakChance = ((ua.inversionDelta >= 1.8 || hasValleyFogBase) && cMid < 35 && windCheck <= 4.0 && st.humidity < 70);
-    score = lowPeakChance ? 42 : 16;
+    const lowPeakChance = ((ua.inversionDelta >= 1.8 || hasValleyFogBase) && cMid < 35 && windCheck <= 4.0 && st.humidity < 70 && hour >= 4 && hour <= 9);
+    score = lowPeakChance ? 42 : 14;
   } else {
     if (st.summitAboveCloudDeck) {
       score += 40;
@@ -3672,9 +3754,28 @@ function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
     else if (windCheck <= 7.5) score += 5;
     else if (windCheck >= 9.5) score -= 18;
 
-    if (hour >= 4 && hour <= 9) score += 8;
+    // 시간대별 복사냉각·대류 혼합 현실화 보정
+    if (hour >= 4 && hour <= 8) {
+      score += 12; // 새벽~일출 직후 복사냉각 골든타임
+    } else if (hour === 9) {
+      score += 4;  // 오전 소멸 전환기
+    } else if (hour === 10) {
+      score -= 10; // 일사 상승·상승기류 시작
+    } else if (hour >= 11 && hour <= 16) {
+      score -= 28; // 한낮 대류 혼합으로 운해 유지 어려움
+    } else if (hour >= 17 && hour <= 22) {
+      // 실제 두꺼운 하층운(cLow >= 55)이 깔린 일몰 운해가 아니면 저녁 과대평가 차단
+      score -= (cLow >= 55 && st.summitAboveCloudDeck) ? 10 : 24;
+    } else {
+      score -= 6;  // 심야(23~03시) 형성 초기
+    }
   }
-
+if (hour >= 11 && hour <= 16) {
+    score = Math.min(score, 35);
+  } else if (hour >= 17 && hour <= 22) {
+    const isRealSunsetDeck = (cLow >= 65 && st.summitAboveCloudDeck);
+    score = Math.min(score, isRealSunsetDeck ? 62 : 45);
+  }
   score = Math.max(8, Math.min(95, Math.round(score)));
   let state = 'low';
   let desc = '';
@@ -3686,7 +3787,7 @@ function evaluateCloudSeaPhysics(st, fused, lclHeight, summitAlt) {
     desc = `<strong>☁️ [운해·계곡 운무 형성]:</strong> 계곡과 능선 아래(들머리 습도 ${valleyRH}%)로 낮은 운무가 깔릴 가능성이 높습니다. 일출 전후 골든타임을 노려보세요.`;
   } else {
     state = 'low';
-    desc = `발밑 습기·역전층 조건이 약해 구름바다(운해) 형성 가능성은 낮으며, 대신 원거리 시야가 깔끔하게 열립니다.`;
+    desc = `현재 시간대는 대류 혼합 또는 습기·역전층 부족으로 운해 형성 가능성이 낮으며, 대신 원거리 시야가 깔끔하게 열립니다.`;
   }
   return { score, state, invLabel, windLabel, skyLabel, desc };
 }
@@ -3908,7 +4009,7 @@ function buildFusedGroundParams(o, dI, h, kmaObs, slotDate) {
     airQuality: getAirQualityState(o)
   };
 }
- // =========================================================================
+// =========================================================================
 // HUD 업데이트 & 레이어링·브리핑 공유
 // =========================================================================
 function updateGearRecommendations(st, isNight) {
@@ -3971,7 +4072,7 @@ window.shareMountainBriefing = function() {
   const cleanGear = gearDescEl ? gearDescEl.innerText.replace(/\[.*?\]\s*:\s*/, '') : '방풍 자켓 및 기본 안전 장비 지참';
 
   const text = [
-    `[🏔️ STATLAB 산악 기상 리포트 · v1.4]`,
+    `[🏔️ STATLAB 산악 기상 리포트 · v1.5]`,
     `⛰️ 대상 산악: ${currentMt.name} (해발 ${currentMt.ele}m)`,
     `🕒 기준 시각: ${currentSelectedHourStr === '현재' ? '실시간 현재' : currentSelectedHourStr + ' 예보'}`,
     `🌡️ 정상 기온: ${st.temp}°C (능선 체감 ${st.feel}°C)`,
@@ -4025,7 +4126,8 @@ function updateAlpineWeatherHUD(r, hS, iN) {
   updateGearRecommendations(st, iN);
 
   setTxt('card-peak-title', currentMt.name);
-  setTxt('card-peak-desc', `해발 ${currentMt.ele}m · 정상부 분석${ua.hasUpper && ua.activeBand !== '지상/KMA' ? ' (' + ua.activeBand + ' 연동)' : ''}`);
+  const timeTag = hS === '현재' ? '현재 정상' : `${hS} 예보`;
+  setTxt('card-peak-desc', `해발 ${currentMt.ele}m · ${timeTag}${ua.hasUpper && ua.activeBand !== '지상/KMA' ? ' (' + ua.activeBand + ')' : ''}`);
   setTxt('user-gps-alt-pill', `📍 내 고도 ${currentUserAltitude}m`);
   setTxt('brief-temp', `${Math.round(st.temp)}°`);
   setTxt('summit-feel', `${st.feel}°`);
@@ -4081,7 +4183,7 @@ function updateAlpineWeatherHUD(r, hS, iN) {
     setStyle('meter-cloud-label', 'color', '#C7D2FE');
   } else {
     setTxt('meter-cloud-label', `운저 ${lcl}m (상공 개방)`);
-    setStyle('meter-cloud-label', 'color', '#5CEBFF');
+    setStyle('meter-cloud-label', 'color', 'var(--accent-cyan)');
   }
 
   const sl = document.getElementById('altitude-slider');
@@ -4122,7 +4224,7 @@ function updateAlpineWeatherHUD(r, hS, iN) {
   const burnoff = r.burnoffTimer || { text: '분석 중', color: 'var(--text-secondary)', bg: 'var(--subtle-bg)' };
   setTxt('cs-upper-badge', ua.hasUpper ? `${ua.activeBand} 실측` : '기상청 연동');
   setTxt('summit-upper-tag', ua.hasUpper ? ua.activeBand : 'KMA');
-  setStyle('cs-meter-fill', 'width', `${csInfo.score}%`);
+
   const csRing = document.getElementById('cs-ring-fill');
   if (csRing) {
     const circ = 163.36;
@@ -4351,7 +4453,7 @@ let _chartResizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(_chartResizeTimer);
   _chartResizeTimer = setTimeout(() => {
-    if (window._lastHourlyChartPts) renderHourlyMiniSvgChart(window._lastHourlyChartPts, selectedHourOffset);
+    if (window._lastHourlyChartPts && showHourlyChart) renderHourlyMiniSvgChart(window._lastHourlyChartPts, selectedHourOffset);
   }, 120);
 });
 
@@ -4393,7 +4495,7 @@ function selectForecastHour(o, dI, tH, hS, tT, kmaObs = null) {
 }
 
 // =========================================================================
-// [v1.4] 7일 주간 앙상블 & 습구온도 기반 눈/비·눈/비 48시간 연속 추적 엔진
+// [v1.5] 7일 주간 앙상블 & 습구온도 기반 눈/비·눈/비 추적 & 새벽 운해 피크
 // =========================================================================
 function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsembleRain, dateIso = null) {
   const altDiff = Math.max(0, ele - gridEle);
@@ -4606,6 +4708,7 @@ function analyzeHourlyRainScheduleForDay(hourly, dayIdx, ele, gridEle, hasEnsemb
   };
 }
 
+// [v1.5] 내일 이후 주간 예보는 새벽(04~10시) 운해 피크 중심으로 평가
 function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDailyRainSignal) {
   if (!hourly || !Array.isArray(hourly.time) || !hourly.time.length) {
     return { score: hasDailyRainSignal ? 8 : 15, state: hasDailyRainSignal ? 'rain' : 'low', peakLabel: '새벽' };
@@ -4616,8 +4719,8 @@ function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDa
   if (dayStartIdx === -1) dayStartIdx = dayIdx * 24;
 
   const curIdx = findCurrentHourIndex(hourly);
-  const startH = (dayIdx === 0) ? Math.max(5, Math.min(18, curIdx - dayStartIdx)) : 5;
-  const endH = 17;
+  const startH = (dayIdx === 0) ? Math.max(4, Math.min(17, curIdx - dayStartIdx)) : 4;
+  const endH = (dayIdx === 0) ? 17 : 10;
 
   let best = null;
   const evalHourIdx = (dI, hr) => {
@@ -4654,9 +4757,8 @@ function computeDailyCloudSeaSummary(hourly, dateIso, dayIdx, ele, kmaObs, hasDa
 }
 
 function renderWeeklyForecastTrack(primData, ensData) {
-  const track = document.getElementById('weekly-forecast-track');
   const vList = document.getElementById('weekly-vertical-list');
-  if (!track || !primData || !primData.daily) return;
+  if (!vList || !primData || !primData.daily) return;
 
   const d = primData.daily;
   const h = primData.hourly;
@@ -4667,15 +4769,7 @@ function renderWeeklyForecastTrack(primData, ensData) {
 
   const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
   const count = Math.min(7, d.time.length);
-  const allMin = [], allMax = [];
   const computedDays = [];
-
-  const phaseToIcon = (ph, code) => {
-    if (ph === 'snow') return '❄️';
-    if (ph === 'sleet') return '🌨️';
-    if (ph === 'rain') return '🌧️';
-    return code >= 3 ? '☁️' : (code >= 1 ? '⛅' : '☀️');
-  };
 
   for (let i = 0; i < count; i++) {
     const dt = parseIsoDateSafe(d.time[i] + 'T12:00:00', new Date(Date.now() + i * 86400000));
@@ -4710,8 +4804,6 @@ function renderWeeklyForecastTrack(primData, ensData) {
     const rawMin = extractDailyVal(d, 'temperature_2m_min', i, 5);
     const sMax = Math.round(rawMax - tempDrop);
     const sMin = Math.round(rawMin - tempDrop);
-    allMin.push(sMin);
-    allMax.push(sMax);
 
     const rainSched = analyzeHourlyRainScheduleForDay(h, i, currentMt.ele, gridEle, hasEnsembleRain, d.time[i]);
     const csSum = computeDailyCloudSeaSummary(h, d.time[i], i, currentMt.ele, latestKmaObsGlobal, hasEnsembleRain);
@@ -4756,58 +4848,26 @@ function renderWeeklyForecastTrack(primData, ensData) {
       stateTitle = '흐림 · 조망 보통';
     }
 
-    const amIcon = phaseToIcon(rainSched.amPhase !== 'none' ? rainSched.amPhase : (i === 0 && new Date().getHours() < 12 && domPhase !== 'none' ? domPhase : 'none'), pCode);
-    const pmIcon = phaseToIcon(rainSched.pmPhase !== 'none' ? rainSched.pmPhase : (i === 0 && new Date().getHours() >= 12 && domPhase !== 'none' ? domPhase : 'none'), pCode);
-
     computedDays.push({
       idx: i, dayLabel, dateSub, dow, isWeekend, sMin, sMax, pRain, ensAvgRain, ensMaxPop,
       pWind, pGust, ecRain, gfRain, icRain, ecPop, gfPop, icPop,
       rainSched, csSum, domPhase, dayPWord,
-      safetyLabel, safetyColor, safetyBg, score, mainIcon, stateTitle, amIcon, pmIcon
+      safetyLabel, safetyColor, safetyBg, score, mainIcon, stateTitle
     });
   }
 
   cachedWeeklyCalculatedData = computedDays;
-  const gMin = Math.min(...allMin);
-  const gMax = Math.max(...allMax);
-  const gSpan = Math.max(1, gMax - gMin);
 
   let bestDay = computedDays[0];
   computedDays.forEach(item => { if (item.score > bestDay.score) bestDay = item; });
   setHtml('weekly-ai-text', `<strong>${bestDay.dayLabel}(${bestDay.dateSub})</strong>이 가장 쾌적합니다 (${bestDay.sMin}°~${bestDay.sMax}° · 주간강수 ${bestDay.rainSched.daytimeRainSum}mm). 날짜를 터치하면 비·눈 시작·종료 시각이 표시됩니다.`);
 
-  let hHtml = '';
   let vHtml = '';
   computedDays.forEach((c, idx) => {
-    const leftPct = Math.round(((c.sMin - gMin) / gSpan) * 100);
-    const widthPct = Math.max(14, Math.round(((c.sMax - c.sMin) / gSpan) * 100));
     const pIconSmall = c.domPhase === 'snow' ? '❄️' : (c.domPhase === 'sleet' ? '🌨️' : '☔');
     const rainShort = c.rainSched.daytimeRainSum > 0
       ? `주간 ${c.rainSched.daytimeRainSum}mm`
       : (c.rainSched.nightRainSum > 0 ? `야간 ${c.rainSched.nightRainSum}mm` : `0.0mm`);
-
-    hHtml += `
-      <div class="weekly-slot ${c.isWeekend ? 'weekend' : ''}" onclick="openDayDetailModal(${idx})">
-        <div class="w-top-row">
-          <div><span class="w-day-title">${c.dayLabel}</span><span class="w-date-sub">${c.dateSub}</span></div>
-          <span class="w-safety-pill" style="background:${c.safetyBg}; color:${c.safetyColor};">${c.safetyLabel}</span>
-        </div>
-        <div class="w-ampm-row">
-          <div class="w-ampm-item"><span>오전</span><span class="w-ampm-icon">${c.amIcon}</span></div>
-          <div class="w-ampm-item"><span>오후</span><span class="w-ampm-icon">${c.pmIcon}</span></div>
-        </div>
-        <div class="w-temp-bar-wrap">
-          <span class="w-temp-val" style="color:var(--accent-cyan);">${c.sMin}°</span>
-          <div class="w-temp-bar-bg"><div class="w-temp-bar-fill" style="left:${leftPct}%; width:${widthPct}%;"></div></div>
-          <span class="w-temp-val" style="color:var(--accent-amber);">${c.sMax}°</span>
-        </div>
-        <div class="w-sub-info-row">
-          <span>${pIconSmall} ${rainShort}</span>
-          <span>💨 ${c.pGust}m/s</span>
-        </div>
-        <div class="w-cs-badge">🌊 운해 ${c.csSum.score}% (${c.csSum.peakLabel})</div>
-      </div>`;
-
     const winTxt = c.rainSched.bestDryWindowStr
       ? `무강수 ${c.rainSched.bestDryWindowStr}`
       : c.rainSched.rainStartLabel;
@@ -4838,8 +4898,7 @@ function renderWeeklyForecastTrack(primData, ensData) {
       </div>`;
   });
 
-  track.innerHTML = hHtml;
-  if (vList) vList.innerHTML = vHtml;
+  vList.innerHTML = vHtml;
 }
 
 window.openDayDetailModal = function(idx) {
@@ -4880,7 +4939,7 @@ window.openDayDetailModal = function(idx) {
             <div class="day-hero-temp-sub">정상 최저 ${c.sMin}°C / 최고 ${c.sMax}°C · 체감돌풍 ${c.pGust}m/s</div>
           </div>
         </div>
-        <span class="w-safety-pill" style="background:${c.safetyBg}; color:${c.safetyColor}; font-size:11px; padding:4px 9px;">${c.safetyLabel}</span>
+        <span class="w-safety-pill" style="background:${c.safetyBg}; color:${c.safetyColor}; font-size:11px; padding:4px 9px; border-radius:7px; font-weight:800;">${c.safetyLabel}</span>
       </div>
       <div class="day-hero-gauges">
         <div class="gauge-item">
@@ -4977,7 +5036,7 @@ window.handleDayDetailOverlayClick = function(e) {
 };
 
 // =========================================================================
-// 하단 4탭 네비게이션 & 메인 산 선택 / 새로고침 엔진
+// 상단 전환 탭 + 하단 4탭 동기화 & 메인 산 선택 / 새로고침 엔진
 // =========================================================================
 window.switchMainTab = function(tabName) {
   if (tabName === 'radar') {
@@ -4992,15 +5051,18 @@ window.switchMainTab = function(tabName) {
     if (btn) btn.classList.toggle('active', t === tabName);
   });
 
+  const fHourly = document.getElementById('ftab-hourly');
+  const fWeekly = document.getElementById('ftab-weekly');
+  if (fHourly) fHourly.classList.toggle('active', tabName === 'today');
+  if (fWeekly) fWeekly.classList.toggle('active', tabName === 'weekly');
+
   if (tabName === 'weekly') {
     currentForecastView = 'weekly';
-    setStyle('weekly-ai-banner', 'display', 'flex');
     if (cachedWeeklyCalculatedData.length === 0 && liveWeatherData) {
       renderWeeklyForecastTrack(liveWeatherData, null);
     }
   } else if (tabName === 'today') {
     currentForecastView = 'hourly';
-    setStyle('weekly-ai-banner', 'display', 'none');
   } else if (tabName === 'sunny') {
     if (!sunnyScanResultsCache || sunnyScanResultsCache.length === 0) {
       window.scanStatlabSunnyMountains(false);
@@ -5012,6 +5074,8 @@ window.switchMainTab = function(tabName) {
 };
 
 window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', lat = null, lng = null, distKm = null) {
+ if (userHasManuallySelected && document.body.classList.contains('nav-tab-sunny')) {
+    window.switchMainTab('today');
   const master = resolveMasterMountain(name, ele, lat || 35.2801, lng || 129.0506);
   currentMt = {
     name: name || master.name,
@@ -5027,12 +5091,12 @@ window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', 
   renderFavoritesChips(cachedNearestList);
   updateFavoriteBtnState();
   setTxt('card-peak-title', currentMt.name);
-  setTxt('card-peak-desc', `해발 ${currentMt.ele}m · 기상 데이터 동기화 중...`);
+  setTxt('card-peak-desc', `해발 ${currentMt.ele}m · 기상 동기화 중...`);
 
   const fetchId = ++currentFetchId;
   const liveDot = document.getElementById('brand-live-dot');
   if (liveDot) liveDot.className = 'brand-dot searching';
-  setTxt('clock-live', '실시간 기상 동기화 중... ↻');
+  setTxt('clock-live', '동기화 중... ↻');
 
   const cached = loadMultiMountainCache(currentMt.name);
   if (cached && cached.primData && cached.primData.hourly) {
@@ -5067,7 +5131,7 @@ window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', 
 
     if (!primData || !primData.hourly) {
       if (liveDot) liveDot.className = 'brand-dot offline';
-      setTxt('clock-live', cached ? `⚠️ 오프라인 캐시 (${cached.savedTime}) ↻` : '⚠️ 네트워크 지연 · 터치하여 재시도 ↻');
+      setTxt('clock-live', cached ? `⚠️ 캐시(${cached.savedTime}) ↻` : '⚠️ 재시도 ↻');
       return;
     }
 
@@ -5088,12 +5152,12 @@ window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', 
     const nw = new Date();
     const hm = `${String(nw.getHours()).padStart(2, '0')}:${String(nw.getMinutes()).padStart(2, '0')}`;
     if (liveDot) liveDot.className = 'brand-dot';
-    const srcTag = kmaObs ? 'KMA+상층' : '실시간';
-    setTxt('clock-live', distKm ? `📍 ${currentMt.name} (${distKm}km) · ${hm} ↻` : `${srcTag} ${hm} 동기화 ↻`);
+    const srcTag = kmaObs ? 'KMA' : '실시간';
+    setTxt('clock-live', distKm ? `📍 ${distKm}km · ${hm} ↻` : `${srcTag} ${hm} ↻`);
   } catch (e) {
     if (fetchId !== currentFetchId) return;
     if (liveDot) liveDot.className = 'brand-dot offline';
-    setTxt('clock-live', '⚠️ 기상 수신 실패 · 터치 재시도 ↻');
+    setTxt('clock-live', '⚠️ 수신 실패 ↻');
   }
 };
 
@@ -5103,7 +5167,7 @@ window.refreshCurrentMountain = function() {
 };
 
 // =========================================================================
-// 전국 비 안 오는 산행지(0.0mm) & 입·하산 골든타임 추천 스캐너 (습구온도 연동)
+// 전국 비 안 오는 산행지(0.0mm) & 입·하산 골든타임 추천 스캐너
 // =========================================================================
 const sunnyTargetPresets = [
   { name: '금정산 고당봉', cat: '명산', reg: '영남' },
@@ -5239,14 +5303,6 @@ function renderStatlabSunnyTrack() {
     return sb - sa;
   });
 
-  const clearCount = sorted.filter(x => {
-    const d = x.days[currentSunnyDayOffset];
-    return d && (d.isAllDayDry || d.hasGoodWindow);
-  }).length;
-
-  const dayTxt = ['오늘', '내일', '모레'][currentSunnyDayOffset];
-  setTxt('sunny-shortcut-sub', `${dayTxt} 기준 ${clearCount}개 대표 산 무강수(0.0mm) 산행 가능`);
-
   track.innerHTML = sorted.map(item => {
     const d = item.days[currentSunnyDayOffset] || { isAllDayDry: false, hasGoodWindow: false, dayRain: 0, dominantPhase: 'none', pWord: '비', windowStr: '-', startLabel: '-', minT: 8, maxT: 15 };
     const isClear = d.isAllDayDry || d.hasGoodWindow;
@@ -5284,7 +5340,7 @@ window.pickSunnyMountain = function(name, ele, lat, lng) {
 };
 
 // =========================================================================
-// 상용 합법 자체 기상 레이더 지도 모달 (Leaflet + RainViewer + 바람 기류 캔버스)
+// 상용 합법 자체 기상 레이더 지도 모달 (Leaflet + RainViewer + 바람 기류)
 // =========================================================================
 let leafletLoadedPromise = null;
 let statlabMapInstance = null;
@@ -5541,7 +5597,7 @@ window.handleAdClick = function() {
 };
 
 // =========================================================================
-// [v1.4] 쿠팡 파트너스 무중단 2중 방어 (2시간 캐시 + SWR 백업 + 중복취소 + 재시도)
+// [v1.5 수정] 쿠팡 파트너스 (20분 신선 캐시 · 만료 링크 차단 · 외부 새 창 통일)
 // =========================================================================
 let currentCoupangKeyword = '등산 바람막이';
 let userPickedCoupangTab = false;
@@ -5550,15 +5606,7 @@ let coupangActiveKeywordInFlight = null;
 let coupangAbortCtrl = null;
 let coupangDebounceTimer = null;
 const coupangInFlightMap = new Map();
-const COUPANG_FRESH_TTL_MS = 2 * 60 * 60 * 1000;
-
-function isInAppOrMobileWebView() {
-  const ua = navigator.userAgent || '';
-  const isSocialInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
-  const isIosWebView = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(ua);
-  const isAndroidWebView = /; wv\)/i.test(ua);
-  return isSocialInApp || isIosWebView || isAndroidWebView;
-}
+const COUPANG_FRESH_TTL_MS = 20 * 60 * 1000;
 
 function pickWeatherAdaptiveCoupangKeyword(st) {
   if (!st) return '등산 바람막이';
@@ -5585,20 +5633,12 @@ function writeCoupangCacheEntry(keyword, items) {
     const map = readCoupangCacheMap();
     map[keyword] = { ts: Date.now(), items };
     const keys = Object.keys(map);
-    if (keys.length > 12) {
+    if (keys.length > 10) {
       keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0));
-      while (keys.length > 12) delete map[keys.shift()];
+      while (keys.length > 10) delete map[keys.shift()];
     }
     localStorage.setItem(COUPANG_LOCAL_CACHE_KEY, JSON.stringify(map));
   } catch (e) {}
-}
-
-function findAnyCachedCoupangFallback() {
-  const map = readCoupangCacheMap();
-  const entries = Object.values(map).filter(e => e && Array.isArray(e.items) && e.items.length > 0);
-  if (!entries.length) return null;
-  entries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  return entries[0].items;
 }
 
 window.selectStatlabCoupangCat = function(kw, btnEl) {
@@ -5678,24 +5718,20 @@ async function loadCoupangProducts(keyword, force = false) {
 
   const cacheMap = readCoupangCacheMap();
   const cachedEntry = cacheMap[keyword];
-  const hasStaleItems = !!(cachedEntry && Array.isArray(cachedEntry.items) && cachedEntry.items.length > 0);
-  const isFresh = hasStaleItems && (Date.now() - cachedEntry.ts < COUPANG_FRESH_TTL_MS);
+  const hasValidItems = !!(cachedEntry && Array.isArray(cachedEntry.items) && cachedEntry.items.length > 0);
+  const isFresh = hasValidItems && (Date.now() - cachedEntry.ts < COUPANG_FRESH_TTL_MS);
 
   if (!force && isFresh) {
     renderCoupangProducts(cachedEntry.items);
     return;
   }
 
-  // 같은 키워드 요청이 이미 진행 중이면 자가 취소(abort)하지 않고 대기
   if (!force && coupangActiveKeywordInFlight === keyword && coupangInFlightMap.has(keyword)) {
     return;
   }
 
-  if (hasStaleItems) {
-    renderCoupangProducts(cachedEntry.items);
-  } else {
-    track.innerHTML = '<div class="coupang-status-box">⏳ 산행 맞춤 장비를 불러오는 중입니다...</div>';
-  }
+  // 만료된 옛날 링크를 미리 노출하지 않고 항상 최신 토큰 링크를 받아옴
+  track.innerHTML = '<div class="coupang-status-box">⏳ 산행 맞춤 장비를 불러오는 중입니다...</div>';
 
   if (coupangAbortCtrl) {
     try { coupangAbortCtrl.abort(); } catch (e) {}
@@ -5715,13 +5751,6 @@ async function loadCoupangProducts(keyword, force = false) {
     if (e && e.name === 'AbortError') return;
     if (keyword !== currentCoupangKeyword) return;
 
-    if (hasStaleItems) return;
-    const anyFallback = findAnyCachedCoupangFallback();
-    if (anyFallback) {
-      renderCoupangProducts(anyFallback);
-      return;
-    }
-
     track.innerHTML = `
       <div class="coupang-status-box">
         <div>일시적인 통신 지연으로 장비 목록을 불러오지 못했습니다.</div>
@@ -5737,7 +5766,6 @@ async function loadCoupangProducts(keyword, force = false) {
 function renderCoupangProducts(items) {
   const track = document.getElementById('coupang-product-track');
   if (!track) return;
-  const useSameWindow = isInAppOrMobileWebView();
 
   track.innerHTML = items.map(p => {
     const pName = escapeHtml(p.productName || '등산 추천 장비');
@@ -5745,12 +5773,9 @@ function renderCoupangProducts(items) {
     const pImg = escapeHtml(p.productImage || '');
     const pUrl = escapeHtml(p.productUrl || '');
     const rocketBadge = p.isRocket ? '<span class="coupang-rocket">🚀 로켓배송</span>' : '';
-    const linkAttrs = useSameWindow
-      ? `href="${pUrl}"`
-      : `href="${pUrl}" target="_blank" rel="noopener"`;
 
     return `
-      <a class="coupang-card" ${linkAttrs}>
+      <a class="coupang-card" href="${pUrl}" target="_blank" rel="noopener">
         <div class="coupang-thumb-wrap">
           <img class="coupang-thumb" src="${pImg}" alt="${pName}" loading="lazy" />
           ${rocketBadge}
@@ -5798,4 +5823,4 @@ function renderCoupangProducts(items) {
 })();
 </script>
 </body>
-</html>   
+</html>    
