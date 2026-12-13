@@ -5074,8 +5074,9 @@ window.switchMainTab = function(tabName) {
 };
 
 window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', lat = null, lng = null, distKm = null) {
- if (userHasManuallySelected && document.body.classList.contains('nav-tab-sunny')) {
+  if (userHasManuallySelected && document.body.classList.contains('nav-tab-sunny')) {
     window.switchMainTab('today');
+  }
   const master = resolveMasterMountain(name, ele, lat || 35.2801, lng || 129.0506);
   currentMt = {
     name: name || master.name,
