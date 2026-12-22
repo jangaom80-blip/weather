@@ -63,6 +63,11 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$INFO_PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $APP_VERSION" "$INFO_PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$INFO_PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleDevelopmentRegion" "$INFO_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDevelopmentRegion string ko" "$INFO_PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$INFO_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$INFO_PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string ko" "$INFO_PLIST"
 
       - name: Install Apple Certificate and Provisioning Profile
         env:
@@ -105,6 +110,7 @@ jobs:
           pbx.gsub!(/PROVISIONING_PROFILE_SPECIFIER = [^;]*;/, "")
           pbx.gsub!(/MARKETING_VERSION = [^;]*;/, "MARKETING_VERSION = #{app_ver};")
           pbx.gsub!(/CURRENT_PROJECT_VERSION = [^;]*;/, "CURRENT_PROJECT_VERSION = #{build_num};")
+          pbx.gsub!(/developmentRegion = [^;]*;/, "developmentRegion = ko;")
           replacement = [
             "CODE_SIGN_STYLE = Manual;",
             "CODE_SIGN_IDENTITY = \"Apple Distribution\";",
