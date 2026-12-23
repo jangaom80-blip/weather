@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="STATLAB">
@@ -164,7 +164,7 @@
       border-radius: 12px;
       padding: 10px 36px 10px 36px;
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 16px; /* iOS Safari/WKWebView 자동 확대 방지: 16px 미만이면 포커스 시 확대됨 */
       font-weight: 500;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -173,7 +173,11 @@
       border-color: var(--accent-cyan);
       box-shadow: 0 0 12px rgba(44, 229, 255, 0.28);
     }
-    .search-box::placeholder { color: var(--text-tertiary); font-weight: 400; font-size: 12.5px; }
+    .search-box::placeholder { color: var(--text-tertiary); font-weight: 400; font-size: 14px; }
+    /* iOS 자동 확대 방지: 입력 가능한 모든 폼 컨트롤은 16px 이상 유지 */
+    input,
+    select,
+    textarea { font-size: 16px; }
     .search-icon {
       position: absolute;
       left: 12px;
@@ -3680,6 +3684,7 @@ const FONT_SCALE_KEY = "STATLAB_FONT_SCALE_LEVEL";
 const THEME_KEY = "STATLAB_THEME_MODE";
 const CHART_VISIBLE_KEY = "STATLAB_SHOW_HOURLY_CHART";
 const EXPERT_OPEN_KEY = "STATLAB_DEFAULT_EXPERT_OPEN";
+const LAST_GPS_KEY = "STATLAB_LAST_GPS";
 const COUPANG_WORKER_URL = "https://coupang-proxy-ecru.vercel.app/api/coupang";
 const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V18";
 // 쿠팡 파트너스 채널 추적용 subId (영문 소문자·숫자·하이픈만 사용)
@@ -9006,6 +9011,25 @@ function findNearestMountainsFromDb(uLat, uLng, topCount = 3, uAlt = null, altAc
   return top;
 }
 
+// 마지막 GPS 성공 좌표(최근 24시간 이내) 읽기 — 앱 재시작 시 첫 산·동네를 즉시 현재 위치 기준으로 그린다.
+function readSavedLastGps() {
+  try {
+    const raw = localStorage.getItem(LAST_GPS_KEY);
+    if (!raw) return null;
+    const g = JSON.parse(raw);
+    if (!g || typeof g.lat !== 'number' || typeof g.lng !== 'number') return null;
+    if (!isFinite(g.lat) || !isFinite(g.lng)) return null;
+    if (g.lat < 33 || g.lat > 38.9 || g.lng < 124 || g.lng > 132) return null; // 대한민국 범위 밖은 무시
+    const ts = Number(g.ts);
+    if (!isFinite(ts) || ts <= 0) return null;
+    const ageMs = Date.now() - ts;
+    if (ageMs < -60000 || ageMs > 24 * 60 * 60 * 1000) return null;
+    return g;
+  } catch (e) {
+    return null;
+  }
+}
+
 function acquireBestGPSPosition() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
@@ -9105,6 +9129,16 @@ window.triggerGPSMatching = async function(isAuto = false) {
       // 고도 API도 실패하면 억지로 50m 같은 값을 보여주지 않고 '미측정'으로 둔다
     }
     updateUserAltitudePill();
+
+    // 마지막 GPS 좌표 저장 — 다음 실행에서 첫 화면을 바로 현재 위치 주변 산으로 그린다.
+    try {
+      localStorage.setItem(LAST_GPS_KEY, JSON.stringify({
+        lat: uLat,
+        lng: uLng,
+        alt: (currentUserAltitude !== null && currentUserAltitude !== undefined && !isNaN(currentUserAltitude)) ? currentUserAltitude : null,
+        ts: Date.now()
+      }));
+    } catch (e) {}
 
     const nearestList = findNearestMountainsFromDb(uLat, uLng, 3, currentUserAltitude, altAcc);
     if (nearestList && nearestList.length > 0) {
@@ -13695,11 +13729,14 @@ async function fetchCoupangWorkerItems(keyword, signal, force = false) {
   })();
 
   coupangInFlightMap.set(keyword, reqPromise);
-  reqPromise.finally(() => {
+  // reqPromise.finally()는 파생 Promise를 만들어 거부 시 unhandledrejection(페이지 에러)을 일으킨다.
+  // 성공·실패 모두 처리하는 then 으로 정리한다. (GPS 자동 전환으로 산이 바뀌며 진행 중 요청을 abort 할 때 발생)
+  const cleanupCoupangInFlight = () => {
     if (coupangInFlightMap.get(keyword) === reqPromise) {
       coupangInFlightMap.delete(keyword);
     }
-  });
+  };
+  reqPromise.then(cleanupCoupangInFlight, cleanupCoupangInFlight);
   return reqPromise;
 }
 
@@ -13869,8 +13906,26 @@ function initDelegatedHandlers() {
 
   renderFavoritesChips([]);
   const favs = getFavorites();
-  const initMt = favs[0] || mountainDB[0];
-  window.selectMountain(initMt.name, initMt.ele, null, initMt.type || 'peak', initMt.lat, initMt.lng);
+  let initMt = favs[0] || mountainDB[0];
+  let initDistKm = null;
+
+  // 최근 24시간 이내 저장된 마지막 GPS 좌표가 있으면 첫 산·현재 위치를 그 좌표 기준 최근접 산으로 우선 시작
+  const savedGps = readSavedLastGps();
+  if (savedGps) {
+    currentUserCoords = { lat: savedGps.lat, lng: savedGps.lng, label: '현재 위치' };
+    if (typeof savedGps.alt === 'number' && isFinite(savedGps.alt) && savedGps.alt > 0) {
+      currentUserAltitude = Math.round(savedGps.alt);
+      updateUserAltitudePill();
+    }
+    const savedNearest = findNearestMountainsFromDb(savedGps.lat, savedGps.lng, 3, currentUserAltitude, null);
+    if (savedNearest.length > 0) {
+      cachedNearestList = savedNearest;
+      renderFavoritesChips(savedNearest);
+      initMt = savedNearest[0];
+      initDistKm = savedNearest[0].distanceKm;
+    }
+  }
+  window.selectMountain(initMt.name, initMt.ele, null, initMt.type || 'peak', initMt.lat, initMt.lng, initDistKm);
 
   // [v2.0 KILLER] 내 동네 생활 날씨 카드 접힘 상태 복원 + 초기 렌더
   // 최초 방문(저장값 없음)은 기본 접힘으로 첫 화면 밀도를 낮춘다. 사용자가 저장한 '0'(펼침)/'1'(접힘)은 그대로 유지.
@@ -13881,8 +13936,15 @@ function initDelegatedHandlers() {
   updateLocalLifeCard();
   updateTrustBadge();
 
-  // ⚠️ 자동 GPS 팝업 제거: 위치 권한은 사용자가 상단 '📍 내 주변 산 찾기' 버튼(또는 내 고도 배지)을
-  //    눌렀을 때만 triggerGPSMatching(false)가 요청합니다.
+  // 📍 자동 GPS 매칭 복구: 첫 화면 렌더 직후 현재 위치 기준 주변 산으로 자동 갱신한다.
+  //    isAuto=true 이므로 위치 권한 거부·측위 실패 시에는 조용히 넘어가고 기존 화면을 유지한다.
+  //    사용자가 이미 산을 직접 고른 경우(userHasManuallySelected)에는 덮어쓰지 않는다.
+  setTimeout(() => {
+    if (!userHasManuallySelected && typeof window.triggerGPSMatching === 'function') {
+      window.triggerGPSMatching(true);
+    }
+  }, 500);
+
   // 전국 추천 스캔·쿠팡 장비 목록은 selectMountain의 첫 화면 렌더가 끝난 뒤
   // scheduleDeferredHomeTasks()가 뒤에서 시작합니다. (아래는 혹시 주력 예보가 아주 늦어도
   // 뒤 작업이 멈추지 않게 하는 안전장치)
