@@ -3685,10 +3685,11 @@ const THEME_KEY = "STATLAB_THEME_MODE";
 const CHART_VISIBLE_KEY = "STATLAB_SHOW_HOURLY_CHART";
 const EXPERT_OPEN_KEY = "STATLAB_DEFAULT_EXPERT_OPEN";
 const LAST_GPS_KEY = "STATLAB_LAST_GPS";
-const COUPANG_WORKER_URL = "https://coupang-proxy-ecru.vercel.app/api/coupang";
+const COUPANG_WORKER_URL = "https://coupang-api.aom100.workers.dev/";
 const COUPANG_LOCAL_CACHE_KEY = "STATLAB_COUPANG_CACHE_V18";
-// 쿠팡 파트너스 채널 추적용 subId (영문 소문자·숫자·하이픈만 사용)
-const COUPANG_SUB_ID = "statlab-weather";
+// 쿠팡 파트너스 채널 추적용 subId — partners.coupang.com > 마이페이지 > 채널 아이디 관리에
+// 등록된 채널 아이디만 사용해야 정산에서 제외되지 않는다(미등록·삭제된 값은 정산 제외).
+const COUPANG_SUB_ID = "statlabweatherweb";
 
 // =========================================================================
 // 전국 산·봉우리 마스터 DB (단일 진실 공급원)
@@ -13632,7 +13633,7 @@ function sanitizeHttpUrl(raw) {
 }
 
 function getCoupangSubId() {
-  return (typeof COUPANG_SUB_ID === 'string' && COUPANG_SUB_ID.trim()) ? COUPANG_SUB_ID.trim() : 'statlab-weather';
+  return (typeof COUPANG_SUB_ID === 'string' && COUPANG_SUB_ID.trim()) ? COUPANG_SUB_ID.trim() : 'statlabweatherweb';
 }
 
 // 쿠팡 파트너스 추적 링크에 subId를 붙인다 (이미 있으면 유지, 기존 파라미터는 건드리지 않음)
