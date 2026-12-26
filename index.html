@@ -2982,6 +2982,120 @@
     #kma-warning-banner #kma-warning-tag { white-space: nowrap; color: var(--accent-amber, #d97706); }
     #kma-live-strip { display: none; margin: 8px 16px 0; padding: 8px 12px; border-radius: 14px; background: var(--card-bg, rgba(255,255,255,0.08)); font-size: 12px; font-weight: 600; color: var(--text-secondary, inherit); line-height: 1.45; }
     #kma-live-strip.active { display: block; }
+
+    /* ============================================================
+       [v3.1] 정상 체감·날씨별 '오늘 산행 필수 장비 추천' (쿠팡 파트너스)
+       — 결론 유리 카드 바로 아래 · 포스터 글래스 톤(알파인 화이트/딥 슬레이트)
+       ============================================================ */
+    body.nav-tab-sunny #hike-gear-pick { display: none !important; }
+    .gear-pick-card {
+      position: relative;
+      margin: 0 0 8px 0;
+      padding: 12px 13px 10px 13px;
+      border-radius: 26px;
+      background: var(--poster-glass-bg);
+      border: 1px solid var(--poster-glass-border);
+      box-shadow: var(--poster-glass-shadow);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      overflow: hidden;
+      color: var(--text-primary);
+    }
+    .gp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .gp-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+    .gp-title { font-size: 15px; font-weight: 800; letter-spacing: -0.25px; color: var(--text-primary); white-space: nowrap; }
+    .gp-ad-tag { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: #FFE299; background: rgba(255, 159, 10, 0.18); border: 0.5px solid rgba(255, 159, 10, 0.42); padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    body.theme-light .gp-ad-tag { color: #92400E; background: #FEF3C7; border-color: #FCD34D; }
+    .gp-tier-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: var(--poster-chip-bg); color: var(--poster-sub-color); }
+    .gear-pick-card[data-tier="severe"] .gp-tier-pill { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
+    .gear-pick-card[data-tier="wet"] .gp-tier-pill { background: rgba(125, 211, 252, 0.16); color: #7DD3FC; }
+    .gear-pick-card[data-tier="chilly"] .gp-tier-pill,
+    .gear-pick-card[data-tier="wind"] .gp-tier-pill { background: rgba(251, 191, 36, 0.16); color: #FCD34D; }
+    .gear-pick-card[data-tier="mild"] .gp-tier-pill { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; }
+    body.theme-light .gear-pick-card[data-tier="severe"] .gp-tier-pill { background: #FEE2E2; color: #B91C1C; }
+    body.theme-light .gear-pick-card[data-tier="wet"] .gp-tier-pill { background: #E0F2FE; color: #0369A1; }
+    body.theme-light .gear-pick-card[data-tier="chilly"] .gp-tier-pill,
+    body.theme-light .gear-pick-card[data-tier="wind"] .gp-tier-pill { background: #FEF3C7; color: #B45309; }
+    body.theme-light .gear-pick-card[data-tier="mild"] .gp-tier-pill { background: #E6F7F0; color: #047857; }
+
+    .gp-reason { font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--text-secondary); word-break: keep-all; margin: 0 0 9px 0; }
+    .gp-reason strong { color: var(--text-primary); font-weight: 800; }
+
+    .gp-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; align-items: stretch; }
+    .gp-item {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--poster-chip-bg);
+      border: 1px solid var(--poster-rule);
+      overflow: hidden;
+    }
+    .gp-item-head { padding: 7px 8px 6px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .gp-item-label-row { display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .gp-item-emoji { font-size: 13px; line-height: 1; flex-shrink: 0; }
+    .gp-item-label { font-size: 12.5px; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
+    .gp-item-why { font-size: 10px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+    .gp-item-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .gp-item-link { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; }
+    .gp-item-link:active { opacity: 0.86; }
+    .gp-thumb-wrap { position: relative; width: 100%; height: 82px; background: #FFFFFF; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .gp-thumb { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gp-thumb-empty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--poster-chip-bg); }
+    .gp-rocket { position: absolute; top: 4px; left: 4px; font-size: 9px; font-weight: 800; background: rgba(0, 116, 233, 0.94); color: #FFFFFF; padding: 1px 4px; border-radius: 4px; letter-spacing: -0.2px; }
+    .gp-item-name { font-size: 10.5px; font-weight: 600; line-height: 1.3; color: var(--text-secondary); padding: 5px 7px 0 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 27.3px; word-break: keep-all; overflow-wrap: anywhere; }
+    .gp-item-price-row { display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 4px 7px 7px 7px; margin-top: auto; }
+    .gp-item-price { font-size: 12px; font-weight: 800; color: var(--accent-gold); white-space: nowrap; }
+    .gp-item-go { font-size: 10.5px; font-weight: 800; color: var(--accent-cyan); white-space: nowrap; }
+
+    /* 로딩 스켈레톤 */
+    .gp-skel { display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px 0; }
+    .gp-skel-thumb { width: 100%; height: 82px; background: var(--poster-chip-bg); }
+    .gp-skel-line { height: 9px; border-radius: 5px; margin: 0 7px; background: var(--poster-chip-bg); }
+    .gp-skel-line.w1 { width: 70%; }
+    .gp-skel-line.w2 { width: 46%; }
+    .gp-item[data-state="loading"] .gp-skel-thumb,
+    .gp-item[data-state="loading"] .gp-skel-line {
+      background: linear-gradient(90deg, var(--poster-chip-bg) 25%, var(--poster-rule) 50%, var(--poster-chip-bg) 75%);
+      background-size: 200% 100%;
+      animation: gpShimmer 1.3s linear infinite;
+    }
+    @keyframes gpShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* 불러오기 실패 시 폴백 — 어떤 장비가 왜 필요한지는 그대로 보여준다 */
+    .gp-fallback { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 7px 10px 7px; text-align: center; min-height: 112px; }
+    .gp-fallback-txt { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); line-height: 1.35; word-break: keep-all; }
+    .gp-retry-btn { font-size: 10.5px; font-weight: 800; color: var(--accent-cyan); background: var(--poster-chip-bg); border: 1px solid var(--poster-rule); border-radius: 10px; padding: 5px 8px; cursor: pointer; white-space: nowrap; }
+    .gp-retry-btn:active { transform: scale(0.96); }
+
+    .gp-notice { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--poster-rule); font-size: 10.5px; color: var(--text-tertiary); line-height: 1.4; word-break: keep-all; }
+
+    /* 글자 크기 설정 연동 */
+    body.statlab-scale-2 .gp-reason { font-size: 13.5px; }
+    body.statlab-scale-2 .gp-item-label { font-size: 13px; }
+    body.statlab-scale-2 .gp-item-name { font-size: 11px; }
+    body.statlab-scale-3 .gp-title { font-size: 16px; }
+    body.statlab-scale-3 .gp-reason { font-size: 14px; }
+    body.statlab-scale-3 .gp-item-label { font-size: 13.5px; }
+    body.statlab-scale-3 .gp-item-name { font-size: 11.5px; }
+    @media (max-width: 374px) {
+      .gp-item-head { padding: 7px 6px 6px 6px; }
+      .gp-item-label { font-size: 11.5px; }
+      .gp-item-why { font-size: 9.5px; }
+    }
+
+    /* 데스크톱: 카드가 가로로 늘어나 상품 사진이 잘리지 않도록 최대 폭을 둔다 */
+    @media (min-width: 720px) {
+      .gp-items { grid-template-columns: repeat(3, minmax(0, 232px)); }
+      .gp-thumb-wrap, .gp-skel-thumb { height: 132px; }
+      .gp-item-label { font-size: 13.5px; }
+      .gp-item-why { font-size: 11px; }
+      .gp-item-name { font-size: 12px; min-height: 31.2px; }
+      .gp-item-price { font-size: 13px; }
+      .gp-item-go { font-size: 11.5px; }
+      .gp-reason { font-size: 13.5px; }
+    }
   </style>
 </head>
 <body class="nav-tab-today">
@@ -3107,6 +3221,24 @@
       <span id="trust-model" class="trust-pill model">3모델 합의 확인 중</span>
       <span id="trust-source" class="trust-pill">정상 고도보정 추정</span>
     </div>
+  </section>
+
+  <!-- [v3.1] 정상 체감·날씨별 '오늘 산행 필수 장비 추천' (쿠팡 파트너스) — 결론 유리 카드 바로 아래 -->
+  <section id="hike-gear-pick" class="gear-pick-card" data-tier="na" aria-label="오늘 산행 필수 장비 추천">
+    <div class="gp-head">
+      <div class="gp-title-wrap">
+        <span class="gp-title">🥾 오늘 산행 필수 장비 추천</span>
+        <span id="gp-tier-pill" class="gp-tier-pill">분석 중</span>
+      </div>
+      <span class="gp-ad-tag">쿠팡 파트너스</span>
+    </div>
+    <div id="gp-reason" class="gp-reason">정상 체감온도와 강수·바람 예보를 불러오는 중입니다...</div>
+    <div id="gp-items" class="gp-items" role="list">
+      <div class="gp-item gp-item-skel" aria-hidden="true"><div class="gp-item-head"><span class="gp-item-label-row"><span class="gp-item-emoji">🎒</span><span class="gp-item-label">불러오는 중</span></span><span class="gp-item-why">정상 날씨 분석 중</span></div><div class="gp-item-body"><div class="gp-skel"><div class="gp-skel-thumb"></div><div class="gp-skel-line w1"></div><div class="gp-skel-line w2"></div></div></div></div>
+      <div class="gp-item gp-item-skel" aria-hidden="true"><div class="gp-item-head"><span class="gp-item-label-row"><span class="gp-item-emoji">🎒</span><span class="gp-item-label">불러오는 중</span></span><span class="gp-item-why">정상 날씨 분석 중</span></div><div class="gp-item-body"><div class="gp-skel"><div class="gp-skel-thumb"></div><div class="gp-skel-line w1"></div><div class="gp-skel-line w2"></div></div></div></div>
+      <div class="gp-item gp-item-skel" aria-hidden="true"><div class="gp-item-head"><span class="gp-item-label-row"><span class="gp-item-emoji">🎒</span><span class="gp-item-label">불러오는 중</span></span><span class="gp-item-why">정상 날씨 분석 중</span></div><div class="gp-item-body"><div class="gp-skel"><div class="gp-skel-thumb"></div><div class="gp-skel-line w1"></div><div class="gp-skel-line w2"></div></div></div></div>
+    </div>
+    <div class="gp-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
   </section>
 
   <!-- [v2.0 2순위] 내 동네 생활 날씨 스트립 (평일 재방문용 · 컴팩트 카드 / 최초 방문 기본 접힘) -->
@@ -3417,33 +3549,6 @@
       <button class="ad-action-btn">플레이스</button>
     </div>
 
-    <!-- 쿠팡 파트너스: 오늘 날씨에 맞는 산행 장비 -->
-    <div id="statlab-coupang-box" class="coupang-gear-section">
-      <div class="coupang-header">
-        <div class="coupang-title-wrap">
-          <span class="coupang-title">🛒 오늘 날씨 맞춤 산행 장비</span>
-          <span class="coupang-ad-tag">쿠팡 파트너스</span>
-        </div>
-        <span id="coupang-active-kw" class="coupang-kw-badge">#등산 바람막이</span>
-      </div>
-      <div id="coupang-weather-reason" class="coupang-reason-line">오늘 정상 날씨에 맞는 장비를 골라 보여드립니다.</div>
-      <div class="coupang-cat-row" id="coupang-cat-row">
-        <button class="coupang-cat-btn active" data-kw="auto" onclick="window.selectStatlabCoupangCat('auto', this)">🎯 날씨맞춤</button>
-        <button class="coupang-cat-btn" data-kw="등산 아이젠" onclick="window.selectStatlabCoupangCat('등산 아이젠', this)">🧊 아이젠</button>
-        <button class="coupang-cat-btn" data-kw="핫팩" onclick="window.selectStatlabCoupangCat('핫팩', this)">🔥 핫팩</button>
-        <button class="coupang-cat-btn" data-kw="등산 방수자켓" onclick="window.selectStatlabCoupangCat('등산 방수자켓', this)">☔ 방수자켓</button>
-        <button class="coupang-cat-btn" data-kw="배낭 레인커버" onclick="window.selectStatlabCoupangCat('배낭 레인커버', this)">🎒 배낭커버</button>
-        <button class="coupang-cat-btn" data-kw="등산 바람막이" onclick="window.selectStatlabCoupangCat('등산 바람막이', this)">🧥 바람막이</button>
-        <button class="coupang-cat-btn" data-kw="등산스틱" onclick="window.selectStatlabCoupangCat('등산스틱', this)">🦯 등산스틱</button>
-        <button class="coupang-cat-btn" data-kw="등산화" onclick="window.selectStatlabCoupangCat('등산화', this)">🥾 등산화</button>
-        <button class="coupang-cat-btn" data-kw="등산배낭" onclick="window.selectStatlabCoupangCat('등산배낭', this)">🎒 등산배낭</button>
-        <button class="coupang-cat-btn" data-kw="등산 행동식" onclick="window.selectStatlabCoupangCat('등산 행동식', this)">🍫 행동식</button>
-      </div>
-      <div id="coupang-product-track" class="coupang-track">
-        <div class="coupang-status-box">⏳ 오늘 날씨에 맞는 장비를 불러오는 중입니다...</div>
-      </div>
-      <div class="coupang-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-    </div>
   </div>
 
   <div class="legal-summary-card">
@@ -8838,15 +8943,12 @@ window.resolveStatlabTheme = resolveStatlabTheme;
 
   window.clearAppCachesAndRefresh = function() {
     try {
-      [MULTI_CACHE_KEY, OFFLINE_CACHE_KEY, KMA_GRID_CACHE_KEY, KMA_FCST_CACHE_KEY, SUNNY_CACHE_KEY, COUPANG_LOCAL_CACHE_KEY]
+      [MULTI_CACHE_KEY, OFFLINE_CACHE_KEY, KMA_GRID_CACHE_KEY, KMA_FCST_CACHE_KEY, SUNNY_CACHE_KEY, COUPANG_LOCAL_CACHE_KEY, GEAR_PICK_CACHE_KEY]
         .forEach(k => localStorage.removeItem(k));
     } catch (e) {}
     window.closeSettingsModal();
     window.refreshCurrentMountain();
-    if (typeof loadCoupangProducts === 'function') {
-      coupangEnabled = true;
-      loadCoupangProducts(currentCoupangKeyword, true);
-    }
+    if (typeof reloadGearPickProducts === 'function') reloadGearPickProducts(true);
   };
 
   applyFontScale(currentFontScale);
@@ -12190,14 +12292,8 @@ function selectForecastHour(o, dI, tH, hS, tT, kmaObs = null) {
   };
   if (o === 0) baseLiveCurrentRes = activeForecastRes;
   updateAlpineWeatherHUD(activeForecastRes, hS, iN);
-
-  if (coupangEnabled && o === 0 && !userPickedCoupangTab) {
-    const autoKw = pickWeatherAdaptiveCoupangKeyword(summitState);
-    if (autoKw !== currentCoupangKeyword) {
-      currentCoupangKeyword = autoKw;
-      loadCoupangProducts(autoKw, false);
-    }
-  }
+  // 장비 추천 카드는 updateAlpineWeatherHUD → updateCoupangWeatherCopy 에서
+  // 지금 선택한 산·시간의 정상 체감/바람/강수확률로 자동으로 다시 계산된다.
 }
 
 // =========================================================================
@@ -12960,12 +13056,12 @@ function scheduleDeferredHomeTasks() {
   const run = () => {
     setTimeout(() => {
       coupangEnabled = true;
-      // 첫 화면이 만들어진 지금의 날씨에 맞는 장비 키워드를 골라서 불러온다.
+      // 첫 화면이 만들어진 지금의 날씨에 맞는 장비 3종을 골라 상품을 불러온다.
       const st = (activeForecastRes || baseLiveCurrentRes)?._summitState;
-      if (!userPickedCoupangTab && st) {
-        currentCoupangKeyword = pickWeatherAdaptiveCoupangKeyword(st);
+      updateCoupangWeatherCopy(st);
+      if (!hasGearPickLoaded && gearPickPlan && gearPickPlan.items && gearPickPlan.items.length) {
+        loadGearPickProducts(gearPickPlan, false);
       }
-      if (!hasInitialCoupangLoaded) loadCoupangProducts(currentCoupangKeyword, false);
     }, 1200);
     setTimeout(() => {
       if (!sunnyScanResultsCache || sunnyScanResultsCache.length === 0) {
@@ -13519,103 +13615,171 @@ window.handleAdClick = function() {
 };
 
 // =========================================================================
-// [v1.5 수정] 쿠팡 파트너스 (20분 신선 캐시 · 만료 링크 차단 · 외부 새 창 통일)
+// [v3.1] 정상 체감온도·날씨별 '오늘 산행 필수 장비 추천' (쿠팡 파트너스)
+// — 결론 유리 카드 바로 아래 · 정상 체감·바람·강수확률·비/눈으로 장비 3종을 고른다
+// — 상품은 coupang-api Worker(등록 채널 ID statlabweatherweb)로만 불러온다
 // =========================================================================
-let currentCoupangKeyword = '등산 바람막이';
-let userPickedCoupangTab = false;
-let hasInitialCoupangLoaded = false;
-let coupangActiveKeywordInFlight = null;
-let coupangAbortCtrl = null;
-let coupangDebounceTimer = null;
-const coupangInFlightMap = new Map();
-const COUPANG_FRESH_TTL_MS = 20 * 60 * 1000;
+let gearPickPlan = null;         // 지금 화면에 적용된 장비 플랜
+// (coupangEnabled 는 상단 상태 변수부에서 선언 — 첫 화면 렌더 후에만 상품 로드를 시작)
+let gearPickPlanKey = '';        // 플랜의 키워드 조합 서명 (바뀔 때만 카드 재렌더)
+let gearPickRequestSeq = 0;      // 산·시간이 바뀌면 늦게 도착한 응답을 버린다
+let hasGearPickLoaded = false;
+const gearInFlightMap = new Map(); // keyword → Promise<첫 상품>
+const GEAR_PICK_CACHE_KEY = 'STATLAB_GEAR_PICK_CACHE_V1';
+const GEAR_PICK_CACHE_TTL_MS = 20 * 60 * 1000;
+const GEAR_WORKER_TIMEOUT_MS = 5000;
 
-// 오늘 정상 날씨에 맞는 장비 계획 — 복장 카드 · 쿠팡 박스 · 자동 키워드가 같은 기준을 쓴다
-function getWeatherGearPlan(st) {
+// 장비 카탈로그 — kw: 쿠팡 검색어, label: 카드 표기, emoji, why: 한 줄 이유
+const GEAR_CATALOG = {
+  '등산 아이젠':      { label: '아이젠',        emoji: '🧊', why: '결빙 미끄럼 방지' },
+  '방한 바라클라바':  { label: '바라클라바',    emoji: '🧣', why: '칼바람 목·얼굴 보온' },
+  '손난로 핫팩':      { label: '손난로 핫팩',   emoji: '🔥', why: '휴식 중 저체온 예방' },
+  '등산 보온병':      { label: '보온병',        emoji: '☕', why: '온수로 체온 유지' },
+  '경량 패딩 등산':   { label: '경량 패딩',     emoji: '🧥', why: '정상 한기 차단' },
+  '등산 방풍자켓':    { label: '방풍자켓',      emoji: '🌬️', why: '능선 바람 차단' },
+  '등산 장갑':        { label: '등산 장갑',     emoji: '🧤', why: '손 시림·동상 예방' },
+  '등산 판초우의':    { label: '판초우의',      emoji: '☔', why: '갑작스러운 비 대비' },
+  '배낭 레인커버':    { label: '레인커버',      emoji: '🎒', why: '배낭·장비 방수' },
+  '등산 스패츠':      { label: '스패츠',        emoji: '🥾', why: '눈·흙 유입 차단' },
+  '등산 바람막이':    { label: '바람막이',      emoji: '🧥', why: '강한 바람 차단' },
+  '카본 등산스틱':    { label: '카본 스틱',     emoji: '🦯', why: '가벼운 등산 스틱' },
+  '등산 백팩':        { label: '등산 백팩',     emoji: '🎒', why: '당일 산행용 백팩' },
+  '등산 선글라스':    { label: '선글라스',      emoji: '🕶️', why: '눈부심·자외선 차단' }
+};
+
+// 12시간 예보 창의 최대 강수확률(%) — Open-Meteo hourly precipitation_probability
+function getGearPopWindow() {
+  try {
+    const h = liveWeatherData && liveWeatherData.hourly;
+    const arr = h && h.precipitation_probability;
+    if (!h || !Array.isArray(h.time) || !Array.isArray(arr)) return 0;
+    const curIdx = findCurrentHourIndex(h);
+    const start = curIdx + Math.max(0, Math.min(11, Number(selectedHourOffset) || 0));
+    let maxPop = 0;
+    for (let k = 0; k < 12; k++) {
+      const v = Number(arr[start + k]);
+      if (Number.isFinite(v) && v > maxPop) maxPop = v;
+    }
+    return Math.round(maxPop);
+  } catch (e) { return 0; }
+}
+
+// 오늘 정상 날씨에 맞는 장비 플랜 — 복장 카드 · 장비 추천 카드 · 바로가기 칩이 같은 기준을 쓴다
+//  · 혹한/강풍 : 정상 체감 ≤ -5°C 또는 최대 바람 ≥ 10m/s  → 아이젠·바라클라바·핫팩·보온병
+//  · 비/눈 예보 : 강수확률 ≥ 40% 또는 비·눈             → 판초우의·배낭 레인커버·스패츠
+//  · 쌀쌀     : -5°C < 체감 ≤ 5°C                      → 경량 패딩·방풍자켓·등산 장갑
+//  · 맑음/온화 : 체감 > 5°C, 비·눈 없음                 → 카본 등산스틱·등산 백팩·선글라스
+function getWeatherGearPlan(st, popPercent = null) {
+  const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
   if (!st) {
-    return {
-      primaryKw: '등산 바람막이', autoLabel: '바람막이',
-      reason: '오늘 정상 날씨에 맞는 산행 장비를 골라 보여드립니다.',
-      chips: [{ kw: '등산 바람막이', label: '🧥 바람막이' }]
-    };
+    return { tier: 'na', tierLabel: '분석 중', key: '', reason: '정상 체감온도와 강수·바람 예보를 불러오는 중입니다.', items: [], primaryKw: '등산 바람막이', autoLabel: '바람막이', chips: [] };
   }
-  const icy = st.isSnow || st.wetBulb <= 0.0;
-  const rainy = st.isRealRain;
-  const cold = st.feel <= 3.0 || st.temp <= 0.0;
-  const windy = (st.gust >= 9.0) || ((st.wind10m ?? 0) >= 7.0);
-  const hot = st.feel >= 23.0;
-  const chips = [];
-  const add = (kw, label) => { if (!chips.some(c => c.kw === kw)) chips.push({ kw, label }); };
+  const feel = num(st.feel, num(st.temp, 10));
+  const temp = num(st.temp, feel);
+  const windMax = Math.max(num(st.wind10m), num(st.wind), num(st.gust));
+  const wetBulb = num(st.wetBulb, temp);
+  const pop = (popPercent === null || popPercent === undefined)
+    ? getGearPopWindow()
+    : Math.max(0, Math.min(100, Math.round(num(popPercent, 0))));
 
-  if (icy) add('등산 아이젠', '🧊 체인 아이젠');
-  if (rainy) add('등산 방수자켓', '☔ 방수자켓');
-  if (rainy || st.isSnow) add('배낭 레인커버', '🎒 배낭커버');
-  if (cold) add('핫팩', '🔥 핫팩');
-  if (windy) add('등산 바람막이', '🧥 바람막이');
-  if (windy || icy) add('등산스틱', '🦯 등산스틱');
-  if (st.feel <= 5.0 && !windy && !cold) add('등산 경량패딩', '🧥 경량패딩');
-  if (hot) add('등산 쿨링 티셔츠', '👕 쿨링티');
-  if (!chips.length) { add('등산 바람막이', '🧥 바람막이'); add('등산 행동식', '🍫 행동식'); }
+  const snowNow = !!st.isSnow;
+  const rainNow = !!st.isRealRain && !snowNow;
+  const icy = snowNow || !!st.isSleet || wetBulb <= 0;
+  const wet = rainNow || snowNow || pop >= 40;
+  const cold = feel <= -5;
+  const severe = cold || (windMax >= 10 && feel <= 5); // 혹한 또는 강풍
+  const chilly = !severe && feel <= 5;
+  const galeWarm = !severe && !wet && !chilly && windMax >= 10;
 
-  let primaryKw = '등산 바람막이', autoLabel = '바람막이', reason = '';
-  if (icy) {
-    primaryKw = '등산 아이젠'; autoLabel = '아이젠';
-    reason = `정상 ${st.temp}°C · 습구 ${st.wetBulb}°C — <strong>${st.isSnow ? '결빙·강설 구간' : '결빙 구간'}</strong>이라 체인 아이젠이 최우선입니다.`;
-  } else if (rainy) {
-    primaryKw = '등산 방수자켓'; autoLabel = '방수자켓';
-    reason = `정상 강수 ${st.rain}mm — 젖은 암릉·능선 바람을 막아줄 <strong>방수자켓·배낭커버</strong>를 챙기세요.`;
-  } else if (cold) {
-    primaryKw = '핫팩'; autoLabel = '핫팩';
-    reason = `정상 ${st.temp}°C(체감 ${st.feel}°C) — <strong>보온용 핫팩·방한 장갑</strong>이 필요한 날씨입니다.`;
-  } else if (windy) {
-    primaryKw = '등산 바람막이'; autoLabel = '바람막이';
-    reason = `능선 돌풍 ${st.gust}m/s — <strong>바람막이·등산스틱</strong>으로 체온과 균형을 잡으세요.`;
-  } else if (hot) {
-    primaryKw = '등산 쿨링 티셔츠'; autoLabel = '쿨링티';
-    reason = `체감 ${st.feel}°C — 땀 배출이 많은 날씨라 <strong>쿨링 티셔츠·행동식</strong>을 추천합니다.`;
+  const popTxt = pop > 0 ? ` · 강수확률 최대 ${pop}%` : '';
+  const windTxt = windMax >= 10 ? ` · 최대 바람 ${windMax.toFixed(1)}m/s` : '';
+  const precipTxt = rainNow ? `지금 비 ${num(st.rain).toFixed(1)}mm` : (snowNow ? '지금 눈' : `강수확률 최대 ${pop}%`);
+
+  let tier = 'mild', tierLabel = '맑음·온화', reason = '', kws = [];
+
+  if (severe) {
+    tier = 'severe';
+    tierLabel = cold && windMax >= 10 ? '혹한·강풍' : (cold ? '혹한' : '강풍');
+    const cand = [];
+    if (icy) cand.push('등산 아이젠');
+    if (snowNow) cand.push('등산 스패츠');
+    if (rainNow) cand.push('등산 판초우의');
+    cand.push('방한 바라클라바');
+    if (pop >= 40 && !snowNow && !icy) cand.push('등산 판초우의');
+    cand.push('손난로 핫팩');
+    cand.push('등산 보온병');
+    kws = cand;
+    reason = `정상 체감 ${feel}°C${windTxt}${wet ? ` · ${precipTxt}` : ''} — <strong>${icy ? '결빙·설면 미끄럼 방지와 보온' : '칼바람 보온'}</strong>이 최우선이에요.`;
+  } else if (wet) {
+    tier = 'wet'; tierLabel = '비·눈 예보';
+    kws = snowNow ? ['등산 스패츠', '배낭 레인커버', '등산 판초우의'] : ['등산 판초우의', '배낭 레인커버', '등산 스패츠'];
+    reason = `정상 체감 ${feel}°C · ${precipTxt} — <strong>비·눈 대비</strong>가 필요한 날씨예요.`;
+  } else if (chilly) {
+    tier = 'chilly'; tierLabel = '쌀쌀';
+    kws = ['경량 패딩 등산', '등산 방풍자켓', '등산 장갑'];
+    reason = `정상 체감 ${feel}°C — <strong>쌀쌀한 능선</strong>이라 보온 레이어가 필요해요.`;
+  } else if (galeWarm) {
+    tier = 'wind'; tierLabel = '강풍';
+    kws = ['등산 바람막이', '카본 등산스틱', '등산 선글라스'];
+    reason = `최대 바람 ${windMax.toFixed(1)}m/s — <strong>강한 능선 바람</strong>을 막아줄 바람막이가 필요해요.`;
   } else {
-    primaryKw = '등산 바람막이'; autoLabel = '바람막이';
-    reason = `정상 ${st.temp}°C(체감 ${st.feel}°C) — 가볍게 챙길 <strong>바람막이</strong>가 어울리는 날씨입니다.`;
+    tier = 'mild'; tierLabel = '맑음·온화';
+    kws = ['카본 등산스틱', '등산 백팩', '등산 선글라스'];
+    reason = `정상 체감 ${feel}°C${popTxt} — <strong>맑고 온화한</strong> 산행 날씨예요.`;
   }
-  return { primaryKw, autoLabel, reason, chips: chips.slice(0, 4) };
+
+  const items = kws.filter((kw, i) => kws.indexOf(kw) === i).slice(0, 3)
+    .map(kw => Object.assign({ kw }, GEAR_CATALOG[kw] || { label: kw, emoji: '🎒', why: '' }));
+  return {
+    tier, tierLabel, reason, items,
+    key: items.map(it => it.kw).join('|'),
+    primaryKw: items[0] ? items[0].kw : '등산 바람막이',
+    autoLabel: items[0] ? items[0].label : '바람막이',
+    chips: items.map(it => ({ kw: it.kw, label: `${it.emoji} ${it.label}` })),
+    feel, windMax: Math.round(windMax * 10) / 10, pop
+  };
 }
 
 function pickWeatherAdaptiveCoupangKeyword(st) {
   return getWeatherGearPlan(st).primaryKw;
 }
 
-function updateGearShopRow(st) {
+function updateGearShopRow(plan) {
   const row = document.getElementById('gear-shop-row');
   if (!row) return;
-  // 복장 카드 하단에는 방해되지 않는 얇은 1줄 링크만 둔다 → 탭하면 하단 쿠팡 박스로 자동 스크롤+키워드 로드
-  row.innerHTML = '<button type="button" class="gear-shop-link" data-gear-kw="auto">🛒 오늘 날씨 맞춤 장비 보기 ↓</button>';
+  const items = (plan && plan.items) || [];
+  if (!items.length) {
+    row.innerHTML = '<button type="button" class="gear-shop-more" data-gear-kw="auto">🛒 오늘 산행 필수 장비 추천 보기 ↑</button>';
+    return;
+  }
+  row.innerHTML = items.map(it =>
+    `<button type="button" class="gear-shop-chip" data-gear-kw="${escapeHtml(it.kw)}">${escapeHtml(it.emoji)} ${escapeHtml(it.label)}</button>`
+  ).join('') + '<button type="button" class="gear-shop-more" data-gear-kw="auto">추천 카드 보기 ↑</button>';
 }
 
+// HUD가 갱신될 때마다(산 선택·시간 슬롯·고도 스크럽) 장비 3종과 이유를 다시 계산한다.
 function updateCoupangWeatherCopy(st) {
   const plan = getWeatherGearPlan(st);
-  setHtml('coupang-weather-reason', plan.reason);
-  const autoBtn = document.querySelector('#coupang-cat-row .coupang-cat-btn[data-kw="auto"]');
-  if (autoBtn) autoBtn.innerText = `🎯 날씨맞춤 · ${plan.autoLabel}`;
-  if (!userPickedCoupangTab) setTxt('coupang-active-kw', `#${plan.primaryKw}`);
-  updateGearShopRow(st);
+  const card = document.getElementById('hike-gear-pick');
+  if (!card) return;
+  card.setAttribute('data-tier', plan.tier || 'na');
+  setTxt('gp-tier-pill', plan.tierLabel || '분석 중');
+  setHtml('gp-reason', plan.reason || '');
+
+  gearPickPlan = plan;
+  if (plan.key && plan.key !== gearPickPlanKey) {
+    gearPickPlanKey = plan.key;
+    renderGearPickItems(plan);
+    if (coupangEnabled) loadGearPickProducts(plan, false);
+  } else if (coupangEnabled && !hasGearPickLoaded && plan.items.length) {
+    loadGearPickProducts(plan, false);
+  }
+  updateGearShopRow(plan);
 }
 
-window.openGearCoupang = function(kw) {
-  coupangEnabled = true;
-  const st = (activeForecastRes || baseLiveCurrentRes)?._summitState;
-  const isAuto = (!kw || kw === 'auto');
-  userPickedCoupangTab = !isAuto;
-  currentCoupangKeyword = isAuto ? pickWeatherAdaptiveCoupangKeyword(st) : kw;
-  document.querySelectorAll('#coupang-cat-row .coupang-cat-btn').forEach(b => {
-    const bk = b.getAttribute('data-kw');
-    b.classList.toggle('active', (isAuto && bk === 'auto') || (!isAuto && bk === currentCoupangKeyword));
-  });
-  clearTimeout(coupangDebounceTimer);
-  coupangDebounceTimer = setTimeout(() => {
-    loadCoupangProducts(currentCoupangKeyword, false);
-  }, 80);
-  const box = document.getElementById('statlab-coupang-box');
-  if (box && typeof box.scrollIntoView === 'function') box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+window.openGearCoupang = function() {
+  const card = document.getElementById('hike-gear-pick');
+  if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (navigator.vibrate) navigator.vibrate(6);
 };
 
@@ -13644,192 +13808,180 @@ function withCoupangSubId(url) {
   return `${clean}${clean.indexOf('?') === -1 ? '?' : '&'}subId=${encodeURIComponent(getCoupangSubId())}`;
 }
 
-function readCoupangCacheMap() {
+function readGearPickCache() {
   try {
-    const raw = localStorage.getItem(COUPANG_LOCAL_CACHE_KEY);
+    const raw = localStorage.getItem(GEAR_PICK_CACHE_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return (parsed && typeof parsed === 'object') ? parsed : {};
-  } catch (e) {
-    return {};
-  }
+  } catch (e) { return {}; }
 }
 
-function writeCoupangCacheEntry(keyword, items) {
+function writeGearPickCacheEntry(keyword, item) {
   try {
-    const map = readCoupangCacheMap();
-    map[keyword] = { ts: Date.now(), items };
+    const map = readGearPickCache();
+    map[keyword] = { ts: Date.now(), item: item || null };
     const keys = Object.keys(map);
-    if (keys.length > 10) {
+    if (keys.length > 20) {
       keys.sort((a, b) => (map[a].ts || 0) - (map[b].ts || 0));
-      while (keys.length > 10) delete map[keys.shift()];
+      while (keys.length > 20) delete map[keys.shift()];
     }
-    localStorage.setItem(COUPANG_LOCAL_CACHE_KEY, JSON.stringify(map));
+    localStorage.setItem(GEAR_PICK_CACHE_KEY, JSON.stringify(map));
   } catch (e) {}
 }
 
-window.selectStatlabCoupangCat = function(kw, btnEl) {
-  coupangEnabled = true;
-  document.querySelectorAll('#coupang-cat-row .coupang-cat-btn').forEach(b => b.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
+function renderGearPickItems(plan) {
+  const wrap = document.getElementById('gp-items');
+  if (!wrap) return;
+  const items = (plan && plan.items) || [];
+  if (!items.length) { wrap.innerHTML = ''; return; }
+  const skel = '<div class="gp-skel" aria-hidden="true"><div class="gp-skel-thumb"></div><div class="gp-skel-line w1"></div><div class="gp-skel-line w2"></div></div>';
+  wrap.innerHTML = items.map(it => `
+    <div class="gp-item" role="listitem" data-gp-kw="${escapeHtml(it.kw)}" data-state="loading">
+      <div class="gp-item-head">
+        <span class="gp-item-label-row"><span class="gp-item-emoji" aria-hidden="true">${escapeHtml(it.emoji)}</span><span class="gp-item-label" title="${escapeHtml(it.label)}">${escapeHtml(it.label)}</span></span>
+        <span class="gp-item-why" title="${escapeHtml(it.why)}">${escapeHtml(it.why)}</span>
+      </div>
+      <div class="gp-item-body">${skel}</div>
+    </div>`).join('');
+}
 
-  if (kw === 'auto') {
-    userPickedCoupangTab = false;
-    const st = (activeForecastRes || baseLiveCurrentRes)?._summitState;
-    currentCoupangKeyword = pickWeatherAdaptiveCoupangKeyword(st);
-  } else {
-    userPickedCoupangTab = true;
-    currentCoupangKeyword = kw;
+function findGearItemEl(kw) {
+  const root = document.getElementById('gp-items');
+  if (!root) return null;
+  const nodes = root.querySelectorAll('.gp-item[data-gp-kw]');
+  for (let i = 0; i < nodes.length; i++) {
+    if (nodes[i].getAttribute('data-gp-kw') === kw) return nodes[i];
+  }
+  return null;
+}
+
+// 카드 한 칸의 상태(loading → ready | error)를 그린다. 상품이 없어도 장비 이름·이유는 헤더에 그대로 남는다.
+function paintGearItem(kw, state, item) {
+  const el = findGearItemEl(kw);
+  if (!el) return;
+  const body = el.querySelector('.gp-item-body');
+  if (!body) return;
+  const meta = GEAR_CATALOG[kw] || { label: kw, emoji: '🎒', why: '' };
+  el.setAttribute('data-state', state);
+
+  if (state === 'ready' && item) {
+    const safeUrl = sanitizeHttpUrl(item.productUrl || '');
+    if (safeUrl) {
+      const pName = escapeHtml(String(item.productName || kw).slice(0, 90));
+      const priceNum = Number(String(item.productPrice === undefined || item.productPrice === null ? '' : item.productPrice).replace(/[^0-9.]/g, ''));
+      const pPrice = (Number.isFinite(priceNum) && priceNum > 0) ? `${Math.round(priceNum).toLocaleString()}원` : '가격 확인';
+      const pImg = escapeHtml(sanitizeHttpUrl(item.productImage || ''));
+      const pUrl = escapeHtml(withCoupangSubId(safeUrl));
+      const rocket = item.isRocket ? '<span class="gp-rocket">🚀 로켓</span>' : '';
+      const thumb = pImg
+        ? `<img class="gp-thumb" src="${pImg}" alt="${pName}" referrerpolicy="no-referrer" />`
+        : `<span class="gp-thumb-empty" aria-hidden="true">${escapeHtml(meta.emoji)}</span>`;
+      body.innerHTML = `
+        <a class="gp-item-link" href="${pUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(meta.label)} 상품 보기 (새 창)">
+          <span class="gp-thumb-wrap">${thumb}${rocket}</span>
+          <span class="gp-item-name">${pName}</span>
+          <span class="gp-item-price-row"><span class="gp-item-price">${pPrice}</span><span class="gp-item-go">보기 ❯</span></span>
+        </a>`;
+      return;
+    }
+    el.setAttribute('data-state', 'error');
   }
 
-  clearTimeout(coupangDebounceTimer);
-  coupangDebounceTimer = setTimeout(() => {
-    loadCoupangProducts(currentCoupangKeyword, false);
-  }, 150);
-};
-
-window.retryStatlabCoupang = function() {
-  coupangEnabled = true;
-  loadCoupangProducts(currentCoupangKeyword, true);
-};
-
-async function fetchCoupangWorkerItems(keyword, signal, force = false) {
-  if (!force && coupangInFlightMap.has(keyword)) {
-    return coupangInFlightMap.get(keyword);
+  if (state === 'loading') {
+    body.innerHTML = '<div class="gp-skel" aria-hidden="true"><div class="gp-skel-thumb"></div><div class="gp-skel-line w1"></div><div class="gp-skel-line w2"></div></div>';
+    return;
   }
 
+  // 불러오기 실패(빈 응답·지연 포함) 폴백 — 장비 이름·이유는 유지하고 다시 시도 버튼을 둔다
+  body.innerHTML = `
+    <div class="gp-fallback">
+      <span class="gp-fallback-txt">${escapeHtml(meta.why || '상품 정보를 불러오지 못했어요')}</span>
+      <button type="button" class="gp-retry-btn" data-gp-retry="1" aria-label="${escapeHtml(meta.label)} 상품 다시 불러오기">🔄 다시 불러오기</button>
+    </div>`;
+}
+
+// coupang-api Worker 로 키워드별 첫 상품 하나만 가져온다 (subId=statlabweatherweb 고정)
+function fetchGearProduct(keyword, force = false) {
+  if (!force && gearInFlightMap.has(keyword)) return gearInFlightMap.get(keyword);
   const reqPromise = (async () => {
-    const subIdQuery = COUPANG_SUB_ID ? `&subId=${encodeURIComponent(COUPANG_SUB_ID)}` : '';
-    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=8${subIdQuery}`;
+    const subId = getCoupangSubId();
+    const url = `${COUPANG_WORKER_URL}?keyword=${encodeURIComponent(keyword)}&limit=3&subId=${encodeURIComponent(subId)}`;
     let lastErr = null;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const localCtrl = new AbortController();
-      const onParentAbort = () => localCtrl.abort();
-      if (signal) {
-        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-        signal.addEventListener('abort', onParentAbort, { once: true });
-      }
-      const tid = setTimeout(() => localCtrl.abort(), 7000);
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), GEAR_WORKER_TIMEOUT_MS);
       try {
-        const res = await fetch(url, { signal: localCtrl.signal });
+        const res = await fetch(url, { signal: ctrl.signal });
         clearTimeout(tid);
-        if (signal) signal.removeEventListener('abort', onParentAbort);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const items = data?.data?.productData || data?.productData || (Array.isArray(data) ? data : []);
-        if (Array.isArray(items) && items.length > 0) return items;
+        const list = data?.data?.productData || data?.productData || (Array.isArray(data) ? data : []);
+        const first = (Array.isArray(list) ? list : []).find(p => p && sanitizeHttpUrl(p.productUrl || ''));
+        if (first) return first;
         throw new Error('Empty productData');
       } catch (err) {
         clearTimeout(tid);
-        if (signal) signal.removeEventListener('abort', onParentAbort);
-        if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
         lastErr = err;
-        if (attempt === 0) await new Promise(r => setTimeout(r, 850));
+        if (attempt === 0) await new Promise(r => setTimeout(r, 500));
       }
     }
     throw lastErr || new Error('Coupang fetch failed');
   })();
-
-  coupangInFlightMap.set(keyword, reqPromise);
-  // reqPromise.finally()는 파생 Promise를 만들어 거부 시 unhandledrejection(페이지 에러)을 일으킨다.
-  // 성공·실패 모두 처리하는 then 으로 정리한다. (GPS 자동 전환으로 산이 바뀌며 진행 중 요청을 abort 할 때 발생)
-  const cleanupCoupangInFlight = () => {
-    if (coupangInFlightMap.get(keyword) === reqPromise) {
-      coupangInFlightMap.delete(keyword);
-    }
-  };
-  reqPromise.then(cleanupCoupangInFlight, cleanupCoupangInFlight);
+  gearInFlightMap.set(keyword, reqPromise);
+  // .finally() 는 파생 Promise를 만들어 거부 시 unhandledrejection(페이지 에러)을 일으키므로 then(성공, 실패)로 정리
+  const cleanup = () => { if (gearInFlightMap.get(keyword) === reqPromise) gearInFlightMap.delete(keyword); };
+  reqPromise.then(cleanup, cleanup);
   return reqPromise;
 }
 
-async function loadCoupangProducts(keyword, force = false) {
-  const track = document.getElementById('coupang-product-track');
-  if (!track) return;
-  hasInitialCoupangLoaded = true;
+function loadGearPickProducts(plan, force = false) {
+  if (!plan || !Array.isArray(plan.items) || !plan.items.length) return;
   coupangEnabled = true;
-  setTxt('coupang-active-kw', `#${keyword}`);
+  hasGearPickLoaded = true;
+  const seq = ++gearPickRequestSeq;
+  const cache = readGearPickCache();
+  const now = Date.now();
 
-  const cacheMap = readCoupangCacheMap();
-  const cachedEntry = cacheMap[keyword];
-  const hasValidItems = !!(cachedEntry && Array.isArray(cachedEntry.items) && cachedEntry.items.length > 0);
-  const isFresh = hasValidItems && (Date.now() - cachedEntry.ts < COUPANG_FRESH_TTL_MS);
-
-  if (!force && isFresh) {
-    renderCoupangProducts(cachedEntry.items);
-    return;
-  }
-
-  if (!force && coupangActiveKeywordInFlight === keyword && coupangInFlightMap.has(keyword)) {
-    return;
-  }
-
-  // 만료된 옛날 링크를 미리 노출하지 않고 항상 최신 토큰 링크를 받아옴
-  track.innerHTML = '<div class="coupang-status-box">⏳ 산행 맞춤 장비를 불러오는 중입니다...</div>';
-
-  if (coupangAbortCtrl) {
-    try { coupangAbortCtrl.abort(); } catch (e) {}
-  }
-  if (force) coupangInFlightMap.delete(keyword);
-
-  coupangAbortCtrl = new AbortController();
-  const activeSignal = coupangAbortCtrl.signal;
-  coupangActiveKeywordInFlight = keyword;
-
-  try {
-    const items = await fetchCoupangWorkerItems(keyword, activeSignal, force);
-    if (activeSignal.aborted || keyword !== currentCoupangKeyword) return;
-    writeCoupangCacheEntry(keyword, items);
-    renderCoupangProducts(items);
-  } catch (e) {
-    if (e && e.name === 'AbortError') return;
-    if (keyword !== currentCoupangKeyword) return;
-
-    track.innerHTML = `
-      <div class="coupang-status-box">
-        <div>일시적인 통신 지연으로 장비 목록을 불러오지 못했습니다.</div>
-        <button class="coupang-retry-btn" data-coupang-retry="1">🔄 다시 불러오기</button>
-      </div>`;
-  } finally {
-    if (coupangActiveKeywordInFlight === keyword) {
-      coupangActiveKeywordInFlight = null;
+  plan.items.forEach(it => {
+    const kw = it.kw;
+    const cached = cache[kw];
+    if (!force && cached && cached.item && (now - (cached.ts || 0) < GEAR_PICK_CACHE_TTL_MS)) {
+      paintGearItem(kw, 'ready', cached.item);
+      return;
     }
-  }
+    paintGearItem(kw, 'loading', null);
+    fetchGearProduct(kw, force)
+      .then(item => {
+        writeGearPickCacheEntry(kw, item);
+        if (seq !== gearPickRequestSeq) return;
+        paintGearItem(kw, 'ready', item);
+      })
+      .catch(() => {
+        if (seq !== gearPickRequestSeq) return;
+        paintGearItem(kw, 'error', null);
+      });
+  });
 }
 
-function renderCoupangProducts(items) {
-  const track = document.getElementById('coupang-product-track');
-  if (!track) return;
-  if (!Array.isArray(items)) items = [];
-
-  track.innerHTML = items.map(p => {
-    if (!p || typeof p !== 'object') return '';
-    const safeUrl = sanitizeHttpUrl(p.productUrl || '');
-    if (!safeUrl) return '';
-    const pName = escapeHtml(String(p.productName || '등산 추천 장비').slice(0, 120));
-    const priceNum = Number(String(p.productPrice === undefined || p.productPrice === null ? '' : p.productPrice).replace(/[^0-9.]/g, ''));
-    const pPrice = (Number.isFinite(priceNum) && priceNum > 0) ? `${priceNum.toLocaleString()}원` : '가격 확인';
-    const pImg = escapeHtml(sanitizeHttpUrl(p.productImage || ''));
-    const pUrl = escapeHtml(withCoupangSubId(safeUrl));
-    const rocketBadge = p.isRocket ? '<span class="coupang-rocket">🚀 로켓배송</span>' : '';
-    const thumbHtml = pImg
-      ? `<img class="coupang-thumb" src="${pImg}" alt="${pName}" loading="lazy" referrerpolicy="no-referrer" />`
-      : `<div class="coupang-thumb coupang-thumb-empty" aria-hidden="true">🎒</div>`;
-
-    return `
-      <a class="coupang-card" href="${pUrl}" target="_blank" rel="noopener noreferrer">
-        <div class="coupang-thumb-wrap">
-          ${thumbHtml}
-          ${rocketBadge}
-        </div>
-        <div class="coupang-info">
-          <div class="coupang-name">${pName}</div>
-          <div class="coupang-price-row">
-            <span class="coupang-price">${pPrice}</span>
-            <span class="coupang-go">보기 ❯</span>
-          </div>
-        </div>
-      </a>`;
-  }).join('');
+function reloadGearPickProducts(force = true) {
+  if (!gearPickPlan || !Array.isArray(gearPickPlan.items) || !gearPickPlan.items.length) return;
+  loadGearPickProducts(gearPickPlan, force);
 }
+
+window.retryGearPick = function(kw) {
+  const plan = gearPickPlan;
+  if (!plan || !Array.isArray(plan.items) || !plan.items.length) return;
+  coupangEnabled = true;
+  const targets = kw ? plan.items.filter(it => it.kw === kw) : plan.items;
+  targets.forEach(it => {
+    const el = findGearItemEl(it.kw);
+    if (!kw && el && el.getAttribute('data-state') === 'ready') return; // 전체 재시도 때는 이미 뜬 상품은 유지
+    paintGearItem(it.kw, 'loading', null);
+    fetchGearProduct(it.kw, true)
+      .then(item => { writeGearPickCacheEntry(it.kw, item); paintGearItem(it.kw, 'ready', item); })
+      .catch(() => { paintGearItem(it.kw, 'error', null); });
+  });
+};
 
 // =========================================================================
 // 이벤트 위임 등록 — 동적 HTML의 인라인 onclick 문자열 보간 제거
@@ -13881,15 +14033,21 @@ function initDelegatedHandlers() {
     if (item) window.pickSunnyMountain(item.name, item.ele, item.lat, item.lng);
   });
 
-  // 쿠팡 다시 불러오기 버튼
-  onActivate(document.getElementById('coupang-product-track'), '[data-coupang-retry]', () => {
-    window.retryStatlabCoupang();
+  // 장비 추천 카드 — 상품 다시 불러오기 버튼
+  onActivate(document.getElementById('hike-gear-pick'), '[data-gp-retry]', () => {
+    window.retryGearPick();
   });
 
-  // 복장 카드 하단 날씨 맞춤 장비 칩 → 해당 키워드로 쿠팡 박스 이동
+  // 복장 카드 하단 장비 칩 → 상단 '오늘 산행 필수 장비 추천' 카드로 이동
   onActivate(document.getElementById('gear-shop-row'), '[data-gear-kw]', el => {
     window.openGearCoupang(el.getAttribute('data-gear-kw'));
   });
+
+  // 상품 썸네일 로드 실패 시 깨진 이미지 아이콘 숨김
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (t && t.classList && t.classList.contains('gp-thumb')) t.style.display = 'none';
+  }, true);
 }
 
 // =========================================================================
