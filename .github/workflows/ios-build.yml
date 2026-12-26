@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  APP_VERSION: '2.2'
+  APP_VERSION: '2.3'
 
 jobs:
   build-ios:
