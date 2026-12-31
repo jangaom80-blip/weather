@@ -11326,17 +11326,37 @@ function gradeAirQuality(pm10Raw, pm25Raw) {
 }
 
 // 시간별 데이터에서 가장 가까운 강수 구간을 뽑아 '🌧️ 15시 비 시작 → 19시 그침' / '☀️ 오늘 강수 소식 없음' 칩 생성
+// opts.nowPrecip = { hasPrecip, phase, mm } — 정상 현재 상태(고도보정 반영). 지금 비·눈·진눈깨비가
+// 내리는 중이면 시간별 예보에 강수 신호가 없어도 절대 '오늘 강수 소식 없음'을 내지 않는다.
 function extractPrecipWindowChip(hourly, nowDate, opts = {}) {
   const off = Number(opts.tempOffsetC) || 0;
+  const nowP = (opts.nowPrecip && opts.nowPrecip.hasPrecip) ? opts.nowPrecip : null;
+  const nowPhase = nowP ? (nowP.phase === 'snow' || nowP.phase === 'sleet' ? nowP.phase : 'rain') : 'none';
+  const nowPWord = nowPhase === 'snow' ? '눈' : (nowPhase === 'sleet' ? '비/눈' : '비');
+  const nowEmoji = nowPhase === 'snow' ? '❄️' : (nowPhase === 'sleet' ? '🌨️' : '🌧️');
+  const nowMm = nowP ? (Number(nowP.mm) || 0) : 0;
+  const nowMmTxt = (Number.isFinite(nowMm) && nowMm > 0) ? ` (${nowMm.toFixed(1)}mm)` : '';
+  const nowDetail = nowP
+    ? (nowMm > 0 ? `정상 현재 ${nowPhase === 'snow' ? '강설' : (nowPhase === 'sleet' ? '비/눈' : '강우')} ${nowMm.toFixed(1)}mm` : '정상 현재 강수 감지')
+    : '';
+  // 지금 정상에 강수가 내리는 중일 때 쓰는 현재 강수 칩
+  const nowPrecipFallback = (extraDetail) => ({
+    hasPrecip: true, startsToday: true, startNow: true, phase: nowPhase, pWord: nowPWord, emoji: nowEmoji,
+    startIndex: null, endIndex: null, startHour: null, endHour: null,
+    startLabel: '지금',
+    text: nowPhase === 'snow' ? `❄️ 지금 눈·강설 진행 중${nowMmTxt}`
+      : (nowPhase === 'sleet' ? `🌨️ 지금 비/눈 진눈깨비 내림${nowMmTxt}` : `🌧️ 지금 비 내리는 중${nowMmTxt}`),
+    detail: extraDetail || '', tomorrowText: ''
+  });
   const none = {
     hasPrecip: false, startsToday: false, startNow: false, phase: 'none', pWord: '', emoji: '☀️',
     startIndex: null, endIndex: null, startHour: null, endHour: null,
     startLabel: '', text: '☀️ 오늘 강수 소식 없음', detail: '', tomorrowText: ''
   };
-  if (!hourly || !Array.isArray(hourly.time) || !hourly.time.length) return none;
+  if (!hourly || !Array.isArray(hourly.time) || !hourly.time.length) return nowP ? nowPrecipFallback(nowDetail) : none;
   const n = (nowDate && !isNaN(nowDate.getTime())) ? nowDate : new Date();
   const nowIdx = findHourIndexForDate(hourly, n);
-  if (nowIdx < 0) return none;
+  if (nowIdx < 0) return nowP ? nowPrecipFallback(nowDetail) : none;
   const todayKey = dateKeyOfLocal(n);
   const tomorrowKey = dateKeyOfLocal(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1));
 
@@ -11362,7 +11382,10 @@ function extractPrecipWindowChip(hourly, nowDate, opts = {}) {
     if (idx >= hourly.time.length) break;
     if (hourInfo(idx).isPrecip) { firstIdx = idx; break; }
   }
-  if (firstIdx === -1) return Object.assign({}, none, { detail: '향후 24시간 강수 신호 없음' });
+  if (firstIdx === -1) {
+    if (nowP) return nowPrecipFallback(nowDetail);
+    return Object.assign({}, none, { detail: '향후 24시간 강수 신호 없음' });
+  }
 
   let lastIdx = firstIdx, gap = 0;
   let rainCount = 0, snowCount = 0, sleetCount = 0, peakMm = 0, maxPop = 0;
@@ -11410,6 +11433,8 @@ function extractPrecipWindowChip(hourly, nowDate, opts = {}) {
   const endLabel = endDt ? fmtClock(endDt, true) : '';
 
   if (!startsToday) {
+    // 지금 정상에 비·눈이 내리는 중이면 '오늘 강수 소식 없음' 대신 현재 강수 칩을 보여 준다
+    if (nowP) return nowPrecipFallback(nowDetail);
     // 오늘은 강수 없음 — 가장 가까운 강수는 내일
     return {
       hasPrecip: true, startsToday: false, startNow: false, phase, pWord, emoji,
@@ -11421,11 +11446,15 @@ function extractPrecipWindowChip(hourly, nowDate, opts = {}) {
     };
   }
 
+  // 지금(첫 시간)부터 강수가 이어지면 정상 현재 상태(눈/진눈깨비/비)를 우선해 히어로 문구와 맞춘다
+  const showNow = startNow && !!nowP;
+  const pWordEff = showNow ? nowPWord : pWord;
+  const emojiEff = showNow ? nowEmoji : emoji;
   let text = '';
   if (reachedScanEnd) {
-    text = startNow ? `${emoji} 지금 ${pWord} 내림 · 24시간 이상 지속` : `${emoji} ${startLabel} ${pWord} 시작 → 이후까지 지속`;
+    text = startNow ? `${emojiEff} 지금 ${pWordEff} 내림 · 24시간 이상 지속` : `${emoji} ${startLabel} ${pWord} 시작 → 이후까지 지속`;
   } else if (startNow) {
-    text = `${emoji} 지금 ${pWord} 내림 → ${endLabel} 그침`;
+    text = `${emojiEff} 지금 ${pWordEff} 내림 → ${endLabel} 그침`;
   } else {
     text = `${emoji} ${startLabel} ${pWord} 시작 → ${endLabel} 그침`;
   }
@@ -11434,7 +11463,7 @@ function extractPrecipWindowChip(hourly, nowDate, opts = {}) {
     : '강수 신호 감지';
 
   return {
-    hasPrecip: true, startsToday: true, startNow, phase, pWord, emoji,
+    hasPrecip: true, startsToday: true, startNow, phase: showNow ? nowPhase : phase, pWord: pWordEff, emoji: emojiEff,
     startIndex: firstIdx, endIndex: reachedScanEnd ? null : endIdx,
     startHour: startDt ? startDt.getHours() : null,
     endHour: endDt ? endDt.getHours() : null,
@@ -11599,7 +11628,16 @@ function buildLocalLifeSummary(forecast, aqData, nowDate, coords) {
   if (!Number.isFinite(temp)) return unavailable;
 
   const delta = computeYesterdayTempDelta(forecast.hourly, n, temp, 0);
-  const chip = extractPrecipWindowChip(forecast.hourly, n);
+  // 지금 내 동네에 비·눈이 내리는 중이면(현재값) 시간별 예보에 신호가 없어도 '우산 불필요'를 내지 않는다
+  const curPhase = resolvePrecipPhase(
+    Number.isFinite(Number(cur.temperature_2m)) ? Number(cur.temperature_2m) : 10,
+    Number.isFinite(Number(cur.relative_humidity_2m)) ? Number(cur.relative_humidity_2m) : 75,
+    Number(cur.weather_code) || 0, Number(cur.precipitation) || 0, Number(cur.snowfall) || 0
+  );
+  const localNowPrecip = curPhase.hasPrecip
+    ? { hasPrecip: true, phase: curPhase.phase, mm: Number(cur.precipitation) || Number(cur.snowfall) || 0 }
+    : null;
+  const chip = extractPrecipWindowChip(forecast.hourly, n, localNowPrecip ? { nowPrecip: localNowPrecip } : {});
 
   let umbrellaNeeded = false, umbrellaText = '☀️ 우산 불필요', umbrellaTone = 'good';
   if (chip && chip.hasPrecip && chip.startsToday) {
@@ -11714,7 +11752,14 @@ function updateTopDecisionHud(r, suitInfo, targetAlt = null) {
   if (liveWeatherData && liveWeatherData.hourly) {
     const { gridEle } = getTerrainReferenceElevations(currentMt.ele);
     const tempOffsetC = -(alt - gridEle) * 0.0065;
-    const chip = extractPrecipWindowChip(liveWeatherData.hourly, nowDate, { tempOffsetC });
+    // 정상 현재 상태(고도보정 반영): 지금 비·눈·진눈깨비가 내리면 히어로 '강설/눈 (1.2mm ❄️)'와 칩 문구를 일치시킨다
+    const nowPhase = st.isSleet ? 'sleet' : (st.isSnow ? 'snow' : (st.isRealRain ? 'rain' : 'none'));
+    const nowPrecip = {
+      hasPrecip: !!(st.isRealRain || st.isSnow || st.isSleet || Number(st.rain) > 0),
+      phase: nowPhase === 'none' ? 'rain' : nowPhase,
+      mm: Number(st.rain) || 0
+    };
+    const chip = extractPrecipWindowChip(liveWeatherData.hourly, nowDate, { tempOffsetC, nowPrecip });
     const strip = document.getElementById('precip-window-strip');
     const chipEl = document.getElementById('precip-window-chip');
     const subEl = document.getElementById('precip-window-sub');
@@ -13638,8 +13683,10 @@ let gearPickRequestSeq = 0;      // 산·시간이 바뀌면 늦게 도착한 �
 let hasGearPickLoaded = false;
 const gearInFlightMap = new Map(); // keyword → Promise<첫 상품>
 const GEAR_PICK_CACHE_KEY = 'STATLAB_GEAR_PICK_CACHE_V1';
-const GEAR_PICK_CACHE_TTL_MS = 20 * 60 * 1000;
-const GEAR_WORKER_TIMEOUT_MS = 5000;
+const GEAR_PICK_CACHE_TTL_MS = 2 * 60 * 60 * 1000;       // 2시간 — coupang-api 엣지 캐시(s-maxage 7200초)와 맞춤
+const GEAR_PICK_STALE_TTL_MS = 7 * 24 * 60 * 60 * 1000;   // 네트워크 실패 시 7일 이내 '마지막 정상 상품'으로 폴백
+const GEAR_WORKER_TIMEOUT_MS = 9000;                      // 9초 (기존 5초 → 완화)
+const GEAR_FETCH_STAGGER_MS = 220;                        // 3건 동시 호출 완화 — index * 220ms 분산
 
 // 장비 카탈로그 — kw: 쿠팡 검색어, label: 카드 표기, emoji, why: 한 줄 이유
 const GEAR_CATALOG = {
@@ -13841,6 +13888,15 @@ function writeGearPickCacheEntry(keyword, item) {
   } catch (e) {}
 }
 
+// TTL이 지난 캐시라도 7일 이내의 '마지막 정상 상품'이면 네트워크 실패 시 그대로 보여 준다
+function getGearStaleItem(cache, kw, now) {
+  const c = cache && cache[kw];
+  if (!c || !c.item) return null;
+  if (!sanitizeHttpUrl(c.item.productUrl || '')) return null;
+  if ((now - (c.ts || 0)) >= GEAR_PICK_STALE_TTL_MS) return null;
+  return c.item;
+}
+
 function renderGearPickItems(plan) {
   const wrap = document.getElementById('gp-items');
   if (!wrap) return;
@@ -13954,24 +14010,50 @@ function loadGearPickProducts(plan, force = false) {
   const cache = readGearPickCache();
   const now = Date.now();
 
+  // 1) 즉시 표시 — TTL 안의 캐시는 그대로, TTL이 지난 stale 캐시도 7일 이내면 먼저 보여 주고 뒤에서 새로 받는다
+  const staleItems = {};
   plan.items.forEach(it => {
     const kw = it.kw;
     const cached = cache[kw];
-    if (!force && cached && cached.item && (now - (cached.ts || 0) < GEAR_PICK_CACHE_TTL_MS)) {
+    const fresh = !force && cached && cached.item && (now - (cached.ts || 0) < GEAR_PICK_CACHE_TTL_MS);
+    if (fresh) {
       paintGearItem(kw, 'ready', cached.item);
       return;
     }
-    paintGearItem(kw, 'loading', null);
-    fetchGearProduct(kw, force)
-      .then(item => {
-        writeGearPickCacheEntry(kw, item);
-        if (seq !== gearPickRequestSeq) return;
-        paintGearItem(kw, 'ready', item);
-      })
-      .catch(() => {
-        if (seq !== gearPickRequestSeq) return;
-        paintGearItem(kw, 'error', null);
-      });
+    const stale = getGearStaleItem(cache, kw, now);
+    if (stale) {
+      staleItems[kw] = stale;
+      paintGearItem(kw, 'ready', stale);
+    } else {
+      paintGearItem(kw, 'loading', null);
+    }
+  });
+
+  // 2) 네트워크 호출 — 이미 캐시로 표시된 칸은 부르지 않고, 나머지는 index * 220ms 로 살짝 분산
+  plan.items.forEach((it, index) => {
+    const kw = it.kw;
+    const cached = cache[kw];
+    const fresh = !force && cached && cached.item && (now - (cached.ts || 0) < GEAR_PICK_CACHE_TTL_MS);
+    if (fresh) return;
+    const run = () => {
+      if (seq !== gearPickRequestSeq) return;
+      fetchGearProduct(kw, force)
+        .then(item => {
+          writeGearPickCacheEntry(kw, item);
+          if (seq !== gearPickRequestSeq) return;
+          paintGearItem(kw, 'ready', item);
+        })
+        .catch(() => {
+          if (seq !== gearPickRequestSeq) return;
+          // 네트워크 실패: 7일 이내 마지막 정상 상품이 있으면 '다시 불러오기' 대신 그대로 유지 (캐시에 아예 없을 때만 오류 표시)
+          const lastGood = getGearStaleItem(readGearPickCache(), kw, Date.now()) || staleItems[kw] || null;
+          if (lastGood) paintGearItem(kw, 'ready', lastGood);
+          else paintGearItem(kw, 'error', null);
+        });
+    };
+    const delay = index * GEAR_FETCH_STAGGER_MS;
+    if (delay > 0) setTimeout(run, delay);
+    else run();
   });
 }
 
@@ -13991,7 +14073,11 @@ window.retryGearPick = function(kw) {
     paintGearItem(it.kw, 'loading', null);
     fetchGearProduct(it.kw, true)
       .then(item => { writeGearPickCacheEntry(it.kw, item); paintGearItem(it.kw, 'ready', item); })
-      .catch(() => { paintGearItem(it.kw, 'error', null); });
+      .catch(() => {
+        const lastGood = getGearStaleItem(readGearPickCache(), it.kw, Date.now());
+        if (lastGood) paintGearItem(it.kw, 'ready', lastGood);
+        else paintGearItem(it.kw, 'error', null);
+      });
   });
 };
 
