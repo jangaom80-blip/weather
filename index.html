@@ -3040,9 +3040,13 @@
     .gp-item-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
     .gp-item-link { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; }
     .gp-item-link:active { opacity: 0.86; }
-    .gp-thumb-wrap { position: relative; width: 100%; height: 48px; background: #FFFFFF; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .gp-thumb { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gp-thumb-wrap { position: relative; width: 100%; height: 48px; background: var(--poster-chip-bg); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    /* 이미지 다운로드 중 하얀 빈 박스 대신 부드러운 스켈레톤 shimmer */
+    .gp-thumb-wrap.gp-thumb-skel { background: linear-gradient(90deg, var(--poster-chip-bg) 25%, var(--poster-rule) 50%, var(--poster-chip-bg) 75%); background-size: 200% 100%; animation: gpShimmer 1.3s linear infinite; }
+    .gp-thumb { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity 0.28s ease; }
+    .gp-thumb.loaded { opacity: 1; }
     .gp-thumb-empty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--poster-chip-bg); }
+    @media (prefers-reduced-motion: reduce) { .gp-thumb-wrap.gp-thumb-skel { animation: none; } }
     .gp-rocket { position: absolute; top: 3px; left: 3px; font-size: 8px; font-weight: 800; background: rgba(0, 116, 233, 0.94); color: #FFFFFF; padding: 0.5px 3px; border-radius: 3px; letter-spacing: -0.2px; }
     .gp-item-name { font-size: 10px; font-weight: 600; line-height: 1.25; color: var(--text-secondary); padding: 2px 6px 0 6px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; min-height: 12.5px; word-break: keep-all; overflow-wrap: anywhere; }
     .gp-item-price-row { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 1px 6px 4px 6px; margin-top: auto; }
@@ -9145,66 +9149,189 @@ function readSavedLastGps() {
   }
 }
 
-function acquireBestGPSPosition() {
+// =========================================================================
+// GPS 빠른 진입 + 정밀 보정 (2027-01-01)
+//  · ① 저정밀(getCurrentPosition, maximumAge 60s, timeout 2s)과 ② 고정밀(watchPosition)을 동시에 시작해
+//    먼저 도착한 좌표로 화면을 즉시 연다(최근 저장 좌표는 부트스트랩이 이미 사용).
+//  · 전체 블로킹 상한 3.5초. 위치 권한 거부(code === 1)는 즉시 실패 처리.
+//  · 화면 진입 후에도 고정밀 watch를 잠깐(최대 6초) 유지해 더 정확한 좌표가 오면 onRefine(pos)로 보정한다.
+// =========================================================================
+let gpsRefineWatchId = null;
+let gpsRefineStopTimer = null;
+function stopGPSRefineWatch() {
+  if (gpsRefineWatchId !== null) {
+    try { navigator.geolocation.clearWatch(gpsRefineWatchId); } catch (e) {}
+    gpsRefineWatchId = null;
+  }
+  if (gpsRefineStopTimer) { clearTimeout(gpsRefineStopTimer); gpsRefineStopTimer = null; }
+}
+
+function acquireBestGPSPosition(onRefine) {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error('No geolocation'));
       return;
     }
-    let bestPos = null;
-    let settled = false;
+    stopGPSRefineWatch(); // 이전 실행의 보정 watch 정리
     let watchId = null;
+    let settled = false;
+    let bestPos = null;
+    let resolvedPos = null;
+    let deadlineTimer = null;
 
-    const finish = (pos, err) => {
-      if (settled) return;
-      settled = true;
+    const accOf = (p) => {
+      const a = p && p.coords ? p.coords.accuracy : null;
+      return (typeof a === 'number' && isFinite(a)) ? a : 9999;
+    };
+    const dropWatch = () => {
       if (watchId !== null) {
         try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
+        if (gpsRefineWatchId === watchId) { gpsRefineWatchId = null; }
+        if (gpsRefineStopTimer) { clearTimeout(gpsRefineStopTimer); gpsRefineStopTimer = null; }
+        watchId = null;
       }
-      if (pos) resolve(pos);
-      else reject(err || new Error('GPS timeout'));
     };
 
-    const maxWaitTimer = setTimeout(() => {
-      if (bestPos) {
-        finish(bestPos);
-      } else {
-        navigator.geolocation.getCurrentPosition(
-          p => finish(p),
-          e => finish(null, e),
-          { enableHighAccuracy: false, maximumAge: 60000, timeout: 4500 }
-        );
+    const settle = (pos, err) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(deadlineTimer);
+      if (!pos) { dropWatch(); reject(err || new Error('GPS timeout')); return; }
+      resolvedPos = pos;
+      resolve(pos);
+      // 고정밀 보정용 watch: 이미 정확도 25m 이내이거나 보정 콜백이 없으면 바로 정리, 아니면 최대 6초만 유지
+      if (watchId !== null) {
+        if (accOf(pos) <= 25 || typeof onRefine !== 'function') { dropWatch(); return; }
+        gpsRefineWatchId = watchId;
+        gpsRefineStopTimer = setTimeout(() => { stopGPSRefineWatch(); }, 6000);
       }
-    }, 3800);
+    };
 
-    watchId = navigator.geolocation.watchPosition(
-      pos => {
-        const acc = pos.coords.accuracy ?? 9999;
-        if (!bestPos || acc < (bestPos.coords.accuracy ?? 9999)) {
-          bestPos = pos;
-        }
-        if (acc <= 35) {
-          clearTimeout(maxWaitTimer);
-          finish(bestPos);
-        }
-      },
-      err => {
-        if (bestPos) {
-          clearTimeout(maxWaitTimer);
-          finish(bestPos);
-        } else if (err && err.code === 1) {
-          clearTimeout(maxWaitTimer);
-          finish(null, err);
-        }
-      },
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-    );
+    // ③ 전체 블로킹 상한 3.5초 — 그때까지 모은 가장 정확한 좌표로 마무리
+    deadlineTimer = setTimeout(() => {
+      if (bestPos) settle(bestPos);
+      else settle(null, new Error('GPS timeout'));
+    }, 3500);
+
+    // ① 빠른 저정밀 위치(캐시 좌표 최대 60초 재사용 · 2초 컷) — 화면 진입을 앞당긴다
+    try {
+      navigator.geolocation.getCurrentPosition(
+        p => { if (!settled) settle(p); },
+        e => {
+          if (e && e.code === 1) { settle(null, e); return; }
+          // 타임아웃·일시 오류는 무시: 고정밀 watch와 3.5초 상한이 계속 진행
+        },
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 2000 }
+      );
+    } catch (e) {}
+
+    // ② 고정밀 GPS — 정확도 ≤ 35m 가 먼저 오면 그 좌표로 진입, 이후엔 보정에만 사용
+    try {
+      watchId = navigator.geolocation.watchPosition(
+        pos => {
+          if (!bestPos || accOf(pos) < accOf(bestPos)) bestPos = pos;
+          const acc = accOf(pos);
+          if (!settled) {
+            if (acc <= 35) settle(bestPos);
+            return;
+          }
+          if (resolvedPos && typeof onRefine === 'function') {
+            const prevAcc = accOf(resolvedPos);
+            if (acc < prevAcc - 20 && (acc <= prevAcc * 0.6 || acc <= 25)) {
+              resolvedPos = pos;
+              try { onRefine(pos); } catch (e) {}
+            }
+          }
+        },
+        err => {
+          if (!settled) {
+            if (err && err.code === 1) { settle(null, err); return; }
+            if (bestPos) settle(bestPos);
+            // 그 외 오류는 3.5초 상한까지 대기
+          }
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+      );
+    } catch (e) {}
   });
 }
 
 function updateUserAltitudePill() {
   const hasAlt = (currentUserAltitude !== null && currentUserAltitude !== undefined && !isNaN(currentUserAltitude));
   setTxt('user-gps-alt-pill', hasAlt ? `📍 내 고도 ${currentUserAltitude}m` : '📍 내 고도 미측정');
+}
+
+// GPS 좌표 하나를 화면·저장소에 반영한다. isRefine=true 는 이미 화면에 진입한 뒤의 정밀 보정이라
+// 생활 날씨 재요청·고도 백그라운드 조회는 생략하고, 산이 바뀐 경우에만 조용히 다시 선택한다.
+async function applyGPSPosition(p, isAuto, isRefine) {
+  const uLat = p.coords.latitude;
+  const uLng = p.coords.longitude;
+  const rawAlt = p.coords.altitude;
+  const altAcc = p.coords.altitudeAccuracy;
+
+  // [v2.0 KILLER] 내 동네 생활 날씨를 실제 GPS 좌표 기준으로 갱신
+  currentUserCoords = { lat: uLat, lng: uLng, label: '현재 위치' };
+  if (!isRefine && typeof window.loadLocalLifeWeather === 'function') window.loadLocalLifeWeather(true);
+
+  // 고도: GPS 고도가 있으면 즉시 반영, 없으면 elevation 조회를 백그라운드로 돌려 산 선택을 막지 않는다.
+  if (rawAlt !== null && !isNaN(rawAlt) && rawAlt > 0) {
+    currentUserAltitude = Math.round(rawAlt);
+    updateUserAltitudePill();
+  } else {
+    updateUserAltitudePill();
+    if (!isRefine) {
+      (async () => {
+        try {
+          const eleData = await fetchJsonWithRetry(
+            `https://api.open-meteo.com/v1/elevation?latitude=${uLat.toFixed(5)}&longitude=${uLng.toFixed(5)}`,
+            3500, 0
+          );
+          if (eleData && Array.isArray(eleData.elevation) && eleData.elevation.length > 0) {
+            // 그사이 더 새 좌표로 바뀌었으면 버린다
+            if (!currentUserCoords || currentUserCoords.lat !== uLat || currentUserCoords.lng !== uLng) return;
+            currentUserAltitude = Math.max(0, Math.round(eleData.elevation[0]));
+            updateUserAltitudePill();
+            try {
+              const cur = JSON.parse(localStorage.getItem(LAST_GPS_KEY) || 'null');
+              if (cur && cur.lat === uLat && cur.lng === uLng) {
+                cur.alt = currentUserAltitude;
+                localStorage.setItem(LAST_GPS_KEY, JSON.stringify(cur));
+              }
+            } catch (e) {}
+          }
+        } catch (e) {}
+        // 고도 API도 실패하면 억지로 50m 같은 값을 보여주지 않고 '미측정'으로 둔다
+      })();
+    }
+  }
+
+  // 마지막 GPS 좌표 저장 — 다음 실행에서 첫 화면을 바로 현재 위치 주변 산으로 그린다.
+  try {
+    localStorage.setItem(LAST_GPS_KEY, JSON.stringify({
+      lat: uLat,
+      lng: uLng,
+      alt: (currentUserAltitude !== null && currentUserAltitude !== undefined && !isNaN(currentUserAltitude)) ? currentUserAltitude : null,
+      ts: Date.now()
+    }));
+  } catch (e) {}
+
+  const nearestList = findNearestMountainsFromDb(uLat, uLng, 3, currentUserAltitude, altAcc);
+  if (nearestList && nearestList.length > 0) {
+    cachedNearestList = nearestList;
+    renderFavoritesChips(nearestList);
+
+    const allowSwitch = !isAuto || !userHasManuallySelected;
+    // 보정일 때 같은 산이면 기상 재조회 없이 조용히 넘어간다
+    if (allowSwitch && !(isRefine && currentMt && currentMt.name === nearestList[0].name)) {
+      const primary = nearestList[0];
+      const isSameAndFresh = (currentMt.name === primary.name && (Date.now() - lastLiveFetchMeta.ts < 60000));
+      if (!isSameAndFresh) {
+        await window.selectMountain(primary.name, primary.ele, null, primary.type, primary.lat, primary.lng, primary.distanceKm);
+      }
+      setTxt('clock-live', `📍 ${primary.distanceKm}km`);
+      if (!isRefine && typeof window.closeMountainSearchSheet === 'function') window.closeMountainSearchSheet();
+    }
+  }
 }
 
 window.triggerGPSMatching = async function(isAuto = false) {
@@ -9216,60 +9343,13 @@ window.triggerGPSMatching = async function(isAuto = false) {
   if (!isAuto) setTxt('clock-live', '🛰️ GPS 좌표 잠금 중...');
 
   try {
-    const p = await acquireBestGPSPosition();
+    // 빠른 좌표로 먼저 진입하고, 정밀 좌표가 뒤따라오면 조용히 보정한다.
+    const p = await acquireBestGPSPosition((refined) => {
+      applyGPSPosition(refined, isAuto, true).catch(() => {});
+    });
     if (btn) btn.classList.remove('scanning');
     if (liveDot) liveDot.className = 'brand-dot';
-
-    const uLat = p.coords.latitude;
-    const uLng = p.coords.longitude;
-    const rawAlt = p.coords.altitude;
-    const altAcc = p.coords.altitudeAccuracy;
-
-    // [v2.0 KILLER] 내 동네 생활 날씨를 실제 GPS 좌표 기준으로 갱신
-    currentUserCoords = { lat: uLat, lng: uLng, label: '현재 위치' };
-    if (typeof window.loadLocalLifeWeather === 'function') window.loadLocalLifeWeather(true);
-
-    if (rawAlt !== null && !isNaN(rawAlt) && rawAlt > 0) {
-      currentUserAltitude = Math.round(rawAlt);
-    } else {
-      try {
-        const eleData = await fetchJsonWithRetry(
-          `https://api.open-meteo.com/v1/elevation?latitude=${uLat.toFixed(5)}&longitude=${uLng.toFixed(5)}`,
-          3500, 0
-        );
-        if (eleData && Array.isArray(eleData.elevation) && eleData.elevation.length > 0) {
-          currentUserAltitude = Math.max(0, Math.round(eleData.elevation[0]));
-        }
-      } catch (e) {}
-      // 고도 API도 실패하면 억지로 50m 같은 값을 보여주지 않고 '미측정'으로 둔다
-    }
-    updateUserAltitudePill();
-
-    // 마지막 GPS 좌표 저장 — 다음 실행에서 첫 화면을 바로 현재 위치 주변 산으로 그린다.
-    try {
-      localStorage.setItem(LAST_GPS_KEY, JSON.stringify({
-        lat: uLat,
-        lng: uLng,
-        alt: (currentUserAltitude !== null && currentUserAltitude !== undefined && !isNaN(currentUserAltitude)) ? currentUserAltitude : null,
-        ts: Date.now()
-      }));
-    } catch (e) {}
-
-    const nearestList = findNearestMountainsFromDb(uLat, uLng, 3, currentUserAltitude, altAcc);
-    if (nearestList && nearestList.length > 0) {
-      cachedNearestList = nearestList;
-      renderFavoritesChips(nearestList);
-
-      if (!isAuto || !userHasManuallySelected) {
-        const primary = nearestList[0];
-        const isSameAndFresh = (currentMt.name === primary.name && (Date.now() - lastLiveFetchMeta.ts < 60000));
-        if (!isSameAndFresh) {
-          await window.selectMountain(primary.name, primary.ele, null, primary.type, primary.lat, primary.lng, primary.distanceKm);
-        }
-        setTxt('clock-live', `📍 ${primary.distanceKm}km`);
-        if (typeof window.closeMountainSearchSheet === 'function') window.closeMountainSearchSheet();
-      }
-    }
+    await applyGPSPosition(p, isAuto, false);
   } catch (err) {
     if (btn) btn.classList.remove('scanning');
     if (liveDot) liveDot.className = 'brand-dot';
@@ -13107,30 +13187,30 @@ window.selectMountain = async function(name, ele, chipEl = null, type = 'peak', 
 };
 
 // 첫 화면 렌더 후에만 한 번 실행: 쿠팡 장비 추천 → 전국 추천 스캔 순으로 뒤에 붙인다.
+// 2027-01-01: 중첩 지연(requestIdleCallback 1500ms + setTimeout 1200ms) 제거 —
+//   localStorage 캐시(fresh 2시간 또는 7일 이내 stale)는 첫 화면 직후(≈120ms) 바로 그리고 네트워크도 곧바로 시작한다.
+//   전국 추천(Sunny) 스캔은 초기 LTE 대역폭이 쿠팡 이미지·현재 산 기상과 경쟁하지 않도록 4.5초 뒤로 미룬다.
 function scheduleDeferredHomeTasks() {
   if (deferredHomeTasksScheduled) return;
   deferredHomeTasksScheduled = true;
-  const run = () => {
-    setTimeout(() => {
-      coupangEnabled = true;
-      // 첫 화면이 만들어진 지금의 날씨에 맞는 장비 3종을 골라 상품을 불러온다.
-      const st = (activeForecastRes || baseLiveCurrentRes)?._summitState;
-      updateCoupangWeatherCopy(st);
-      if (!hasGearPickLoaded && gearPickPlan && gearPickPlan.items && gearPickPlan.items.length) {
-        loadGearPickProducts(gearPickPlan, false);
-      }
-    }, 1200);
-    setTimeout(() => {
-      if (!sunnyScanResultsCache || sunnyScanResultsCache.length === 0) {
-        window.scanStatlabSunnyMountains(false);
-      }
-    }, 2800);
-  };
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(() => run(), { timeout: 1500 });
-  } else {
-    setTimeout(run, 700);
-  }
+
+  // 1) 쿠팡 장비 추천 — 첫 화면 기상 렌더를 막지 않도록 타이머 한 번만 두고 바로 시작
+  setTimeout(() => {
+    coupangEnabled = true;
+    // 첫 화면이 만들어진 지금의 날씨에 맞는 장비 3종을 골라 상품을 불러온다.
+    const st = (activeForecastRes || baseLiveCurrentRes)?._summitState;
+    updateCoupangWeatherCopy(st);
+    if (!hasGearPickLoaded && gearPickPlan && gearPickPlan.items && gearPickPlan.items.length) {
+      loadGearPickProducts(gearPickPlan, false);
+    }
+  }, 120);
+
+  // 2) 전국 추천(Sunny) 백그라운드 스캔 — 4.5초 뒤
+  setTimeout(() => {
+    if (!sunnyScanResultsCache || sunnyScanResultsCache.length === 0) {
+      window.scanStatlabSunnyMountains(false);
+    }
+  }, 4500);
 }
 
 // 주력 예보 이후에 도착하는 데이터(앙상블·대기질·레이더·KMA)를 화면에 반영
@@ -13923,6 +14003,73 @@ function findGearItemEl(kw) {
   return null;
 }
 
+// 쿠팡 원본 썸네일(1.8MB 안팎 1000px PNG/JPEG)을 coupang-api Worker /img 로 320px WebP(4~18KB)로 받는다.
+function buildGearThumbUrl(origUrl) {
+  const base = String(COUPANG_WORKER_URL || '').replace(/\/+$/, '');
+  return `${base}/img?u=${encodeURIComponent(origUrl)}`;
+}
+
+// 썸네일 로딩 UX: 로드 완료 시 페이드인(.loaded), 실패 시 0.6초 뒤 1회 재시도(Worker 경로 실패면 원본 URL) →
+// 그래도 실패하면 이모지 아이콘(.gp-thumb-empty) 폴백으로 전환해 하얀 빈 칸이 남지 않게 한다.
+function bindGearThumbEvents(root, meta) {
+  const firstImg = root.querySelector('img.gp-thumb');
+  if (!firstImg) return;
+  const wrapEl = firstImg.closest('.gp-thumb-wrap');
+  let imgEl = firstImg;
+
+  const markLoaded = () => {
+    imgEl.classList.add('loaded');
+    if (wrapEl) wrapEl.classList.remove('gp-thumb-skel');
+  };
+  const showEmojiFallback = () => {
+    if (wrapEl) {
+      wrapEl.classList.remove('gp-thumb-skel');
+      if (imgEl.parentNode === wrapEl) imgEl.remove();
+      if (!wrapEl.querySelector('.gp-thumb-empty')) {
+        const em = document.createElement('span');
+        em.className = 'gp-thumb-empty';
+        em.setAttribute('aria-hidden', 'true');
+        em.textContent = (meta && meta.emoji) ? meta.emoji : '🎒';
+        wrapEl.insertBefore(em, wrapEl.firstChild);
+      }
+    } else if (imgEl.parentNode) {
+      imgEl.parentNode.removeChild(imgEl);
+    }
+  };
+
+  const attach = (el, isRetry) => {
+    el.addEventListener('load', () => { if (el.naturalWidth > 0) markLoaded(); });
+    el.addEventListener('error', () => {
+      if (isRetry) { showEmojiFallback(); return; }
+      // 1회 재시도: 캐시버스트 파라미터 없이 0.6초 기다렸다가, Worker 경로였다면 원본 URL로 새 <img>를 만든다
+      setTimeout(() => {
+        const orig = el.getAttribute('data-orig') || '';
+        const cur = el.getAttribute('src') || '';
+        const nextSrc = (orig && cur !== orig) ? orig : cur;
+        if (!nextSrc || !wrapEl) { showEmojiFallback(); return; }
+        if (el.parentNode) el.parentNode.removeChild(el);
+        const fresh = document.createElement('img');
+        fresh.className = 'gp-thumb';
+        fresh.setAttribute('src', nextSrc);
+        fresh.setAttribute('alt', el.getAttribute('alt') || '');
+        fresh.setAttribute('data-orig', orig);
+        fresh.setAttribute('referrerpolicy', 'no-referrer');
+        fresh.setAttribute('loading', 'eager');
+        fresh.setAttribute('decoding', 'async');
+        const rocket = wrapEl.querySelector('.gp-rocket');
+        if (rocket) wrapEl.insertBefore(fresh, rocket); else wrapEl.appendChild(fresh);
+        imgEl = fresh;
+        attach(fresh, true);
+      }, 600);
+    });
+    if (el.complete) {
+      if (el.naturalWidth > 0) { imgEl = el; markLoaded(); }
+      else setTimeout(() => { if (el.complete && el.naturalWidth === 0 && el.parentNode) el.dispatchEvent(new Event('error')); }, 0);
+    }
+  };
+  attach(firstImg, false);
+}
+
 // 카드 한 칸의 상태(loading → ready | error)를 그린다. 상품이 없어도 장비 이름·이유는 헤더에 그대로 남는다.
 function paintGearItem(kw, state, item) {
   const el = findGearItemEl(kw);
@@ -13938,18 +14085,21 @@ function paintGearItem(kw, state, item) {
       const pName = escapeHtml(String(item.productName || kw).slice(0, 90));
       const priceNum = Number(String(item.productPrice === undefined || item.productPrice === null ? '' : item.productPrice).replace(/[^0-9.]/g, ''));
       const pPrice = (Number.isFinite(priceNum) && priceNum > 0) ? `${Math.round(priceNum).toLocaleString()}원` : '가격 확인';
-      const pImg = escapeHtml(sanitizeHttpUrl(item.productImage || ''));
+      const rawImg = sanitizeHttpUrl(item.productImage || '');
+      const pImg = escapeHtml(rawImg);
+      const thumbSrc = rawImg ? escapeHtml(buildGearThumbUrl(rawImg)) : '';
       const pUrl = escapeHtml(withCoupangSubId(safeUrl));
       const rocket = item.isRocket ? '<span class="gp-rocket">🚀 로켓</span>' : '';
-      const thumb = pImg
-        ? `<img class="gp-thumb" src="${pImg}" alt="${pName}" referrerpolicy="no-referrer" />`
+      const thumb = thumbSrc
+        ? `<img class="gp-thumb" src="${thumbSrc}" data-orig="${pImg}" alt="${pName}" referrerpolicy="no-referrer" loading="eager" decoding="async" fetchpriority="high" />`
         : `<span class="gp-thumb-empty" aria-hidden="true">${escapeHtml(meta.emoji)}</span>`;
       body.innerHTML = `
         <a class="gp-item-link" href="${pUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(meta.label)} 상품 보기 (새 창)">
-          <span class="gp-thumb-wrap">${thumb}${rocket}</span>
+          <span class="gp-thumb-wrap${thumbSrc ? ' gp-thumb-skel' : ''}">${thumb}${rocket}</span>
           <span class="gp-item-name">${pName}</span>
           <span class="gp-item-price-row"><span class="gp-item-price">${pPrice}</span><span class="gp-item-go">보기 ❯</span></span>
         </a>`;
+      if (thumbSrc) bindGearThumbEvents(body, meta);
       return;
     }
     el.setAttribute('data-state', 'error');
@@ -14140,12 +14290,6 @@ function initDelegatedHandlers() {
   onActivate(document.getElementById('gear-shop-row'), '[data-gear-kw]', el => {
     window.openGearCoupang(el.getAttribute('data-gear-kw'));
   });
-
-  // 상품 썸네일 로드 실패 시 깨진 이미지 아이콘 숨김
-  document.addEventListener('error', e => {
-    const t = e.target;
-    if (t && t.classList && t.classList.contains('gp-thumb')) t.style.display = 'none';
-  }, true);
 }
 
 // =========================================================================
