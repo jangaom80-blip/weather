@@ -1,0 +1,10 @@
+{
+  "ios": {
+    "latestVersion": "2.4",
+    "minVersion": "2.4",
+    "force": false,
+    "storeUrl": "https://apps.apple.com/kr/app/id6834687212",
+    "title": "새 버전이 나왔어요",
+    "message": "더 빨라진 로딩과 최신 산악 날씨 개선이 반영됐어요. 지금 업데이트해 보세요!"
+  }
+}
